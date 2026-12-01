@@ -7,11 +7,13 @@ main:has(> #setup), #app {
   --surface: #fffaf0;
   --accent-strong: #ac1c29;
   --accent-soft: #ffeadf;
+  --game-art: url('spielauswahl-hintergrund.webp');
 }
 #app {
   --surface: #f2faef;
   --accent-strong: #17684d;
   --accent-soft: #dcefe3;
+  --game-art: url('lueckenfuellen-hintergrund.webp');
 }
 .home, #app .appNav .mainLink, #app #game .btn, #app #results .btn,
 #app .beachTools button, #setup .start, #done .actions button {
@@ -37,7 +39,7 @@ main:has(> #setup), #app {
 .home, #app .appNav .mainLink {
   color: #1d3624;
   background-color: #edf5e6;
-  background-image: linear-gradient(90deg, #f8fff2 44%, #f8fff288 68%, #f8fff200 82%), url('spielauswahl-hintergrund.webp');
+  background-image: linear-gradient(90deg, #f8fff2 44%, #f8fff288 68%, #f8fff200 82%), var(--game-art);
   background-position: center, right 74%;
   background-size: 100% 100%, auto 116%;
   background-repeat: no-repeat;
@@ -157,6 +159,26 @@ main:has(> #setup) > .panel {
 }
 #menu .mode { border-color: #8ebba5; background: #fafffa; color: #203d31; }
 #menu .mode strong { font-size: inherit; margin-bottom: 5px; }
+#setup .level, #menu .mode {
+  --tile-wash: linear-gradient(90deg, #fffdf8f5 0%, #fffdf8e8 50%, #fffdf888 100%);
+  background-image: var(--tile-wash), var(--game-art);
+  background-position: center, right center;
+  background-size: 100% 100%, contain;
+  background-repeat: no-repeat;
+}
+#setup .level.selected {
+  --tile-wash: linear-gradient(90deg, #ffeadff7 0%, #ffe6d8e6 50%, #ffe6d88c 100%);
+  background-image: var(--tile-wash), var(--game-art);
+}
+#setup .start, #app #results #again {
+  color: #233621;
+  border: 2px solid #58744e;
+  background-color: #edf5e6;
+  background-image: linear-gradient(90deg, #f8fff2 44%, #f8fff2d6 66%, #f8fff222 100%), var(--game-art);
+  background-position: center, right center;
+  background-size: 100% 100%, auto 112%;
+  background-repeat: no-repeat;
+}
 #setup .start {
   width: 100%;
   min-height: 72px;
@@ -239,11 +261,25 @@ main:has(> #setup) > #playing {
 #playing .counter strong { white-space: nowrap; }
 
 /* Keep picture choices near the illustration, with a different layout in landscape. */
-#app #game .status { gap: 7px; }
+#app #game .puzzle-status {
+  grid-area: status;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: clamp(5px,1vw,12px);
+  border: 1px solid #a9c5b7;
+  border-radius: 12px;
+  background: #e5f2e8;
+}
+#app #game .status { gap: 5px 8px; }
+#app #game .timertrack { margin-top: 5px; }
+#app #game .content { grid-area: board; min-height: 0; }
+#app #game .gamefooter { grid-area: actions; }
+#app #game .status .stage { color: #234f3d; }
 #game .status .stage { min-width: 0; overflow-wrap: anywhere; }
-#game .status .num, #game .status .stage { font-size: clamp(12px,3vw,17px); }
+#game .status .num, #game .status .stage { font-size: clamp(14px,3.8vw,20px); }
 #game .status .clock { font-size: clamp(18px,4.2vw,26px); }
 #app #game .content { width: 100%; overflow: auto; gap: var(--space); }
+#app #game .task > * { flex-shrink: 0; }
 #app #game .figure { background: transparent; border: 0; }
 #app #game .sentence { --reading-base: clamp(20px,4.8vw,39px); line-height: 1.3; }
 #app #game .hole { min-height: 48px; --reading-base: clamp(17px,4vw,29px); }
@@ -275,7 +311,10 @@ main:has(> #setup) > #playing {
 }
 
 @media (orientation: portrait) {
+  #app.is-start #menu { display: flex; flex-direction: column; }
+  #app.is-start #modegrid { flex: 1 0 auto; }
   #app #game .content { justify-content: safe center; }
+  #app #game .word { min-height: clamp(57px,8dvh,112px); }
   #app #game .figure {
     width: min(100%,calc(min(100%,67dvh) * var(--field-scale,1)));
     max-height: none;
@@ -298,7 +337,18 @@ main:has(> #setup) > #playing {
   #playing .counter { font-size: calc(clamp(20px,2.4vw,30px) * var(--reading-scale,1)); }
   #playing .next { height: 100%; }
   #playing .wordcard { min-height: calc(clamp(120px,40dvh,520px) * var(--field-scale,1)); }
-  #app #game .content { grid-template-columns: clamp(28%,calc(46% * var(--field-scale,1)),60%) minmax(0,1fr); }
+  #app #game {
+    display: grid;
+    grid-template: 'status board' minmax(0,1fr) 'actions actions' auto /
+                   clamp(104px,15vw,205px) minmax(0,1fr);
+    gap: var(--space);
+  }
+  #app #game .puzzle-status { align-self: start; }
+  #app #game .status { align-items: stretch; flex-direction: column; }
+  #app #game .status .clock { text-align: left; }
+  #app #game .status .btn { padding-inline: 5px; }
+  #app #game .content { align-self: stretch; grid-template-columns: clamp(28%,calc(46% * var(--field-scale,1)),60%) minmax(0,1fr); }
+  #app #game .figure { height: auto; aspect-ratio: 3 / 2; }
   #app #game .task { justify-content: safe center; }
   #app #game .sentence { --reading-base: clamp(18px,3.5vw,35px); }
   #app #game .word { --reading-base: clamp(17px,2.3vw,29px); }
@@ -307,11 +357,16 @@ main:has(> #setup) > #playing {
 }
 @media (orientation: landscape) and (max-height: 460px) {
   main:has(> #setup), #app { --space: 8px; --target: 56px; }
+  #app:has(> #game:not(.hidden)) > header { grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto; }
+  #app:has(> #game:not(.hidden)) > header > div:first-child { display: none; }
+  #app:has(> #game:not(.hidden)) .appNav { grid-area: 1 / 1; }
+  #app:has(> #game:not(.hidden)) > header .display-settings { grid-area: 1 / 2; }
   #app #game .word { min-height: 49px; }
+  #app #game .task { justify-content: flex-start; }
   #app #game .feedback { min-height: 20px; }
 }
 @media (orientation: portrait) and (max-height: 760px) {
   #app #game .content { gap: 7px; }
-  #app #game .figure { width: min(100%,calc(min(100%,51dvh) * var(--field-scale,1))); }
+  #app #game .figure { width: min(100%,calc(min(100%,44dvh) * var(--field-scale,1))); }
   #app #game .task { gap: 5px; }
 }

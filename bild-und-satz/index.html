@@ -111,7 +111,7 @@ h1{font-size:clamp(24px,6vw,31px);line-height:1.15;margin:9px 0 9px}.intro{font-
 @media (orientation:landscape) and (max-height:460px){
  #game .word{--reading-base:clamp(15px,2vw,19px)}
 }
-</style><link rel="stylesheet" href="beach.css"><link rel="stylesheet" href="../display-settings.css?v=21"><link rel="stylesheet" href="../game-layout.css?v=23"><script src="../display-settings.js"></script><script src="beach.js"></script></head><body><div id="app" class="is-start">
+</style><link rel="stylesheet" href="beach.css"><link rel="stylesheet" href="../display-settings.css?v=21"><link rel="stylesheet" href="../game-layout.css?v=24"><script src="../display-settings.js"></script><script src="beach.js"></script></head><body><div id="app" class="is-start">
 <header><div><div class="brand">Blitzschnelle Spiele · Lücken füllen</div><div class="tagline">Lesen, schauen, Wörter zuordnen</div><div class="head-right" id="hinfo">60 Bildrätsel</div></div><nav class="appNav" aria-label="Navigation zur Spieleübersicht"><a id="backToGames" href="../" class="btn mainLink">‹ Zur Spielauswahl</a></nav><details class="display-settings" data-display-settings hidden><summary aria-label="Größe ändern" title="Größe ändern">Aa</summary></details></header>
 
 <section id="menu">
@@ -122,8 +122,8 @@ h1{font-size:clamp(24px,6vw,31px);line-height:1.15;margin:9px 0 9px}.intro{font-
 <p class="note">Dein persönlicher Rekord bleibt nur auf diesem Gerät gespeichert. Die Bilder und das Spiel funktionieren auch offline, nachdem die App vollständig geladen wurde.</p>
 </section>
 <section id="game" class="hidden" aria-label="Bildrätsel spielen">
-<div class="status"><button class="btn" id="goMenu">‹ Auswahl</button><span class="stage" id="stage"></span><span class="num" id="count"></span><span class="clock" id="clock">1:00</span></div>
-<div class="timertrack" id="timertrack"><div class="timerfill" id="timerfill"></div></div>
+<div class="puzzle-status"><div class="status"><button class="btn" id="goMenu">‹ Auswahl</button><span class="stage" id="stage"></span><span class="num" id="count"></span><span class="clock" id="clock">1:00</span></div>
+<div class="timertrack" id="timertrack"><div class="timerfill" id="timerfill"></div></div></div>
 <div class="content">
 <div class="figure"><img id="picture" alt="Bild zur Leseaufgabe" draggable="false"></div>
 <div class="task"><div class="sentence" id="sentence"></div><div class="wordgroups" id="words"></div><div class="feedback" id="feedback" aria-live="polite"></div></div>
@@ -133,9 +133,10 @@ h1{font-size:clamp(24px,6vw,31px);line-height:1.15;margin:9px 0 9px}.intro{font-
 <section id="results" class="hidden">
 <h2 id="resulttitle">Geschafft!</h2><p class="resultlead" id="resultintro"></p>
 <div class="score" id="score"></div>
+<div class="buttons"><button class="btn main" id="again">Noch einmal</button><button class="btn" id="choose">Andere Stufe</button></div>
 <section id="strandJourney" aria-label="Dein Strandweg"></section><div id="storageWarning" class="beachWarning" role="alert"></div>
 <p class="note" id="record"></p>
-<div class="buttons"><button class="btn main" id="again">Noch einmal</button><button class="btn" id="choose">Andere Stufe</button></div>
+
 <section class="previousRuns beachRecent" id="previousRuns"><h3>Deine letzten drei Durchgänge</h3><p class="note">Nur diese Spielstufe · auf diesem Gerät gespeichert.</p><div id="history" class="recentList"></div></section>
 
 </section>
