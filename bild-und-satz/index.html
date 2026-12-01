@@ -58,7 +58,14 @@ h1{font-size:clamp(24px,6vw,31px);line-height:1.15;margin:9px 0 9px}.intro{font-
 .word.wrong-shake{animation:word-wobble .38s ease-in-out;background:#fff1e7;border-color:#c88e64}
 @keyframes word-wobble{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px) rotate(-1deg)}40%,80%{transform:translateX(6px) rotate(1deg)}}
 @media(prefers-reduced-motion:reduce){.word.wrong-shake{animation:none}}
-</style><link rel="stylesheet" href="beach.css"><script src="beach.js"></script></head><body><div id="app">
+/* Only the round selection uses the extra vertical space. */
+#app.is-start{
+  --start-space:clamp(20px,calc(19dvh - 85px),126px);
+  padding-top:max(var(--start-space), env(safe-area-inset-top));
+}
+@media (max-width:540px){#app.is-start{--start-space:clamp(16px,calc(12dvh - 35px),56px)}}
+@media (max-height:460px){#app.is-start{--start-space:12px}}
+</style><link rel="stylesheet" href="beach.css"><script src="beach.js"></script></head><body><div id="app" class="is-start">
 <header><div><div class="brand">Blitzschnelle Spiele · Lücken füllen</div><div class="tagline">Lesen, schauen, Wörter zuordnen</div></div><div class="head-right" id="hinfo">60 Bildrätsel</div></header>
 <nav class="appNav" aria-label="Navigation zur Spieleübersicht"><a id="backToGames" href="../" class="btn mainLink">‹ Zur Spielauswahl</a></nav>
 <section id="menu">
@@ -98,7 +105,10 @@ const $=id=>document.getElementById(id);
 const MAX_SECONDS=60;
 let mode=0,deck=[],choicesByQuestion=[],index=0,states=[],wrong=0,attempted=new Set(),practice=false,remaining=60,timer=null,startedAt=0,drag=null,selected=null,pending=null,inGame=false;
 const rand=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b};
-const show=id=>['menu','game','results'].forEach(n=>$(n).classList.toggle('hidden',n!==id));
+function show(id){
+  $('app').classList.toggle('is-start',id==='menu');
+  ['menu','game','results'].forEach(n=>$(n).classList.toggle('hidden',n!==id));
+}
 function clearPending(){if(pending){clearTimeout(pending);pending=null}}
 function clearTimer(){if(timer){clearInterval(timer);timer=null}}
 function cancelDrag(){if(drag){drag.ghost?.remove();drag.source.classList.remove('dragged');drag=null;}document.querySelectorAll('.hole.target').forEach(e=>e.classList.remove('target'))}
