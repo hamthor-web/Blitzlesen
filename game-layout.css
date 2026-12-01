@@ -167,16 +167,18 @@ main:has(> #setup) > .panel {
 }
 #menu .mode { border-color: #8ebba5; background: #fafffa; color: #203d31; }
 #menu .mode strong { font-size: inherit; margin-bottom: 5px; }
-#setup .level, #menu .mode {
-  --tile-wash: linear-gradient(90deg, #fffdf8f5 0%, #fffdf8e8 50%, #fffdf888 100%);
-  background-image: var(--tile-wash), var(--game-art);
-  background-position: center, right center;
-  background-size: 100% 100%, contain;
-  background-repeat: no-repeat;
+#setup .level { --level-tile-image: url("stufenkachel-woerterlesen.webp"); }
+#menu .mode { --level-tile-image: url("stufenkachel-lueckenfuellen.webp"); }
+#setup .level::before, #menu .mode::before {
+  content: "";
+  flex: none;
+  width: min(100%, clamp(92px, 18dvh, 210px));
+  aspect-ratio: 429 / 403;
+  background: var(--level-tile-image) center / contain no-repeat;
 }
-#setup .level.selected {
-  --tile-wash: linear-gradient(90deg, #ffeadff7 0%, #ffe6d8e6 50%, #ffe6d88c 100%);
-  background-image: var(--tile-wash), var(--game-art);
+#setup .level:focus-visible, #menu .mode:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
 }
 #setup .start, #app #results #again {
   color: #233621;
@@ -390,11 +392,14 @@ main.is-start:has(> #setup) > header .title h1,
 #setup .level, #menu .mode {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  gap: 5px;
   min-height: 0;
   width: 100%;
-  aspect-ratio: 1;
-  padding: clamp(7px, 1.6vw, 20px);
+  padding: clamp(5px, 1vw, 12px);
+  border-color: transparent;
+  background: transparent;
+  text-align: center;
   font-size: clamp(19px, 3.5vw, 36px);
 }
 #setup .level small, #menu .mode small, #menu .mode em {
@@ -402,7 +407,7 @@ main.is-start:has(> #setup) > header .title h1,
   font-size: clamp(15px, 2.4vw, 24px);
   line-height: 1.2;
 }
-#menu .mode em { margin-block: 4px 0; padding-inline: 5px; align-self: flex-start; }
+#menu .mode em { margin-block: 4px 0; padding-inline: 5px; }
 #setup > .muted, #menu .note, #resultsPanel .difficult > p {
   font-size: clamp(16px, 2.6vw, 29px);
   color: #4a4339;
