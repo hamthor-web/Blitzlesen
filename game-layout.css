@@ -129,7 +129,7 @@ main:has(> #setup) > .panel {
   min-height: 0;
   gap: var(--space);
 }
-#setup h2, #menu h1 { margin: 0; font-size: clamp(25px, 4.5vw, 43px); line-height: 1.12; }
+#setup h2, #menu h2 { margin: 0; font-size: clamp(25px, 4.5vw, 43px); line-height: 1.12; }
 #setup .levels, #menu .modegrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -151,7 +151,7 @@ main:has(> #setup) > .panel {
   text-align: left;
   overflow-wrap: anywhere;
 }
-#setup .level.selected { border-color: #ad1d28; background: var(--accent-soft); box-shadow: inset 0 0 0 1px #ad1d28; }
+#setup .level.selected { border-color: #ad1d28; background-color: var(--accent-soft); box-shadow: inset 0 0 0 1px #ad1d28; }
 #setup .level small, #menu .mode small, #menu .mode em {
   font-size: clamp(14px, 2vw, 18px);
   line-height: 1.27;
@@ -293,26 +293,8 @@ main:has(> #setup) > #playing {
 #app #results .beachCard { margin: var(--space) 0; }
 #app .beachTools > button { flex: 1 1 165px; }
 
-/* Share the spare height across the two level rows. */
-@media (orientation: portrait) {
-  #setup {
-    flex: 1 0 auto;
-    align-content: stretch;
-    grid-template-rows: auto minmax(min-content, 1fr) auto auto;
-  }
-  #setup .levels { align-self: stretch; }
-  #setup .level { align-content: center; }
-  #setup .level small { margin-top: clamp(5px, 1dvh, 12px); }
-}
-@media (orientation: portrait) and (min-height: 1000px) {
-  #setup .level { font-size: clamp(26px, 4.7vw, 42px); }
-  #setup .level small { font-size: clamp(16px, 2.4vw, 21px); }
-  #setup .start { min-height: clamp(80px, 6dvh, 116px); }
-}
-
 @media (orientation: portrait) {
   #app.is-start #menu { display: flex; flex-direction: column; }
-  #app.is-start #modegrid { flex: 1 0 auto; }
   #app #game .content { justify-content: safe center; }
   #app #game .word { min-height: clamp(57px,8dvh,112px); }
   #app #game .figure {
@@ -325,7 +307,7 @@ main:has(> #setup) > #playing {
 @media (orientation: landscape) and (min-width: 560px) {
   #setup .levels, #menu .modegrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #menu .modegrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #setup .level, #menu .mode { min-height: clamp(96px,25dvh,220px); font-size: clamp(18px,2.4vw,31px); }
+  #setup .level, #menu .mode { font-size: clamp(18px,2.4vw,31px); }
   #setup .start { max-width: 36rem; justify-self: end; }
   main:has(> #setup) > #playing {
     grid-template: 'status word actions' minmax(min-content, 1fr) /
@@ -369,4 +351,57 @@ main:has(> #setup) > #playing {
   #app #game .content { gap: 7px; }
   #app #game .figure { width: min(100%,calc(min(100%,44dvh) * var(--field-scale,1))); }
   #app #game .task { gap: 5px; }
+}
+
+/* The app name and game title are distinct, readable headings. */
+main.is-start:has(> #setup) > header .title .eyebrow,
+#app.is-start > header .brand {
+  color: #554f45;
+  font-weight: 850;
+  font-size: clamp(21px, 4vw, 42px);
+  line-height: 1.12;
+}
+main.is-start:has(> #setup) > header .title h1,
+#app.is-start > header .game-heading {
+  margin: 4px 0;
+  font-size: clamp(30px, 6vw, 64px);
+  line-height: 1.08;
+}
+#app > header .game-heading {
+  margin: 0 0 3px;
+  color: #17684d;
+  font-size: clamp(22px, 3.8vw, 38px);
+}
+main.is-start:has(> #setup) > .profileBadge,
+#app.is-start > header #hinfo { font-size: clamp(16px, 2.7vw, 25px); }
+
+#setup { align-content: start; }
+#setup .levels, #menu .modegrid {
+  align-items: start;
+  grid-auto-rows: auto;
+}
+#setup .level, #menu .mode {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: clamp(7px, 1.6vw, 20px);
+  font-size: clamp(19px, 3.5vw, 36px);
+}
+#setup .level small, #menu .mode small, #menu .mode em {
+  color: #3b392f;
+  font-size: clamp(15px, 2.4vw, 24px);
+  line-height: 1.2;
+}
+#menu .mode em { margin-block: 4px 0; padding-inline: 5px; align-self: flex-start; }
+#setup > .muted, #menu .note, #resultsPanel .difficult > p {
+  font-size: clamp(16px, 2.6vw, 29px);
+  color: #4a4339;
+}
+#resultsPanel .difficult h2 { font-size: clamp(23px, 4vw, 42px); }
+
+@media (orientation: landscape) and (max-width: 720px) {
+  #setup .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
