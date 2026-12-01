@@ -81,15 +81,44 @@ h1{font-size:clamp(24px,6vw,31px);line-height:1.15;margin:9px 0 9px}.intro{font-
  .content{grid-template-columns:clamp(28%,calc(43%*var(--field-scale,1)),60%) minmax(0,1fr)}
  .figure{height:min(100%,calc(100%*var(--field-scale,1)));align-self:center}
 }
+
+/* Keep the controls within reach while the puzzle and result can scroll. */
+#app header{position:relative;min-height:48px;height:auto;z-index:5}
+#app .head-right{margin-inline-start:auto;white-space:normal;overflow-wrap:anywhere;max-width:28%}
+#app .btn{min-height:44px;font-size:14px}
+#game .content{overflow:auto}
+#game .word{min-height:48px}
+@media (orientation:portrait){
+ #app{gap:6px;padding-inline:clamp(8px,2vw,18px)}
+ #app.is-start{--start-space:clamp(12px,4dvh,62px)}
+ #menu .modegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,17px)}
+ #menu .mode{min-height:clamp(92px,12dvh,210px);padding:clamp(8px,2vw,17px);overflow-wrap:anywhere}
+ #menu .mode strong{font-size:clamp(16px,4vw,26px)}
+ #menu .mode small,#menu .mode em{font-size:clamp(13px,3vw,16px)}
+ #menu .intro{font-size:clamp(14px,3.8vw,18px)}
+ #menu .practice{font-size:clamp(15px,3.8vw,18px)}
+ #game .content{width:100%;justify-content:safe center;gap:clamp(9px,1.8dvh,24px)}
+ #game .figure{flex:0 0 auto;align-self:center;width:min(100%,calc(min(100%,68dvh)*var(--field-scale,1)));aspect-ratio:3/2;min-height:0;max-height:none}
+ #game .task{flex:0 0 auto;align-self:center;width:min(100%,calc(100%*var(--field-scale,1)));gap:7px}
+ #game .sentence{--reading-base:clamp(18px,4.7vw,32px);line-height:1.55}
+ #game .hole{--reading-base:clamp(15px,4vw,24px);min-height:44px}
+ #game .wordgroups.one .wordgroup{grid-template-columns:1fr}
+ #game .wordgroup{gap:6px}
+ #game .word{--reading-base:clamp(17px,4.6vw,27px);min-height:clamp(48px,5.5dvh,76px);padding:6px}
+ #game .feedback{--reading-base:clamp(13px,3.5vw,16px);min-height:24px;max-height:none}
+ #game .gamefooter:has(.hidden#reset):not(:has(.right .btn:not(.hidden))){display:none}
+}
+@media (orientation:landscape) and (max-height:460px){
+ #game .word{--reading-base:clamp(15px,2vw,19px)}
+}
 </style><link rel="stylesheet" href="beach.css"><link rel="stylesheet" href="../display-settings.css"><script src="../display-settings.js"></script><script src="beach.js"></script></head><body><div id="app" class="is-start">
-<header><div><div class="brand">Blitzschnelle Spiele · Lücken füllen</div><div class="tagline">Lesen, schauen, Wörter zuordnen</div></div><div class="head-right" id="hinfo">60 Bildrätsel</div></header>
+<header><div><div class="brand">Blitzschnelle Spiele · Lücken füllen</div><div class="tagline">Lesen, schauen, Wörter zuordnen</div></div><div class="head-right" id="hinfo">60 Bildrätsel</div><details class="display-settings" data-display-settings hidden><summary aria-label="Größe ändern" title="Größe ändern">Aa</summary></details></header>
 <nav class="appNav" aria-label="Navigation zur Spieleübersicht"><a id="backToGames" href="../" class="btn mainLink">‹ Zur Spielauswahl</a></nav>
 <section id="menu">
 <h1>Welche Runde spielst du?</h1>
-<p class="intro">Schau dir das Bild an, lies den Satz und tippe auf das richtige Wort. Es fliegt direkt in die passende Lücke. Du kannst die Wörter auch ziehen. Du hast normalerweise <strong>eine Minute</strong> Zeit. Jede Stufe enthält 30 unterschiedliche Bildrätsel. Die Auswahlwörter werden bei jeder neuen Runde neu gemischt.</p>
+<p class="intro">Schau dir das Bild an und lies den Satz. Tippe auf das passende Wort oder zieh es in die Lücke.</p>
 <div class="modegrid" id="modegrid"></div>
 <label class="practice"><input type="checkbox" id="practice"><span><strong>Ohne Zeitlimit üben</strong><br>Alle 30 Aufgaben in Ruhe ansehen, vor- und zurückblättern.</span></label>
-<details class="display-settings" data-display-settings hidden><summary>Größe ändern</summary></details>
 <p class="note">Dein persönlicher Rekord bleibt nur auf diesem Gerät gespeichert. Die Bilder und das Spiel funktionieren auch offline, nachdem die App vollständig geladen wurde.</p>
 </section>
 <section id="game" class="hidden" aria-label="Bildrätsel spielen">
@@ -104,7 +133,6 @@ h1{font-size:clamp(24px,6vw,31px);line-height:1.15;margin:9px 0 9px}.intro{font-
 <section id="results" class="hidden">
 <h2 id="resulttitle">Geschafft!</h2><p class="resultlead" id="resultintro"></p>
 <div class="score" id="score"></div>
-<details class="display-settings" data-display-settings hidden><summary>Größe ändern</summary></details>
 <section id="strandJourney" aria-label="Dein Strandweg"></section><div id="storageWarning" class="beachWarning" role="alert"></div>
 <p class="note" id="record"></p>
 <section class="previousRuns beachRecent" id="previousRuns"><h3>Deine letzten drei Durchgänge</h3><p class="note">Nur diese Spielstufe · auf diesem Gerät gespeichert.</p><div id="history" class="recentList"></div></section>
@@ -146,8 +174,8 @@ function storageWarning(message){$('storageWarning').textContent=message}
 
 MODES.forEach((m,i)=>{const b=document.createElement('button');b.className='mode';const a=document.createElement('strong'),s=document.createElement('small'),p=document.createElement('em');a.textContent=(i+1)+'. '+m[0];s.textContent=m[1];p.textContent=DATA[m[2]].length+' Bilder · 1 Minute';b.append(a,s,p);b.addEventListener('click',()=>start(i));$('modegrid').append(b)});
 function start(m){strandJourney.stop();clearPending();cancelDrag();clearTimer();mode=m;practice=$('practice').checked;deck=MODES[m][3]?rand(DATA[MODES[m][2]]):[...DATA[MODES[m][2]]];choicesByQuestion=deck.map(wordOrderForRound);index=0;states=deck.map(q=>({words:q.answers.map(()=>null),touches:0,repeated:false}));wrong=0;attempted=new Set();selected=null;remaining=MAX_SECONDS;inGame=true;show('game');$('stage').textContent=MODES[m][0];$('clock').classList.toggle('hidden',practice);$('timertrack').classList.toggle('hidden',practice);$('prev').classList.toggle('hidden',!practice);$('next').classList.toggle('hidden',!practice);$('reset').classList.toggle('hidden',!practice);showQuestion();if(!practice){startedAt=performance.now();timer=setInterval(tick,100);tick();}}
-function tick(){if(!inGame||practice)return;remaining=Math.max(0,MAX_SECONDS-Math.floor((performance.now()-startedAt)/1000));const seconds=Math.max(0,MAX_SECONDS-(performance.now()-startedAt)/1000);$('clock').textContent='0:'+String(remaining).padStart(2,'0');$('timerfill').style.width=(seconds/MAX_SECONDS*100)+'%';$('timerfill').classList.toggle('low',seconds<=15);if(seconds<=0)finish('time')}
-function showQuestion(){clearFlights();clearPending();cancelDrag();selected=null;const q=deck[index],state=states[index];$('count').textContent=(index+1)+' / '+deck.length;$('picture').src=q.image;$('picture').alt=q.description;$('next').textContent=index===deck.length-1?'Auswertung ›':'Weiter ›';$('prev').disabled=index===0;render();feedback(state.words.every(Boolean)?'Richtig gelöst!':'Tippe auf das passende Wort oder ziehe es in die Lücke.',state.words.every(Boolean)?'ok':'');preloadNext()}
+function tick(){if(!inGame||practice)return;remaining=Math.max(0,MAX_SECONDS-Math.floor((performance.now()-startedAt)/1000));const seconds=Math.max(0,MAX_SECONDS-(performance.now()-startedAt)/1000);$('clock').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');$('timerfill').style.width=(seconds/MAX_SECONDS*100)+'%';$('timerfill').classList.toggle('low',seconds<=15);if(seconds<=0)finish('time')}
+function showQuestion(){$('game').querySelector('.content').scrollTop=0;clearFlights();clearPending();cancelDrag();selected=null;const q=deck[index],state=states[index];$('count').textContent=(index+1)+' / '+deck.length;$('picture').src=q.image;$('picture').alt=q.description;$('next').textContent=index===deck.length-1?'Auswertung ›':'Weiter ›';$('prev').disabled=index===0;render();feedback(state.words.every(Boolean)?'Richtig gelöst!':'Tippe auf das passende Wort oder ziehe es in die Lücke.',state.words.every(Boolean)?'ok':'');preloadNext()}
 function preloadNext(){if(index+1<deck.length){const im=new Image();im.src=deck[index+1].image}}
 function render(){const q=deck[index],state=states[index],sent=$('sentence');sent.replaceChildren();q.sentence.split('___').forEach((part,i)=>{sent.append(document.createTextNode(part));if(i<q.answers.length){const h=document.createElement('span');h.className='hole tapslot'+(state.words[i]?' filled':'');h.dataset.slot=i;h.textContent=state.words[i]||'________';h.setAttribute('aria-label',state.words[i]?'Lücke '+(i+1)+': '+state.words[i]:'Lücke '+(i+1));h.addEventListener('click',()=>{if(selected)drop(selected,i)});sent.append(h)}});
 const container=$('words');container.className='wordgroups'+(q.groups.length===1?' one':'');container.replaceChildren();choicesByQuestion[index].forEach((choices,gi)=>{const g=document.createElement('div');g.className='wordgroup';for(const word of choices){const b=document.createElement('button');b.className='word'+(state.words.includes(word)?' used':'')+(selected?.word===word&&selected.group===gi?' selected':'');b.textContent=word;b.disabled=Boolean(state.words[gi]);b.setAttribute('aria-label','Wortkarte '+word);b.dataset.group=gi;b.addEventListener('pointerdown',e=>beginDrag(e,{word,group:gi},b));b.addEventListener('click',e=>{if(e.detail===0&&!drag)tapWord({word,group:gi},b)});g.append(b)}container.append(g)})}
