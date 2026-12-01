@@ -221,6 +221,23 @@ main:has(> #setup) > #playing {
 #app #results .beachCard { margin: var(--space) 0; }
 #app .beachTools > button { flex: 1 1 165px; }
 
+/* Share the spare height across the two level rows. */
+@media (orientation: portrait) {
+  #setup {
+    flex: 1 0 auto;
+    align-content: stretch;
+    grid-template-rows: auto minmax(min-content, 1fr) auto auto;
+  }
+  #setup .levels { align-self: stretch; }
+  #setup .level { align-content: center; }
+  #setup .level small { margin-top: clamp(5px, 1dvh, 12px); }
+}
+@media (orientation: portrait) and (min-height: 1000px) {
+  #setup .level { font-size: clamp(26px, 4.7vw, 42px); }
+  #setup .level small { font-size: clamp(16px, 2.4vw, 21px); }
+  #setup .start { min-height: clamp(80px, 6dvh, 116px); }
+}
+
 @media (orientation: portrait) {
   #app #game .content { justify-content: safe center; }
   #app #game .figure {
