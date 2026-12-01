@@ -167,8 +167,8 @@ main:has(> #setup) > .panel {
 }
 #menu .mode { border-color: #8ebba5; background: #fafffa; color: #203d31; }
 #menu .mode strong { font-size: inherit; margin-bottom: 5px; }
-#setup .level { --level-tile-image: url("stufenkachel-woerterlesen.webp"); }
-#menu .mode { --level-tile-image: url("stufenkachel-lueckenfuellen.webp"); }
+#setup .level { --level-tile-image: url("stufenkachel-woerterlesen.webp?v=2"); }
+#menu .mode { --level-tile-image: url("stufenkachel-lueckenfuellen.webp?v=2"); }
 #setup .level::before, #menu .mode::before {
   content: "";
   flex: none;
