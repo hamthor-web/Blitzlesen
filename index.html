@@ -27,6 +27,15 @@ body.chooser-open{overflow:hidden}
 .chooser-dialog .cancel{width:100%;border:0;background:none;color:#355b51;font-size:14px;text-decoration:underline;margin:15px 0 0;cursor:pointer}
 /* Lesetreppen der letzten Runden: gleiche gruen-gelbe Logik beider Einzelspiele. */
 .progress-panel{margin:24px auto 0;max-width:850px;text-align:left}
+.progress-overview{border:2px solid #badaed;border-radius:18px;background:#fffefb;box-shadow:0 9px 20px #235f8a16}
+.progress-overview summary{display:flex;align-items:center;gap:clamp(10px,3vw,20px);padding:10px 14px;cursor:pointer;list-style:none;border-radius:16px;color:#0c4182;font-size:clamp(16px,4vw,23px);font-weight:850}
+.progress-overview summary::-webkit-details-marker{display:none}
+.progress-overview summary:hover{background:#eaf7ff}
+.progress-overview summary:focus-visible{outline:2px solid #0c4182;outline-offset:3px}
+.progress-overview summary img{display:block;width:clamp(84px,24vw,134px);height:auto;flex:none;border-radius:10px}
+.progress-overview-chevron{width:.55em;height:.55em;flex:none;margin:0 4px 4px auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.progress-overview[open] .progress-overview-chevron{transform:rotate(225deg);margin-bottom:0}
+.progress-overview-body{padding:14px 12px 12px;border-top:1px solid #d5e8f4}
 .progress-head{display:flex;gap:14px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
 .progress-head h2{margin:0;font-size:clamp(21px,4.6vw,29px);color:#0c4182}
 .progress-head p{margin:0;font-size:13px;color:#47657a}
@@ -99,12 +108,17 @@ body.chooser-open{overflow:hidden}
 .legacy-progress p{font-size:13px;line-height:1.45;margin:0 0 11px}
 .legacy-progress button{font:inherit;font-size:14px;font-weight:750;min-height:43px;border:1.5px solid #81a98d;border-radius:12px;background:#e4f5df;color:#1c4d32;padding:9px 14px;cursor:pointer}
 </style></head><body><main class="shell"><div class="brand"><img src="icons/icon-192.png?v=6" alt="Blitz und Spiele"><h1>Blitzschnelle Spiele</h1></div><p class="subtitle">Such dir ein Spiel aus!</p><section class="profile" id="selectedProfileBar" hidden aria-label="Ausgewähltes Kinderprofil"><div class="profile-info">Heute spielt: <span class="profile-name" id="profileName"></span></div><button id="change" type="button">Anderes Kind</button></section><div class="cards"><a class="game-card" href="woerterlesen/"><div class="card-img"><span class="book" aria-hidden="true">📖</span></div><h2>Wörter lesen</h2><div class="flash">Blitzschnell!</div><div class="hint">Wie viele Wörter schaffst du?</div></a><a class="game-card" href="bild-und-satz/"><div class="card-img"><img src="home-luecken.webp" alt="Hase sitzt im Korb"></div><h2>Lücken füllen</h2><div class="flash">Blitzschnell!</div><div class="hint">Finde die passenden Wörter!</div></a></div><p class="note">Zwei Spiele · eine App · beide offline nutzbar</p><section class="progress-panel" id="progressPanel" hidden aria-label="Deine bisherigen Lesetreppen">
-  <div class="progress-head"><h2>Deine Lesetreppen</h2><p id="progressIntro"></p></div>
-  <div class="progress-legend"><span><i class="legend-dot good"></i>geschafft</span><span><i class="legend-dot retry"></i>noch einmal</span></div>
-  <div class="progress-grid">
-    <section class="progress-group"><h3>Wörter lesen</h3><p>Wie viele Wörter schaffst du in einer Minute?</p><div id="wordSteps"></div></section>
-    <section class="progress-group"><h3>Lücken füllen</h3><p>Wie viele Sätze schaffst du in einer Minute?</p><div id="pictureSteps"></div></section>
-  </div>
+  <details class="progress-overview" id="progressOverview">
+    <summary><img src="spielstaende-strand.webp" width="540" height="480" alt=""><span>Spielstände-Übersicht</span><span class="progress-overview-chevron" aria-hidden="true"></span></summary>
+    <div class="progress-overview-body">
+      <div class="progress-head"><h2>Deine Lesetreppen</h2><p id="progressIntro"></p></div>
+      <div class="progress-legend"><span><i class="legend-dot good"></i>geschafft</span><span><i class="legend-dot retry"></i>noch einmal</span></div>
+      <div class="progress-grid">
+        <section class="progress-group"><h3>Wörter lesen</h3><p>Wie viele Wörter schaffst du in einer Minute?</p><div id="wordSteps"></div></section>
+        <section class="progress-group"><h3>Lücken füllen</h3><p>Wie viele Sätze schaffst du in einer Minute?</p><div id="pictureSteps"></div></section>
+      </div>
+    </div>
+  </details>
   <section class="difficult-panel" id="difficultPanel" hidden aria-label="Persönliche Wörter zum Wiederholen"><h3>Meine Wörter zum Wiederholen</h3><ul class="difficult-list" id="homeDifficultWords"></ul></section>
   <section class="legacy-progress" id="legacyProgress" hidden aria-label="Frühere Spielergebnisse">
     <h3>Bisherige Ergebnisse</h3>
@@ -185,6 +199,7 @@ function showChooser(){
   for(const p of profiles.filter(p=>p.id!=='previous-results')){const b=document.createElement('button');b.type='button';b.textContent=p.name;b.addEventListener('click',()=>chooseProfile(p.id));list.append(b)}
   $('message').textContent='';$('profileDialog').hidden=false;
   $('progressPanel').hidden=true; // Beim Profilwechsel keine Ergebnisse im Hintergrund zeigen.
+  $('progressOverview').open=false;
   $('difficultPanel').hidden=true;
   $('cancelChooser').hidden=!unlockedProfile();
   document.body.classList.add('chooser-open');document.querySelector('main').inert=true;
