@@ -8,15 +8,15 @@
   box-sizing: border-box;
   display: grid;
   place-items: center;
-  min-width: 56px;
-  min-height: 56px;
+  min-width: 64px;
+  min-height: 64px;
   padding: 3px 8px;
   border: 2px solid var(--display-border, #d2c8b7);
   border-radius: 12px;
   background: var(--display-background, #fffdfa);
   color: inherit;
   cursor: pointer;
-  font-size: 24px;
+  font-size: 27px;
   font-weight: 850;
   line-height: 1;
   list-style: none;
@@ -59,102 +59,4 @@
   margin: 0;
   padding: 0;
   accent-color: var(--display-accent, #a63734);
-}
-
-/* The main game controls share a large, readable touch target. */
-.home,
-#app .appNav .mainLink,
-#app #game .btn,
-#app #results .btn,
-#app .beachTools button,
-#setup .start,
-#done .actions button {
-  min-height: 56px;
-  padding: 10px 16px;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.25;
-}
-.home,
-#app .appNav .mainLink {
-  min-inline-size: min(185px, 100%);
-  justify-content: center;
-  text-align: center;
-  color: var(--app-nav-ink, #7a2d2b);
-  background: var(--app-nav-bg, #fff5eb);
-  border: 2px solid var(--app-nav-border, #cc9690);
-}
-#app .appNav {
-  --app-nav-ink: #214e3c;
-  --app-nav-bg: #e5f3e8;
-  --app-nav-border: #8db4a0;
-}
-#app .gamefooter,
-#app .gamefooter .right {
-  flex-wrap: wrap;
-  gap: 8px;
-}
-#app .gamefooter .right { margin-inline-start: auto; }
-#app .status .stage { min-width: 0; overflow-wrap: anywhere; }
-#done .actions button { min-inline-size: min(135px, 100%); }
-
-@media (max-width: 540px) {
-  header:has(> .home) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 8px 12px;
-  }
-  header > .home { grid-area: 2 / 1 / 3 / -1; justify-self: start; }
-  header:has(> .home) .title { grid-area: 1 / 1; text-align: left; }
-  header:has(> .home) .display-settings { grid-area: 1 / 2; }
-}
-@media (orientation: portrait) and (max-width: 540px) {
-  #playing { min-height: max(350px, calc(100dvh - 185px)); }
-}
-
-/* Keep the round choices and the start button together in portrait. */
-@media (orientation: portrait) {
-  main.is-start:has(#setup:not(.hide)) {
-    max-width: 900px;
-    padding-top: clamp(16px, 3dvh, 42px);
-  }
-  #setup {
-    display: grid;
-    min-height: 0;
-    grid-template-rows: auto auto auto auto;
-    gap: clamp(12px, 2vw, 18px);
-    padding: clamp(12px, 2.6vw, 24px);
-  }
-  #setup h2 { font-size: clamp(22px, 4vw, 30px); }
-  #setup .levels {
-    align-self: stretch;
-    grid-auto-rows: 1fr;
-    gap: clamp(8px, 2vw, 16px);
-    margin: 0;
-  }
-  #setup .level {
-    min-height: clamp(104px, 16vw, 142px);
-    padding: 10px 8px;
-    font-size: clamp(19px, 3.8vw, 26px);
-    color: #373430;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-  #setup .level small {
-    font-size: clamp(14px, 2.7vw, 17px);
-    color: #635849;
-    line-height: 1.35;
-  }
-  #setup .level.selected { border-color: #bf2633; }
-  #setup .start {
-    justify-self: stretch;
-    width: 100%;
-    min-height: 60px;
-    font-size: 22px;
-  }
-  #setup .muted { margin: 0; font-size: 14px; }
-  #resultsPanel .difficult { padding-top: 0; }
-  #resultsPanel .difficultChip { font-size: 17px; }
-  #resultsPanel .difficultChip button { min-height: 48px; padding-inline: 9px; font-size: 14px; }
 }

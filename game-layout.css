@@ -1,0 +1,261 @@
+/* Shared touch targets and spacing for both games. */
+main:has(> #setup), #app {
+  --edge: clamp(8px, 1.5vw, 22px);
+  --space: clamp(8px, 1.5dvh, 18px);
+  --target: 64px;
+  --control-text: clamp(18px, 4vw, 23px);
+  --surface: #fffaf0;
+  --accent-strong: #ac1c29;
+  --accent-soft: #ffeadf;
+}
+#app {
+  --surface: #f2faef;
+  --accent-strong: #17684d;
+  --accent-soft: #dcefe3;
+}
+.home, #app .appNav .mainLink, #app #game .btn, #app #results .btn,
+#app .beachTools button, #setup .start, #done .actions button {
+  min-height: var(--target);
+  min-width: 56px;
+  padding: 9px clamp(10px, 2vw, 20px);
+  border-radius: 12px;
+  font-size: var(--control-text);
+  font-weight: 850;
+  line-height: 1.18;
+  text-align: center;
+  touch-action: manipulation;
+}
+.home, #app .appNav .mainLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--accent-strong);
+  border: 2px solid var(--accent-strong);
+  margin: 0;
+}
+.home:focus-visible, #app .btn:focus-visible, .mode:focus-visible,
+#setup button:focus-visible, #app .practice:focus-within {
+  outline: 3px solid #925410;
+  outline-offset: 3px;
+}
+
+/* A narrow safety gutter keeps controls clear of notches and window edges. */
+main:has(> #setup), main.is-start:has(> #setup), #app, #app.is-start {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: max(4px, env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
+}
+main:has(> #setup) {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+main:has(> #setup) > header, #app > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content max-content;
+  align-items: center;
+  gap: var(--space);
+  height: auto;
+  min-height: var(--target);
+  padding: 4px 0;
+  margin: 0;
+  background: var(--surface);
+  border-radius: 0;
+}
+main:has(> #setup) > header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+}
+main:has(> #setup) > header .title { grid-area: 1 / 1; text-align: left; }
+main:has(> #setup) > header .title h1 { font-size: clamp(23px, 4vw, 40px); }
+main:has(> #setup) > header .home { grid-area: 1 / 2; justify-self: stretch; }
+main:has(> #setup) > header .display-settings { grid-area: 1 / 3; }
+#app > header .brand { font-size: clamp(19px, 3.6vw, 32px); }
+#app > header .head-right { margin: 0; max-width: none; text-align: left; }
+#app .appNav { display: block; grid-area: 1 / 2; }
+#app > header .display-settings { grid-area: 1 / 3; }
+main:has(> #setup) > .profileBadge { margin: 4px 0; font-size: 14px; }
+@media (max-width: 540px) {
+  main:has(> #setup) > header, #app > header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 5px 8px;
+  }
+  main:has(> #setup) > header .display-settings, #app > header .display-settings { grid-area: 1 / 2; }
+  main:has(> #setup) > header .home, #app .appNav { grid-area: 2 / 1 / 3 / -1; }
+  #app .appNav .mainLink { width: 100%; }
+}
+
+@media (max-width: 540px) {
+  main:has(> #playing:not(.hide)) > header, #app:has(> #game:not(.hidden)) > header {
+    grid-template-rows: auto;
+  }
+  main:has(> #playing:not(.hide)) > header .title, #app:has(> #game:not(.hidden)) > header > div:first-child {
+    display: none;
+  }
+  main:has(> #playing:not(.hide)) > header .home, #app:has(> #game:not(.hidden)) .appNav { grid-area: 1 / 1; }
+}
+
+/* Selection surfaces fill the width, with large labels and a nearby start. */
+main:has(> #setup) > .panel {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin: var(--space) 0 0;
+  padding: 0;
+  background: transparent;
+}
+#setup {
+  display: grid;
+  align-content: start;
+  grid-template-rows: auto auto auto auto;
+  min-height: 0;
+  gap: var(--space);
+}
+#setup h2, #menu h1 { margin: 0; font-size: clamp(25px, 4.5vw, 43px); line-height: 1.12; }
+#setup .levels, #menu .modegrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--space);
+  margin: 0;
+}
+#setup .level, #menu .mode {
+  min-width: 0;
+  min-height: clamp(105px, 15dvh, 224px);
+  padding: clamp(9px, 2vw, 22px);
+  border: 2px solid #c7ac92;
+  border-radius: 14px;
+  background: #fffdf8;
+  color: #302924;
+  font-weight: 850;
+  font-size: clamp(19px, 4.2vw, 34px);
+  line-height: 1.16;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#setup .level.selected { border-color: #ad1d28; background: var(--accent-soft); box-shadow: inset 0 0 0 1px #ad1d28; }
+#setup .level small, #menu .mode small, #menu .mode em {
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: 1.27;
+  font-weight: 600;
+}
+#menu .mode { border-color: #8ebba5; background: #fafffa; color: #203d31; }
+#menu .mode strong { font-size: inherit; margin-bottom: 5px; }
+#setup .start {
+  width: 100%;
+  min-height: 72px;
+  justify-self: stretch;
+  text-align: center;
+  font-size: clamp(23px, 5vw, 34px);
+}
+#setup > .muted, #menu .intro { margin: 0; font-size: clamp(15px, 2vw, 18px); }
+#resultsPanel .difficult { padding: var(--space) 0; }
+#resultsPanel .difficultChip { font-size: 17px; }
+#resultsPanel .difficultChip button { min-height: 48px; font-size: 15px; padding: 7px 10px; }
+#app { gap: var(--space); }
+#app #menu, #app #results { padding: 0 2px 6px; }
+#app #menu .intro { max-width: none; margin-block: 10px 12px; }
+#app #menu .practice { min-height: var(--target); margin: var(--space) 0; font-size: var(--control-text); }
+#app #menu .practice input { width: 28px; height: 28px; }
+
+/* The word and the next action fill the available view. */
+main:has(> #setup) > #playing {
+  flex: 1;
+  display: grid;
+  min-height: 0;
+  grid-template: 'stats' auto 'timer' auto 'word' minmax(min-content, 1fr) 'next' auto 'count' auto / minmax(0, 1fr);
+  gap: var(--space);
+}
+#playing .stats { grid-area: stats; font-size: clamp(13px, 3.8vw, 20px); }
+#playing .timerTrack { grid-area: timer; margin: 0; }
+#playing .wordcard {
+  grid-area: word;
+  width: min(100%,calc(100% * var(--field-scale,1)));
+  align-self: stretch;
+  min-height: calc(clamp(135px,28dvh,500px) * var(--field-scale,1));
+  margin: 0 auto;
+  background: #fffef9;
+  border: 2px solid #c5ab95;
+  container-type: inline-size;
+  line-height: 1.07;
+}
+#wordText {
+  min-width: 0;
+  font-size: calc(max(28px,min(clamp(42px,11vw,120px),92cqi / var(--word-width,3))) * var(--reading-scale,1));
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+#playing .controls { grid-area: next; }
+#playing .next {
+  width: 100%;
+  height: auto;
+  min-height: clamp(74px,13dvh,130px);
+  border-radius: 14px;
+  padding: 12px;
+  font-size: clamp(25px, 6vw, 48px);
+}
+#playing .counter { grid-area: count; margin: 4px 0 0; font-size: 15px; }
+
+/* Keep picture choices near the illustration, with a different layout in landscape. */
+#app #game .status { gap: 7px; }
+#game .status .stage { min-width: 0; overflow-wrap: anywhere; }
+#game .status .num, #game .status .stage { font-size: clamp(12px,3vw,17px); }
+#game .status .clock { font-size: clamp(18px,4.2vw,26px); }
+#app #game .content { width: 100%; overflow: auto; gap: var(--space); }
+#app #game .figure { background: transparent; border: 0; }
+#app #game .sentence { --reading-base: clamp(20px,4.8vw,39px); line-height: 1.3; }
+#app #game .hole { min-height: 48px; --reading-base: clamp(17px,4vw,29px); }
+#app #game .word { min-height: clamp(58px,7dvh,88px); --reading-base: clamp(18px,4.5vw,32px); border-color: #8cb19c; }
+#app #game .feedback { --reading-base: clamp(14px,3.8vw,18px); }
+#app #game .gamefooter, #app #game .gamefooter .right { flex-wrap: wrap; gap: 6px; }
+#game .gamefooter .right { margin-inline-start: auto; }
+#game .gamefooter:has(#reset.hidden):not(:has(.right .btn:not(.hidden))) { display: none; }
+#app #results .buttons { margin-block: var(--space); }
+#app #results .buttons > button { flex: 1 1 140px; }
+#app #results .beachCard { margin: var(--space) 0; }
+#app .beachTools > button { flex: 1 1 165px; }
+
+@media (orientation: portrait) {
+  #app #game .content { justify-content: safe center; }
+  #app #game .figure {
+    width: min(100%,calc(min(100%,67dvh) * var(--field-scale,1)));
+    max-height: none;
+    aspect-ratio: 3 / 2;
+  }
+  #app #game .wordgroups.one .wordgroup { grid-template-columns: 1fr; }
+}
+@media (orientation: landscape) and (min-width: 560px) {
+  #setup .levels, #menu .modegrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #menu .modegrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #setup .level, #menu .mode { min-height: clamp(96px,25dvh,220px); font-size: clamp(18px,2.4vw,31px); }
+  #setup .start { max-width: 36rem; justify-self: end; }
+  main:has(> #setup) > #playing {
+    grid-template: 'stats stats' auto 'timer timer' auto 'word next' minmax(min-content, 1fr) 'count count' auto /
+                   minmax(0, 1fr) minmax(150px, 28%);
+  }
+  #playing .controls { align-self: stretch; }
+  #playing .next { height: 100%; }
+  #playing .wordcard { min-height: calc(clamp(120px,40dvh,520px) * var(--field-scale,1)); }
+  #app #game .content { grid-template-columns: clamp(28%,calc(46% * var(--field-scale,1)),60%) minmax(0,1fr); }
+  #app #game .task { justify-content: safe center; }
+  #app #game .sentence { --reading-base: clamp(18px,3.5vw,35px); }
+  #app #game .word { --reading-base: clamp(17px,2.3vw,29px); }
+  #app #results .beachCard:not(.hidden) { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: start; }
+  #app #results .beachResult { border-top: 0; }
+}
+@media (orientation: landscape) and (max-height: 460px) {
+  main:has(> #setup), #app { --space: 8px; --target: 56px; }
+  #app #game .word { min-height: 49px; }
+  #app #game .feedback { min-height: 20px; }
+}
+@media (orientation: portrait) and (max-height: 760px) {
+  #app #game .content { gap: 7px; }
+  #app #game .figure { width: min(100%,calc(min(100%,51dvh) * var(--field-scale,1))); }
+  #app #game .task { gap: 5px; }
+}
