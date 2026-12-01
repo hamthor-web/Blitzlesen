@@ -112,3 +112,49 @@
 @media (orientation: portrait) and (max-width: 540px) {
   #playing { min-height: max(350px, calc(100dvh - 185px)); }
 }
+
+/* Keep the round choices and the start button together in portrait. */
+@media (orientation: portrait) {
+  main.is-start:has(#setup:not(.hide)) {
+    max-width: 900px;
+    padding-top: clamp(16px, 3dvh, 42px);
+  }
+  #setup {
+    display: grid;
+    min-height: 0;
+    grid-template-rows: auto auto auto auto;
+    gap: clamp(12px, 2vw, 18px);
+    padding: clamp(12px, 2.6vw, 24px);
+  }
+  #setup h2 { font-size: clamp(22px, 4vw, 30px); }
+  #setup .levels {
+    align-self: stretch;
+    grid-auto-rows: 1fr;
+    gap: clamp(8px, 2vw, 16px);
+    margin: 0;
+  }
+  #setup .level {
+    min-height: clamp(104px, 16vw, 142px);
+    padding: 10px 8px;
+    font-size: clamp(19px, 3.8vw, 26px);
+    color: #373430;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  #setup .level small {
+    font-size: clamp(14px, 2.7vw, 17px);
+    color: #635849;
+    line-height: 1.35;
+  }
+  #setup .level.selected { border-color: #bf2633; }
+  #setup .start {
+    justify-self: stretch;
+    width: 100%;
+    min-height: 60px;
+    font-size: 22px;
+  }
+  #setup .muted { margin: 0; font-size: 14px; }
+  #resultsPanel .difficult { padding-top: 0; }
+  #resultsPanel .difficultChip { font-size: 17px; }
+  #resultsPanel .difficultChip button { min-height: 48px; padding-inline: 9px; font-size: 14px; }
+}
