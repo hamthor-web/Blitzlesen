@@ -179,6 +179,64 @@ function project(n,x=worldX(n)){
 }
 function circle(x,y,r,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
 function planet(n,x,r,color){let p=project(n,x);if(!p||p.y>660||p.y<50)return;const size=r*p.s,g=ctx.createRadialGradient(p.x-size*.3,p.y-size*.4,1,p.x,p.y,size);g.addColorStop(0,color);g.addColorStop(.6,color);g.addColorStop(1,'#14132f');ctx.globalAlpha=Math.min(1,Math.max(.2,p.s));circle(p.x,p.y,size,g);ctx.strokeStyle='#ffffff38';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(p.x,p.y,size*1.4,size*.24,-.3,0,7);ctx.stroke();ctx.globalAlpha=1}
+function drawStarGate({x,y,s}){
+ const radius=Math.max(32,82*s);
+ const width=radius*.86;
+ const glowRadius=radius*1.7;
+ const glow=ctx.createRadialGradient(x,y,radius*.48,x,y,glowRadius);
+ glow.addColorStop(0,'#ffb32a00');
+ glow.addColorStop(.36,'#ffca5366');
+ glow.addColorStop(1,'#ffac2200');
+ ctx.save();
+ ctx.fillStyle=glow;
+ ctx.fillRect(x-glowRadius,y-glowRadius,glowRadius*2,glowRadius*2);
+
+ const gold=ctx.createLinearGradient(x-width,y-radius,x+width,y+radius);
+ gold.addColorStop(0,'#fff9d1');
+ gold.addColorStop(.3,'#ffd05b');
+ gold.addColorStop(.57,'#ac5d10');
+ gold.addColorStop(.82,'#fff1a0');
+ gold.addColorStop(1,'#e79526');
+ ctx.strokeStyle=gold;
+ ctx.lineWidth=Math.max(5,radius*.16);
+ ctx.beginPath();
+ ctx.ellipse(x,y,width,radius,0,0,Math.PI*2);
+ ctx.stroke();
+ ctx.strokeStyle='#fff0b5';
+ ctx.lineWidth=Math.max(2,radius*.047);
+ ctx.beginPath();
+ ctx.ellipse(x,y,width*.86,radius*.86,0,0,Math.PI*2);
+ ctx.stroke();
+
+ ctx.fillStyle='#fff9d9';
+ for(const [dx,dy,size] of [[-.68,-.71,.23],[.88,-.43,.17],[.8,.65,.19],[-1.02,.29,.12]]){
+  const sx=x+radius*dx,sy=y+radius*dy,r=radius*size,inner=r*.2;
+  ctx.beginPath();
+  ctx.moveTo(sx,sy-r);
+  ctx.lineTo(sx+inner,sy-inner);
+  ctx.lineTo(sx+r,sy);
+  ctx.lineTo(sx+inner,sy+inner);
+  ctx.lineTo(sx,sy+r);
+  ctx.lineTo(sx-inner,sy+inner);
+  ctx.lineTo(sx-r,sy);
+  ctx.lineTo(sx-inner,sy-inner);
+  ctx.closePath();
+  ctx.fill();
+ }
+
+ const labelY=y+radius+35;
+ const fontSize=3*Math.max(11,16*s);
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ ctx.font='700 '+fontSize+'px system-ui';
+ ctx.strokeStyle='#191431';
+ ctx.lineWidth=4;
+ ctx.strokeText('100',x,labelY);
+ ctx.fillText('100',x,labelY);
+ const label={x,y:labelY,w:ctx.measureText('100').width/2+5,h:fontSize/2+4};
+ ctx.restore();
+ return label;
+}
 function render(){
  // Ease from the moving camera to a view of the full route.
  const transition=Math.max(0,Math.min(1,(focus-35)/55));
@@ -193,11 +251,12 @@ for(let n=Math.max(0,foreground-15);n<=110;n+=5){let a=project(n,-800),b=project
 planet(foreground+14,45,35,'#f68c49');planet(foreground+38,345,48,'#57dea0');planet(foreground+65,42,45,'#bc69ee');planet(foreground+80,355,30,'#60d9ff');
 // Distant sections first, near sections last; station size follows depth.
 for(let n=99.8;n>=Math.max(0,foreground-13);n-=.2){let a=project(n),b=project(n+.23);if(!a||!b||a.y>630)continue;let nearAlpha=Math.min(1,Math.max(.08,(n-focus+14)/10));ctx.globalAlpha=nearAlpha+(1-nearAlpha)*overviewBlend;ctx.strokeStyle=n<=current?'#b8f098':'#fff3cd';ctx.lineWidth=Math.max(1.2,5*a.s);if(n<=current||Math.floor(n*1.2)%2===0){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}ctx.globalAlpha=1;
-const gate=project(100);if(gate){const gx=gate.x,gy=gate.y,rad=42*gate.s;let aura=ctx.createRadialGradient(gx,gy,rad*.3,gx,gy,rad*2.5);aura.addColorStop(0,'#91e9ff77');aura.addColorStop(1,'#8261ff00');ctx.fillStyle=aura;ctx.fillRect(gx-rad*3,gy-rad*3,rad*6,rad*6);ctx.lineWidth=Math.max(2,6*gate.s);ctx.strokeStyle='#e3c7ff';ctx.beginPath();ctx.ellipse(gx,gy,rad*.72,rad,0,0,7);ctx.stroke();ctx.strokeStyle='#85edff';ctx.lineWidth=Math.max(1,3*gate.s);ctx.beginPath();ctx.ellipse(gx,gy,rad*.53,rad*.82,0,0,7);ctx.stroke();ctx.fillStyle='#e6dbff';ctx.textAlign='center';ctx.font='700 '+3*Math.max(11,16*gate.s)+'px system-ui';ctx.strokeStyle='#191431';ctx.lineWidth=4;ctx.strokeText('100',gx,gy+rad+30);ctx.fillText('100',gx,gy+rad+30)}
+const gate=project(100);
+const gateLabel=gate?drawStarGate(gate):null;
 const stationLabels=[];
 for(let n=95;n>=0;n-=5){const p=project(n);if(!p||p.y>590||n<foreground-9)continue;const r=18*p.s;ctx.globalAlpha=n<focus-3?.38+.62*overviewBlend:1;circle(p.x,p.y,r,'#160e3e');ctx.lineWidth=Math.max(1,2.5*p.s);ctx.strokeStyle=n<=current?'#c6f29d':'#ffd67c';ctx.stroke();const gradient=ctx.createLinearGradient(0,p.y-r,0,p.y+r);gradient.addColorStop(0,n<=current?'#b8e98a':'#ffc95e');gradient.addColorStop(1,n<=current?'#568b48':'#d67a38');circle(p.x,p.y,r-2*p.s,gradient);stationLabels.push({value:n,x:p.x,y:p.y,fontSize:3*Math.max(10,18*p.s)});ctx.globalAlpha=1}
 // Keep all stations visible and leave room between the larger numerals.
-const paintedLabels=gate?[{x:gate.x,y:gate.y+42*gate.s+17,w:74,h:36}]:[];
+const paintedLabels=gateLabel?[gateLabel]:[];
 const rocketPoint=project(current);
 if(rocketPoint)paintedLabels.push({x:rocketPoint.x,y:rocketPoint.y+26/scale,w:45/scale,h:35/scale});
 ctx.textAlign='center';ctx.textBaseline='middle';
