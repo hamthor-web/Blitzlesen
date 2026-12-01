@@ -7,13 +7,15 @@ main:has(> #setup), #app {
   --surface: #fffaf0;
   --accent-strong: #ac1c29;
   --accent-soft: #ffeadf;
-  --game-art: url('spielauswahl-hintergrund.webp');
+  --game-art: url('stufenkachel-woerterlesen.webp?v=2');
+  --game-art-outline: inset(0 2.5% 0 3.2% round 9% / 10.5%);
+  --button-art-width: clamp(42px, 8vw, 60px);
 }
 #app {
   --surface: #f2faef;
   --accent-strong: #17684d;
   --accent-soft: #dcefe3;
-  --game-art: url('lueckenfuellen-hintergrund.webp');
+  --game-art: url('stufenkachel-lueckenfuellen.webp?v=2');
 }
 .home, #app .appNav .mainLink, #app #game .btn, #app #results .btn,
 #app .beachTools button, #setup .start, #done .actions button {
@@ -38,13 +40,24 @@ main:has(> #setup), #app {
 }
 .home, #app .appNav .mainLink {
   color: #1d3624;
-  background-color: #edf5e6;
-  background-image: linear-gradient(90deg, #f8fff2 44%, #f8fff288 68%, #f8fff200 82%), var(--game-art);
-  background-position: center, right 74%;
-  background-size: 100% 100%, auto 116%;
-  background-repeat: no-repeat;
   border-color: #58744e;
-  padding-inline-end: clamp(66px, 13vw, 90px);
+}
+.home, #app .appNav .mainLink, #setup .start, #app #results #again {
+  position: relative;
+  background: #edf5e6;
+  padding-inline-end: calc(var(--button-art-width) + 12px);
+}
+.home::after, #app .appNav .mainLink::after, #setup .start::after, #app #results #again::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 5px;
+  inset-block-start: 50%;
+  width: var(--button-art-width);
+  aspect-ratio: 630 / 592;
+  transform: translateY(-50%);
+  background: var(--game-art) center / contain no-repeat;
+  clip-path: var(--game-art-outline);
+  pointer-events: none;
 }
 .home:focus-visible, #app .btn:focus-visible, .mode:focus-visible,
 #setup button:focus-visible, #app .practice:focus-within {
@@ -167,14 +180,13 @@ main:has(> #setup) > .panel {
 }
 #menu .mode { border-color: #8ebba5; background: #fafffa; color: #203d31; }
 #menu .mode strong { font-size: inherit; margin-bottom: 5px; }
-#setup .level { --level-tile-image: url("stufenkachel-woerterlesen.webp?v=2"); }
-#menu .mode { --level-tile-image: url("stufenkachel-lueckenfuellen.webp?v=2"); }
 #setup .level::before, #menu .mode::before {
   content: "";
   flex: none;
   width: min(100%, clamp(92px, 18dvh, 210px));
-  aspect-ratio: 429 / 403;
-  background: var(--level-tile-image) center / contain no-repeat;
+  aspect-ratio: 630 / 592;
+  background: var(--game-art) center / contain no-repeat;
+  clip-path: var(--game-art-outline);
 }
 #setup .level:focus-visible, #menu .mode:focus-visible {
   outline: 3px solid currentColor;
@@ -183,11 +195,6 @@ main:has(> #setup) > .panel {
 #setup .start, #app #results #again {
   color: #233621;
   border: 2px solid #58744e;
-  background-color: #edf5e6;
-  background-image: linear-gradient(90deg, #f8fff2 44%, #f8fff2d6 66%, #f8fff222 100%), var(--game-art);
-  background-position: center, right center;
-  background-size: 100% 100%, auto 112%;
-  background-repeat: no-repeat;
 }
 #setup .start {
   width: 100%;
