@@ -145,7 +145,7 @@ function remember(word){const list=difficultList();if(!list.includes(word))list.
 let wordShownAt=null,wordInterrupted=false,wordFrame=0,wordFrame2=0;
 function timingScope(){ensureDifficultScopes();if(!profile.readingTimingByLevel||typeof profile.readingTimingByLevel!=='object'||Array.isArray(profile.readingTimingByLevel))profile.readingTimingByLevel={};let scope=profile.readingTimingByLevel[level];if(!scope||typeof scope!=='object'||Array.isArray(scope))scope=profile.readingTimingByLevel[level]={samples:[],words:{}};if(!Array.isArray(scope.samples))scope.samples=[];if(!scope.words||typeof scope.words!=='object'||Array.isArray(scope.words))scope.words={};return scope;}
 function wordUnits(word){return 4+Array.from(word||'').length;}
-function timingLimit(word){const samples=timingScope().samples.filter(x=>Number.isFinite(x)&&x>=80&&x<=5000);let factor=1;if(samples.length>=8){const sorted=[...samples].sort((a,b)=>a-b),mid=Math.floor(sorted.length/2),median=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;factor=Math.max(.85,Math.min(2.5,median/300));}return Math.min(25000,Math.max(5000,wordUnits(word)*600*factor));}
+function timingLimit(word){const samples=timingScope().samples.filter(x=>Number.isFinite(x)&&x>=80&&x<=5000);let factor=1;if(samples.length>=8){const sorted=[...samples].sort((a,b)=>a-b),mid=Math.floor(sorted.length/2),median=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;factor=Math.max(.85,Math.min(2.5,median/300));}return Math.min(12500,Math.max(2500,wordUnits(word)*300*factor));}
 function cancelWordClock(){cancelAnimationFrame(wordFrame);cancelAnimationFrame(wordFrame2);wordShownAt=null;}
 const wordMeasure=document.createElement('canvas').getContext('2d');
 wordMeasure.font='800 100px system-ui';
