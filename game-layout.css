@@ -34,6 +34,16 @@ main:has(> #setup), #app {
   border: 2px solid var(--accent-strong);
   margin: 0;
 }
+.home, #app .appNav .mainLink {
+  color: #1d3624;
+  background-color: #edf5e6;
+  background-image: linear-gradient(90deg, #f8fff2 44%, #f8fff288 68%, #f8fff200 82%), url('spielauswahl-hintergrund.webp');
+  background-position: center, right 74%;
+  background-size: 100% 100%, auto 116%;
+  background-repeat: no-repeat;
+  border-color: #58744e;
+  padding-inline-end: clamp(66px, 13vw, 90px);
+}
 .home:focus-visible, #app .btn:focus-visible, .mode:focus-visible,
 #setup button:focus-visible, #app .practice:focus-within {
   outline: 3px solid #925410;
@@ -169,11 +179,20 @@ main:has(> #setup) > #playing {
   flex: 1;
   display: grid;
   min-height: 0;
-  grid-template: 'stats' auto 'timer' auto 'word' minmax(min-content, 1fr) 'next' auto 'count' auto / minmax(0, 1fr);
+  grid-template: 'status' auto 'word' minmax(min-content, 1fr) 'actions' auto / minmax(0, 1fr);
   gap: var(--space);
 }
-#playing .stats { grid-area: stats; font-size: clamp(13px, 3.8vw, 20px); }
-#playing .timerTrack { grid-area: timer; margin: 0; }
+#playing .reading-status {
+  grid-area: status;
+  min-width: 0;
+  padding: clamp(8px,1.4vw,16px);
+  border: 1px solid #c5ab95;
+  border-radius: 12px;
+  background: #fffef9;
+}
+#playing .stats { gap: 5px 12px; font-size: clamp(15px,3.8vw,22px); }
+#playing .stats #timer { font-size: clamp(24px,4vw,34px); }
+#playing .timerTrack { margin: 8px 0 0; }
 #playing .wordcard {
   grid-area: word;
   width: min(100%,calc(100% * var(--field-scale,1)));
@@ -191,7 +210,13 @@ main:has(> #setup) > #playing {
   overflow-wrap: anywhere;
   hyphens: auto;
 }
-#playing .controls { grid-area: next; }
+#playing .reading-actions {
+  grid-area: actions;
+  display: grid;
+  grid-template-rows: minmax(min-content,1fr) auto;
+  min-width: 0;
+  gap: var(--space);
+}
 #playing .next {
   width: 100%;
   height: auto;
@@ -200,7 +225,18 @@ main:has(> #setup) > #playing {
   padding: 12px;
   font-size: clamp(25px, 6vw, 48px);
 }
-#playing .counter { grid-area: count; margin: 4px 0 0; font-size: 15px; }
+#playing .counter {
+  margin: 0;
+  padding: 6px 8px;
+  color: #3a2a20;
+  background: #f2e6d3;
+  border-radius: 10px;
+  font-size: calc(clamp(22px,3vw,30px) * var(--reading-scale,1));
+  font-weight: 750;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+#playing .counter strong { white-space: nowrap; }
 
 /* Keep picture choices near the illustration, with a different layout in landscape. */
 #app #game .status { gap: 7px; }
@@ -253,10 +289,13 @@ main:has(> #setup) > #playing {
   #setup .level, #menu .mode { min-height: clamp(96px,25dvh,220px); font-size: clamp(18px,2.4vw,31px); }
   #setup .start { max-width: 36rem; justify-self: end; }
   main:has(> #setup) > #playing {
-    grid-template: 'stats stats' auto 'timer timer' auto 'word next' minmax(min-content, 1fr) 'count count' auto /
-                   minmax(0, 1fr) minmax(150px, 28%);
+    grid-template: 'status word actions' minmax(min-content, 1fr) /
+                   clamp(106px,17vw,208px) minmax(0, 1fr) clamp(150px,25vw,300px);
   }
+  #playing .reading-status { align-self: start; }
+  #playing .stats { flex-direction: column; align-items: flex-start; }
   #playing .controls { align-self: stretch; }
+  #playing .counter { font-size: calc(clamp(20px,2.4vw,30px) * var(--reading-scale,1)); }
   #playing .next { height: 100%; }
   #playing .wordcard { min-height: calc(clamp(120px,40dvh,520px) * var(--field-scale,1)); }
   #app #game .content { grid-template-columns: clamp(28%,calc(46% * var(--field-scale,1)),60%) minmax(0,1fr); }
