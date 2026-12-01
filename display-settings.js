@@ -35,6 +35,8 @@
         values[key] = value;
         target.style.setProperty('--' + key + '-scale', value / 100);
         target.toggleAttribute('data-size-adjusted', values.reading !== 100 || values.field !== 100);
+        target.toggleAttribute('data-wide-field', values.field > 112);
+        target.toggleAttribute('data-large-type', values.reading > 110);
         slider.value = value;
         slider.setAttribute('aria-valuetext', value + ' Prozent');
         output.value = value + ' %';
