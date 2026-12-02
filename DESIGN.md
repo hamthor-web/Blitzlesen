@@ -1,0 +1,29 @@
+# Blitzschnelle Spiele – verbindliche Design- und Spielregeln
+Version 1.0 · 02.12.2026
+
+## Geltung
+Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.html`, `bild-und-satz/index.html`, `game-layout.css`, `display-settings.css` und `display-settings.js`. Gemeinsame Regeln zentral pflegen; keine eigenmächtigen Änderungen an bestehenden Spielen. Abweichungen vorab abstimmen.
+
+## Oberfläche
+- Kopfzeile links: Blitzschnelle Spiele, darunter Spielname und kursiv Blitzschnell! in derselben Größe und Farbe. Wörter lesen rot, Lücken füllen grün, Wörter zuordnen blau (#1764b0).
+- Zur Spielauswahl rechts neben Titel, Aa ganz rechts; Profilanzeige rechts unter Kopfzeile. Bei schmalen Ansichten Umbruch wie in den bestehenden Spielen. Während des Spiels Titel bei Platzmangel ausblenden.
+- Navigation und Einstellungen kompakt, nicht unnötig breit. Aa ohne Maskottchen. Gemeinsame Größensteuerung für Lesetext und Spielfläche verwenden.
+- Navigations- und Startbuttons nach vorhandener Vorlage: flach, hellgrün (#edf5e6), dünne grüne Umrandung (#58744e), dunkelgrüner Text (#233621), kleine Rundung (ca. 10–12 px), kein plastischer Schatten. Würstchen als kleines Kachelmotiv ganz rechts mit etwa 4–5 px Abstand, unabhängig vom mittigen Text. Auch Zur Spielauswahl, Auswahl und Noch einmal entsprechend gestalten. Kein großes Bild neben dem Text.
+- Auswahlkacheln: freigegebenes Würstchenmotiv in Knetoptik, Bild über Beschriftung, keine schwarzen Bildränder; ungewählte Kacheln transparent, gewählte mit farbiger Umrandung und heller Akzentfläche. Hochformat zwei Spalten; Querformat verfügbare Breite wie in vorhandenen Spielen nutzen. Los geht’s! unter der Auswahl, im Hochformat über die Breite.
+- Große, kontrastreiche Lesewörter, ausreichend große Berührungsflächen, kurze kindgerechte Texte. Keine überflüssigen Erklärungen. Sicherheitsabstände und Hoch-/Querformat berücksichtigen. Keine abgeschnittenen Inhalte.
+- Gemeinsame Profilverwaltung nutzen; Spielstände je Profil und Spielvariante getrennt halten. Bestehende Daten nicht überschreiben. Bestwerte, Verlauf, Sicherung und Zurücksetzen konsistent integrieren.
+
+## Wörter zuordnen – Blitzschnell!
+Drittes Spiel, blau, eigenes freigegebenes Würstchen mit Würfel. Genau vier Auswahlkacheln: Farben, Begleiter, Ich, du, er …, Reimwörter. Keine Wortanfänge, Wortarten oder Mehrzahl.
+- Auswahl markieren, Start erst mit Los geht’s!; 60 Sekunden. Würfel und vier Wortkarten; einzige Arbeitsanweisung: Was passt?
+- Würfel in Knetoptik, bei Farben Farbe UND Farbwort sichtbar, kontrastreiche Schrift.
+- Je Aufgabe genau eine richtige und drei eindeutig falsche, unterschiedliche Antworten. Positionen mischen. Falsche Antwort: Überlege noch einmal, erneuter Versuch; richtige Antwort: Richtig!, Punkt und automatisch nächste Aufgabe. Keine Mehrfachwertung. Timer bei Verlassen stoppen.
+- Ausgangswörter bzw. Würfelseiten ohne Zurücklegen mischen, erst nach vollständigem Durchlauf neu mischen; auch an der Durchlaufgrenze keine unmittelbare Wiederholung. Richtige Antwortwörter je Ausgangswort ebenfalls ohne Wiederholung bis Vorrat erschöpft. Bei Reimen insbesondere nicht mehrfach hintereinander dasselbe Ausgangswort.
+- Farben verbindlich: Weiß – Schnee, Milch, Salz, Zucker; Gelb – Sonnenblume, Zitrone, Sonne; Orange – Orange, Mandarine, Kürbis; Grün – Gras, Gurke, Erbse; Rot – Erdbeere, Kirsche, Tomaten; Schwarz – Ruß, Kohle, Rabe. Kein Blau, kein Blut.
+- Begleiter: der, die, das, ein, eine in einem Spiel. Ein akzeptiert männliche und sächliche Nomen; einer nicht als Nominativartikel verwenden.
+- Personalpronomen: ich, du, er/sie/es, wir, ihr, sie; passende konjugierte Verben. Mehrdeutig passende Verbformen dürfen nicht als falsche Karten erscheinen.
+- Reimwörter: Ausgangswort und genau ein passendes Reimwort unter vier Karten. Wortbestände außer Farben sind noch nicht endgültig abgestimmt.
+- Ergebnis: Anzahl richtiger Wörter, Noch einmal, Auswahl. Eigene Fortschrittsanimation noch offen; weder Rakete noch Strand übernehmen.
+
+## Abnahme
+Vor Veröffentlichung Syntax und tatsächliche Bedienung prüfen: alle vier Varianten, eindeutige Lösungen, Durchlaufgrenzen, Timer, Navigation, Profile, Bestwerte, Offlinebetrieb sowie Hoch-/Querformat. Optisch gegen bestehende Spiele vergleichen. Geplant, implementiert, getestet und veröffentlicht getrennt dokumentieren.
