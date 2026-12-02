@@ -1,0 +1,3 @@
+# Arbeitsregeln – Pilotprojekt
+
+Vor Änderungen DESIGN.md lesen und bestehende Spielgestaltung respektieren. Arbeitsaufträge über GitHub-Issues dokumentieren. Geplant, implementiert, getestet und veröffentlicht getrennt ausweisen. Tests für mobile Hoch- und Querformate, Navigation, Spielstände, Medien und Regressionen dokumentieren. Veröffentlichung anhand der Live-Version überprüfen. Keine privaten Informationen aus externen Arbeitsgrundlagen in dieses öffentliche Repository übernehmen. Falls eine autorisierte gemeinsame Arbeitsgrundlage verfügbar ist, diese vor Beginn lesen; fehlenden Zugriff offen melden. Keine Änderung des Spielcodes durch diese Einrichtung.
