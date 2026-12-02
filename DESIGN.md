@@ -1,5 +1,5 @@
 # Blitzschnelle Spiele – verbindliche Design- und Spielregeln
-Version 1.5 · 02.12.2026
+Version 1.6 · 02.12.2026
 
 ## Geltung
 Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.html`, `bild-und-satz/index.html`, `game-layout.css`, `display-settings.css` und `display-settings.js`. Gemeinsame Regeln zentral pflegen; keine eigenmächtigen Änderungen an bestehenden Spielen. Abweichungen vorab abstimmen.
@@ -7,7 +7,7 @@ Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.htm
 ## Oberfläche
 - Kopfzeile links: Blitzschnelle Spiele, darunter Spielname und kursiv Blitzschnell! in derselben Größe und Farbe. Wörter lesen rot, Lücken füllen grün, Wörter zuordnen blau (#1764b0).
 - Zur Spielauswahl rechts neben Titel, Aa ganz rechts; Profilanzeige rechts unter Kopfzeile. Bei schmalen Ansichten Umbruch wie in den bestehenden Spielen. Während des Spiels Titel bei Platzmangel ausblenden.
-- Navigation und Einstellungen kompakt, nicht unnötig breit. Aa ohne Maskottchen. Gemeinsame Größensteuerung für Lesetext und Spielfläche verwenden.
+- Aa ohne Maskottchen. Die gemeinsame Größensteuerung öffnet mittig als Dialog. Beide breiten Regler liegen mit Abstand zu den Bildschirmrändern. „Fertig“ schließt das Fenster, die Werte werden je Spiel gespeichert.
 - Navigations- und Startbuttons nach vorhandener Vorlage: flach, hellgrün (#edf5e6), dünne grüne Umrandung (#58744e), dunkelgrüner Text (#233621), kleine Rundung (ca. 10–12 px), kein plastischer Schatten. Würstchen als kleines Kachelmotiv ganz rechts mit etwa 4–5 px Abstand, unabhängig vom mittigen Text. Auch Zur Spielauswahl, Auswahl und Noch einmal entsprechend gestalten. Kein großes Bild neben dem Text.
 - Auswahlkacheln: freigegebenes Würstchenmotiv in Knetoptik, Bild über Beschriftung, keine schwarzen Bildränder; ungewählte Kacheln transparent, gewählte mit farbiger Umrandung und heller Akzentfläche. Hochformat zwei Spalten; Querformat verfügbare Breite wie in vorhandenen Spielen nutzen. Die Kachel öffnet die gewählte Runde mit verfügbarer Größensteuerung. Erst „Start“ zeigt die erste Aufgabe und startet bei Zeitrunden die Uhr. „Noch einmal“ führt wieder zu „Start“.
 - Große, kontrastreiche Lesewörter, ausreichend große Berührungsflächen, kurze kindgerechte Texte. Keine überflüssigen Erklärungen. Sicherheitsabstände und Hoch-/Querformat berücksichtigen. Keine abgeschnittenen Inhalte.

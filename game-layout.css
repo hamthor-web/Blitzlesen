@@ -230,20 +230,22 @@ main:has(> #setup) > .panel {
   font-size: calc(clamp(23px, 4vw, 34px) * var(--reading-scale, 1));
 }
 .round-ready .round-back {
-  min-height: 44px;
+  width: 100%;
+  min-height: 54px;
   padding: 6px 12px;
   border: 1px solid #9aab94;
   border-radius: 10px;
   background: transparent;
   color: #233621;
   font: inherit;
+  font-size: calc(clamp(18px, 3.8vw, 23px) * var(--reading-scale, 1));
   font-weight: 750;
 }
 .round-ready button:focus-visible { outline: 3px solid #925410; outline-offset: 3px; }
 #setup > .muted, #menu .intro { margin: 0; font-size: clamp(15px, 2vw, 18px); }
 #resultsPanel .difficult { padding: var(--space) 0; }
 #resultsPanel .difficultChip { font-size: 17px; }
-#resultsPanel .difficultChip button { min-height: 48px; font-size: 15px; padding: 7px 10px; }
+#resultsPanel .difficultChip button { min-height: 52px; font-size: 17px; padding: 8px 12px; }
 #app { gap: var(--space); }
 #app #menu, #app #results { padding: 0 2px 6px; }
 #app #menu .intro { max-width: none; margin-block: 10px 12px; }
@@ -368,12 +370,16 @@ main:has(> #setup) > #playing {
 #app #game .sentence { --reading-base: clamp(20px,4.8vw,39px); line-height: 1.3; }
 #app #game .hole { min-height: 48px; --reading-base: clamp(17px,4vw,29px); }
 #app #game .word { min-height: clamp(58px,7dvh,88px); --reading-base: clamp(18px,4.5vw,32px); border-color: #8cb19c; }
-#app #game .feedback { --reading-base: clamp(14px,3.8vw,18px); }
+#app #game .feedback { --reading-base: clamp(18px,4.2vw,24px); min-height: 1.4em; max-height: none; }
 #app #game .gamefooter, #app #game .gamefooter .right { flex-wrap: wrap; gap: 6px; }
 #game .gamefooter .right { margin-inline-start: auto; }
 #game .gamefooter:has(#reset.hidden):not(:has(.right .btn:not(.hidden))) { display: none; }
 #app #results .buttons { margin-block: var(--space); }
-#app #results .buttons > button { flex: 1 1 140px; }
+#app #results .buttons > button { flex: 1 1 145px; }
+#app #game .btn, #app #results .btn, #app .beachTools > button {
+  min-height: 54px;
+  font-size: calc(clamp(17px, 3.8vw, 22px) * var(--reading-scale, 1));
+}
 #app #results .beachCard { margin: var(--space) 0; }
 #app .beachTools > button { flex: 1 1 165px; }
 
@@ -425,7 +431,7 @@ main:has(> #setup) > #playing {
   #app:has(> #game:not(.hidden)) > header .display-settings { grid-area: 1 / 2; }
   #app #game .word { min-height: 49px; }
   #app #game .task { justify-content: flex-start; }
-  #app #game .feedback { min-height: 20px; }
+  #app #game .feedback { --reading-base: clamp(17px, 2.8vw, 21px); }
 }
 @media (orientation: portrait) and (max-height: 760px) {
   #app #game .content { gap: 7px; }
@@ -552,3 +558,18 @@ main[data-wide-field] #setup .levels, :root[data-wide-field] #menu .modegrid {
 #app.is-start { height: auto; min-height: 100dvh; overflow: visible; }
 #app.is-start #menu { overflow: visible; }
 main.is-start:has(> #setup) > header { position: relative; top: auto; }
+
+/* Give the child-facing navigation and progress labels room on phones. */
+@media (orientation: portrait) {
+  main:has(> #setup) > header .home, #app > header .mainLink {
+    min-height: 56px;
+    font-size: calc(clamp(17px, 4vw, 23px) * var(--reading-scale, 1));
+    overflow-wrap: anywhere;
+  }
+  #app #game .status { flex-wrap: wrap; }
+  #app #game .status .stage { flex: 1 1 7ch; }
+  #app #game .status :is(.num,.clock) { white-space: nowrap; }
+  #app #results .resultlead { font-size: calc(clamp(18px, 4.4vw, 24px) * var(--reading-scale, 1)); }
+  #done .actions > button { flex: 1 1 146px; }
+  #playing .stats { font-size: calc(clamp(16px, 3.9vw, 22px) * var(--reading-scale, 1)); }
+}

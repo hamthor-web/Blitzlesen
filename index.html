@@ -123,6 +123,18 @@ body.chooser-open{overflow:hidden}
 .game-card.matching-selection .card-img img{clip-path:none}
 .matching-progress{grid-column:1/-1}
 .matching-progress .progress-attempts{font-size:13px;color:#435365}
+.chooser-dialog .cancel { min-height: 48px; font-size: 17px; }
+@media (orientation: portrait) {
+  .profile-info { font-size: 17px; }
+  .hint { font-size: clamp(16px, 3.6vw, 18px); }
+  .progress-overview summary { font-size: clamp(22px, 4.8vw, 28px); }
+  .progress-head p, .progress-legend, .progress-group > p,
+  .progress-empty, .progress-summary, .matching-progress .progress-attempts { font-size: 15px; }
+  .progress-row-title strong { font-size: 17px; }
+  .progress-row-title .personal-best, .progress-when, .progress-value { font-size: 14px; }
+  .progress-when { flex-basis: auto; }
+}
+
 </style><script src="./matching-results.js"></script></head><body><main class="shell"><div class="brand"><img src="icons/icon-192.png?v=6" alt="Blitz und Spiele"><h1>Blitzschnelle Spiele</h1></div><p class="subtitle">Such dir ein Spiel aus!</p><section class="profile" id="selectedProfileBar" hidden aria-label="Ausgewähltes Kinderprofil"><div class="profile-info">Heute spielt: <span class="profile-name" id="profileName"></span></div><button id="change" type="button">Anderes Kind</button></section><div class="cards"><a class="game-card reading-selection" href="woerterlesen/"><div class="card-img"><img src="stufenkachel-woerterlesen.webp?v=2" alt=""></div><h2>Wörter lesen</h2><div class="flash">Blitzschnell!</div><div class="hint">Wie viele Wörter schaffst du?</div></a><a class="game-card picture-selection" href="bild-und-satz/"><div class="card-img"><img src="stufenkachel-lueckenfuellen.webp?v=2" alt=""></div><h2>Lücken füllen</h2><div class="flash">Blitzschnell!</div><div class="hint">Finde die passenden Wörter!</div></a><a class="game-card matching-selection" href="woerterzuordnen/"><div class="card-img"><img src="stufenkachel-woerterzuordnen.webp" alt=""></div><h2>Wörter zuordnen</h2><div class="flash">Blitzschnell!</div></a></div><p class="note">Drei Spiele · eine App · offline nutzbar</p><section class="progress-panel" id="progressPanel" hidden aria-label="Deine bisherigen Lesetreppen">
   <details class="progress-overview" id="progressOverview">
     <summary><img src="spielstaende-strand.webp" width="540" height="480" alt=""><span>Spielstände-Übersicht</span><span class="progress-overview-chevron" aria-hidden="true"></span></summary>

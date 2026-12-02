@@ -42,7 +42,10 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding-right:
 
 main:has(> #setup) > header .title :is(h1,.game-slogan){color:#d82330}
 #done #saved{font-size:39px;line-height:1.2;font-weight:750;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../display-settings.css?v=21"><link rel="stylesheet" href="../game-layout.css?v=32"><main class="is-start"><header><a class="home" href="../">‹ Zur Spielauswahl</a><div class="title"><div class="eyebrow">Blitzschnelle Spiele</div><h1>Wörter lesen</h1><p class="game-slogan">Blitzschnell!</p></div><details class="display-settings" data-display-settings hidden><summary aria-label="Größe ändern" title="Größe ändern">Aa</summary></details></header><div class="profileBadge" id="profileBadge"></div><section id="profiles" class="panel hide"><h2>Wer liest heute?</h2><p>Wähle auf der <a href="../">Spielauswahl</a> dein Kinderprofil aus.</p></section><section id="setup" class="panel"><h2>Schwierigkeitsstufe wählen</h2><div id="levels" class="levels"></div></section>
+@media (orientation: portrait) {
+  #done #saved { font-size: clamp(18px, calc(4.5vw * var(--reading-scale, 1)), 26px); }
+}
+</style><link rel="stylesheet" href="../display-settings.css?v=22"><link rel="stylesheet" href="../game-layout.css?v=33"><main class="is-start"><header><a class="home" href="../">‹ Zur Spielauswahl</a><div class="title"><div class="eyebrow">Blitzschnelle Spiele</div><h1>Wörter lesen</h1><p class="game-slogan">Blitzschnell!</p></div><details class="display-settings" data-display-settings hidden><summary aria-label="Größe ändern" title="Größe ändern">Aa</summary></details></header><div class="profileBadge" id="profileBadge"></div><section id="profiles" class="panel hide"><h2>Wer liest heute?</h2><p>Wähle auf der <a href="../">Spielauswahl</a> dein Kinderprofil aus.</p></section><section id="setup" class="panel"><h2>Schwierigkeitsstufe wählen</h2><div id="levels" class="levels"></div></section>
 <section id="ready" class="round-ready hide" aria-labelledby="ready-title">
   <h2 id="ready-title"></h2>
   <div class="round-ready-actions">
@@ -108,8 +111,19 @@ main:has(> #setup) > header .title :is(h1,.game-slogan){color:#d82330}
  #mapRecords{grid-column:2;grid-row:6}
  .history{grid-column:2;grid-row:7}
 }
+
+@media (orientation: portrait) {
+  .summary strong { font-size: clamp(27px, calc(7vw * var(--reading-scale, 1)), 40px); }
+  .summary p, .feedback p { font-size: clamp(17px, calc(4.4vw * var(--reading-scale, 1)), 25px); }
+  .legend, .map-caption, #saveStatus { font-size: clamp(14px, 3.6vw, 18px); }
+  #mapRecords strong, #mapRecords .record { font-size: clamp(17px, 4vw, 21px); }
+  #mapRecords .record small, #mapRecords .none { font-size: clamp(14px, 3.6vw, 18px); }
+  .history h2 { font-size: clamp(23px, 6vw, 31px); }
+  .history .entry, .history .empty, .entry b { font-size: clamp(17px, 4.5vw, 23px); }
+  .entry small { font-size: clamp(14px, 3.6vw, 18px); }
+}
 </style><main><div id="error" hidden=""></div><div id="bestSummary" hidden=""></div><input id="repeats" type="hidden" value="0"><input id="words" type="hidden" value="0"><input id="level" type="hidden" value="0"><input id="profile" type="hidden" value="0"><div class="horizon"><span>STERNENTOR</span><strong>100 Wörter</strong></div><section id="map" class="map" aria-label="Perspektivische Planetenkarte, der erreichte Wortbereich liegt im Vordergrund"><div id="recordDots" aria-label="Farbige Markierungen der drei besten Ergebnisse"></div><canvas id="world" aria-label="Mitwandernde Flugstrecke bis zum Sternentor bei 100 Wörtern"></canvas><div id="ship"><div id="rocketBody"><div id="engineFire"></div><canvas id="mascot" aria-label="Rakete, Spitze folgt der Fluglinie"></canvas></div><span id="count">35</span><canvas id="rider" aria-label="Würstchen sitzt aufrecht in Flugrichtung, mit passenden Rücken- und Seitenansichten"></canvas></div></section><div id="result" class="summary" role="status" aria-live="polite"><strong>Bereit zum Abheben?</strong><p>Die Rakete hält genau bei deiner Wortzahl.</p></div><slot name="round-actions"></slot><div class="feedback"><canvas id="bigMascot" aria-hidden="true"></canvas><div><p id="readingText">Dein Lesetext erscheint hier nach dem Flug.</p></div></div><div class="legend"><span>★ Drei beste Ergebnisse</span></div><div id="mapRecords" aria-label="Drei beste gespeicherte Ergebnisse"></div><section class="history"><h2>Die letzten drei Ergebnisse</h2><div id="recent"></div><p id="saveStatus" role="status"></p></section></main></template>
-<script src="../display-settings.js?v=26"></script>
+<script src="../display-settings.js?v=27"></script>
 <script>
 (()=>{const app=document.getElementById("blitzlesen-playable").attachShadow({mode:"open"});app.append(document.getElementById("blitzlesen-game-template").content.cloneNode(true));
  'use strict';

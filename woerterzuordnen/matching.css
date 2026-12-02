@@ -35,9 +35,9 @@ main.matching:has(> #setup) > header .home {
   text-decoration: none;
 }
 .matching .display-settings summary {
-  min-width: 44px;
-  min-height: 44px;
-  font-size: 19px;
+  min-width: 56px;
+  min-height: 56px;
+  font-size: 24px;
 }
 .matching.is-start > #setup {
   flex: 1;
@@ -65,9 +65,10 @@ main.matching:has(> #setup) > header .home {
 .matching .again {
   --button-art-width: 38px;
   width: fit-content;
-  min-height: 48px;
+  min-height: 54px;
+  max-width: 100%;
   padding-inline-start: 12px;
-  font-size: clamp(15px, 2.4vw, 20px);
+  font-size: calc(clamp(17px, 3vw, 22px) * var(--reading-scale, 1));
 }
 .matching .level small { margin: 0; }
 #round {
@@ -180,6 +181,19 @@ main.matching:has(> #setup) > header .home {
 }
 .storage-warning:empty { display: none; }
 .result-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space); }
+@media (orientation: portrait) {
+  #round {
+    flex: 1;
+    grid-template:
+      'status' auto
+      '.' minmax(0, 1fr)
+      'dice' auto
+      'task' auto
+      '.' minmax(0, 1fr)
+      / minmax(0, 1fr);
+  }
+  .result-actions > button { flex: 1 1 145px; max-width: 24rem; }
+}
 @media (orientation: landscape) and (min-width: 560px) {
   #round {
     grid-template: 'status dice task' auto / clamp(105px, 16vw, 205px) minmax(0, 1fr) minmax(0, 1.5fr);
