@@ -297,6 +297,12 @@ main:has(> #setup) > #playing {
   min-width: 0;
   gap: var(--space);
 }
+#playing .controls {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space);
+}
+#playing .backword,
 #playing .next {
   width: 100%;
   height: auto;
@@ -305,6 +311,11 @@ main:has(> #setup) > #playing {
   padding: 12px;
   font-size: clamp(25px, min(6vw, 8dvh), 44px);
   -webkit-tap-highlight-color: transparent;
+}
+#playing .backword {
+  padding-inline: 5px;
+  color: #373430;
+  font-size: clamp(18px, min(5.3vw, 7dvh), 34px);
 }
 #playing .next:disabled { opacity: 1; }
 #playing .counter {
