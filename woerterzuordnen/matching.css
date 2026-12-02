@@ -38,7 +38,17 @@ main.matching:has(> #setup) > header .home {
   min-height: 44px;
   font-size: 19px;
 }
-.matching > #setup { margin-top: 0; }
+.matching.is-start > #setup {
+  flex: 1;
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
+  align-content: stretch;
+  margin-top: 0;
+}
+.matching #setup .levels {
+  align-items: stretch;
+  grid-auto-rows: minmax(min-content, 1fr);
+}
+.matching #setup .level { justify-content: center; }
 .matching #setup .level.selected {
   border-color: var(--accent-strong);
   box-shadow: none;
@@ -54,6 +64,7 @@ main.matching:has(> #setup) > header .home {
 .matching #setup .start {
   padding-inline: calc(var(--button-art-width) + 10px);
   min-height: 64px;
+  justify-self: center;
 }
 .matching .back,
 .matching .again {
@@ -125,6 +136,8 @@ main.matching:has(> #setup) > header .home {
   overflow-wrap: anywhere;
   hyphens: auto;
   touch-action: manipulation;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .word:focus-visible { outline: 3px solid #1764b0; outline-offset: 2px; }
 .word.good { background: #d4efce; border-color: #487741; }
@@ -165,4 +178,26 @@ main.matching:has(> #setup) > header .home {
   main.matching.in-round:has(> #setup) > header .title { display: none; }
   main.matching.in-round:has(> #setup) > header .home { grid-area: 1 / 1; justify-self: start; }
   main.matching.in-round:has(> #setup) > header .display-settings { grid-area: 1 / 2; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  main.matching.is-start:has(> #setup) { --space: clamp(6px, 1.8dvh, 9px); }
+  main.matching.is-start:has(> #setup) > header .title .eyebrow {
+    font-size: calc(clamp(16px, 4dvh, 21px) * var(--reading-scale, 1));
+  }
+  main.matching.is-start:has(> #setup) > header .title h1,
+  main.matching.is-start:has(> #setup) > header .game-slogan {
+    font-size: calc(clamp(24px, 5.65dvh, 32px) * var(--reading-scale, 1));
+  }
+  .matching.is-start #setup h2 {
+    font-size: calc(clamp(20px, 5.7dvh, 29px) * var(--reading-scale, 1));
+  }
+  .matching #setup .level {
+    font-size: calc(clamp(19px, 2.8vw, 29px) * var(--reading-scale, 1));
+  }
+  .matching #setup .level::before { width: min(100%, clamp(56px, 17dvh, 100px)); }
+  .matching #setup .start {
+    min-height: 52px;
+    font-size: calc(clamp(20px, 5.7dvh, 26px) * var(--reading-scale, 1));
+  }
 }

@@ -29,6 +29,40 @@
       Haus: ['Maus', 'Laus', 'raus'],
       Hand: ['Sand', 'Land', 'Wand'],
       Hut: ['Mut', 'gut', 'Wut'],
+      Bein: ['Stein', 'klein', 'fein'],
+      Buch: ['Tuch', 'Fluch'],
+      Baum: ['Raum', 'Traum', 'Schaum'],
+      Ball: ['Fall', 'Knall', 'Schall'],
+      Fisch: ['Tisch', 'frisch'],
+      Licht: ['dicht', 'Sicht', 'Gesicht'],
+      Stern: ['gern', 'fern', 'Kern'],
+      Mund: ['Hund', 'rund'],
+      Hase: ['Nase', 'Blase', 'Phase'],
+      Katze: ['Tatze', 'Matratze', 'Glatze'],
+      Kanne: ['Tanne', 'Wanne', 'Panne'],
+      Gabel: ['Kabel', 'Nabel'],
+      Sonne: ['Tonne', 'Wonne'],
+      Regen: ['Segen', 'fegen', 'legen'],
+      Hose: ['Rose', 'Dose', 'lose'],
+      Eis: ['Kreis', 'Reis', 'Preis'],
+      Herz: ['Schmerz', 'Scherz'],
+      Boot: ['Brot', 'rot', 'Not'],
+      Fluss: ['Kuss', 'Nuss', 'Schluss'],
+      Topf: ['Kopf', 'Zopf'],
+      Tasse: ['Kasse', 'Klasse', 'Masse'],
+      Ring: ['Ding', 'ging', 'fing'],
+      Zahn: ['Hahn', 'Bahn', 'Kahn'],
+      Nacht: ['Macht', 'Pracht', 'acht'],
+      Meer: ['leer', 'schwer', 'sehr'],
+      Kleid: ['Leid', 'Neid', 'Zeit'],
+      Wind: ['Kind', 'blind', 'sind'],
+      Brett: ['nett', 'Bett', 'fett'],
+      Schaf: ['Schlaf', 'brav', 'traf'],
+      Stock: ['Rock', 'Bock', 'Block'],
+      Decke: ['Ecke', 'Schnecke', 'Hecke'],
+      Fee: ['See', 'Tee', 'Schnee'],
+      Tor: ['Ohr', 'Chor', 'vor'],
+      Teller: ['Keller', 'heller', 'schneller'],
     },
   };
   const colors = {
@@ -89,7 +123,9 @@
   }
 
   const labels = MatchingResults.labels;
-  const questions = Object.fromEntries(Object.entries(groups).map(([mode, rows]) => [mode, makeQuestions(mode, rows)]));
+  const questions = Object.fromEntries(Object.entries(groups)
+    .filter(([id]) => id !== 'reime')
+    .map(([id, rows]) => [id, makeQuestions(id, rows)]));
   const app = document.querySelector('.matching');
   const get = selector => app.querySelector(selector);
   const setup = get('#setup');
@@ -100,7 +136,7 @@
   const dice = get('#dice');
   const time = get('#time');
   const feedback = get('.feedback');
-  const cards = [...round.querySelectorAll('.word')];
+  const cards = get('.cards');
   const tiles = new Map();
   const duration = 60000;
 
@@ -167,7 +203,7 @@
   }
 
   function renderQuestion() {
-    const question = questions[mode]();
+    const question = activeRound.next();
     activeRound.answer = question.answer;
     activeRound.locked = false;
     dice.textContent = question.prompt;
@@ -175,11 +211,16 @@
     dice.style.setProperty('--dice-color', color?.[0] ?? '');
     dice.style.setProperty('--dice-ink', color?.[1] ?? '');
     feedback.textContent = '';
-    cards.forEach((card, i) => {
-      card.textContent = question.choices[i];
-      card.classList.remove('good', 'bad');
-      card.removeAttribute('aria-disabled');
-    });
+    const restoreKeyboardFocus = cards.contains(document.activeElement)
+      && document.activeElement.matches('.word:focus-visible');
+    cards.replaceChildren(...question.choices.map(word => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'word';
+      card.textContent = word;
+      return card;
+    }));
+    if (restoreKeyboardFocus) cards.firstElementChild.focus({preventScroll: true});
   }
 
   function tick() {
@@ -192,7 +233,11 @@
   function start() {
     if (activeRound || MatchingResults.currentProfile()?.id !== profile.id) return;
     stop();
-    activeRound = {score: 0, deadline: performance.now() + duration};
+    activeRound = {
+      score: 0,
+      deadline: performance.now() + duration,
+      next: questions[mode] ?? makeQuestions(mode, groups[mode]),
+    };
     get('#variant').textContent = labels[mode];
     show(round);
     renderQuestion();
@@ -240,29 +285,28 @@
     }
   }
 
-  for (const card of cards) {
-    card.addEventListener('click', () => {
-      if (!activeRound || activeRound.locked) return;
-      if (performance.now() >= activeRound.deadline) {
-        void finish();
-        return;
-      }
-      if (card.textContent !== activeRound.answer) {
-        card.classList.add('bad');
-        feedback.textContent = 'Überlege noch einmal.';
-        return;
-      }
-      activeRound.locked = true;
-      activeRound.score++;
-      cards.forEach(option => option.setAttribute('aria-disabled', 'true'));
-      card.classList.add('good');
-      feedback.textContent = 'Richtig!';
-      nextQuestion = setTimeout(() => {
-        if (performance.now() >= activeRound.deadline) void finish();
-        else renderQuestion();
-      }, 550);
-    });
-  }
+  cards.addEventListener('click', event => {
+    const card = event.target.closest('.word');
+    if (!card || !activeRound || activeRound.locked) return;
+    if (performance.now() >= activeRound.deadline) {
+      void finish();
+      return;
+    }
+    if (card.textContent !== activeRound.answer) {
+      card.classList.add('bad');
+      feedback.textContent = 'Überlege noch einmal.';
+      return;
+    }
+    activeRound.locked = true;
+    activeRound.score++;
+    for (const option of cards.children) option.setAttribute('aria-disabled', 'true');
+    card.classList.add('good');
+    feedback.textContent = 'Richtig!';
+    nextQuestion = setTimeout(() => {
+      if (performance.now() >= activeRound.deadline) void finish();
+      else renderQuestion();
+    }, 550);
+  });
 
   startButton.addEventListener('click', start);
   app.querySelectorAll('.back').forEach(button => button.addEventListener('click', () => menu(tiles.get(mode).button)));

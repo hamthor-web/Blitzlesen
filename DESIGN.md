@@ -1,5 +1,5 @@
 # Blitzschnelle Spiele – verbindliche Design- und Spielregeln
-Version 1.2 · 02.12.2026
+Version 1.3 · 02.12.2026
 
 ## Geltung
 Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.html`, `bild-und-satz/index.html`, `game-layout.css`, `display-settings.css` und `display-settings.js`. Gemeinsame Regeln zentral pflegen; keine eigenmächtigen Änderungen an bestehenden Spielen. Abweichungen vorab abstimmen.
@@ -21,14 +21,14 @@ Für neue Spiele die gemeinsame `.game-card`-Gestaltung übernehmen und die Spie
 
 ## Wörter zuordnen – Blitzschnell!
 Drittes Spiel, blau, eigenes freigegebenes Würstchen mit Würfel. Genau vier Auswahlkacheln: Farben, Begleiter, Ich, du, er …, Reimwörter. Keine Wortanfänge, Wortarten oder Mehrzahl.
-- Auswahl markieren, Start erst mit Los geht’s!; 60 Sekunden. Würfel und vier Wortkarten; einzige Arbeitsanweisung: Was passt?
+- Die vier Auswahlkacheln füllen die verfügbare Höhe zwischen Überschrift und Los geht’s!; Auswahl markieren, Start erst mit Los geht’s!; 60 Sekunden. Würfel und vier Wortkarten; einzige Arbeitsanweisung: Was passt?
 - Würfel in Knetoptik, bei Farben Farbe UND Farbwort sichtbar, kontrastreiche Schrift.
-- Je Aufgabe genau eine richtige und drei eindeutig falsche, unterschiedliche Antworten. Positionen mischen. Falsche Antwort: Überlege noch einmal, erneuter Versuch; richtige Antwort: Richtig!, Punkt und automatisch nächste Aufgabe. Keine Mehrfachwertung. Timer bei Verlassen stoppen.
-- Ausgangswörter bzw. Würfelseiten ohne Zurücklegen mischen, erst nach vollständigem Durchlauf neu mischen; auch an der Durchlaufgrenze keine unmittelbare Wiederholung. Richtige Antwortwörter je Ausgangswort ebenfalls ohne Wiederholung bis Vorrat erschöpft. Bei Reimen insbesondere nicht mehrfach hintereinander dasselbe Ausgangswort.
+- Je Aufgabe genau eine richtige und drei eindeutig falsche, unterschiedliche Antworten. Positionen mischen. Falsche Antwort: Überlege noch einmal, erneuter Versuch; richtige Antwort: Richtig!, Punkt und automatisch nächste Aufgabe. Keine Mehrfachwertung. Bei einer neuen Aufgabe alle vier Karten neutral anzeigen. Timer bei Verlassen stoppen.
+- Ausgangswörter bzw. Würfelseiten ohne Zurücklegen mischen, erst nach vollständigem Durchlauf neu mischen; auch an der Durchlaufgrenze keine unmittelbare Wiederholung. Richtige Antwortwörter je Ausgangswort ebenfalls ohne Wiederholung bis Vorrat erschöpft. Bei Reimen beginnt jede neue 60-Sekunden-Runde mit dem vollständig neu gemischten Pool.
 - Farben verbindlich: Weiß – Schnee, Milch, Salz, Zucker; Gelb – Sonnenblume, Zitrone, Sonne; Orange – Orange, Mandarine, Kürbis; Grün – Gras, Gurke, Erbse; Rot – Erdbeere, Kirsche, Tomaten; Schwarz – Ruß, Kohle, Rabe. Kein Blau, kein Blut.
 - Begleiter: der, die, das, ein, eine in einem Spiel. Ein akzeptiert männliche und sächliche Nomen; einer nicht als Nominativartikel verwenden.
 - Personalpronomen: ich, du, er/sie/es, wir, ihr, sie; passende konjugierte Verben. Mehrdeutig passende Verbformen dürfen nicht als falsche Karten erscheinen.
-- Reimwörter: Ausgangswort und genau ein passendes Reimwort unter vier Karten. Wortbestände außer Farben sind noch nicht endgültig abgestimmt.
+- Reimwörter: Ausgangswort und genau ein passendes Reimwort unter vier Karten. Der Reimpool enthält 37 verschiedene Ausgangswörter. Wortbestände außer Farben sind noch nicht endgültig abgestimmt.
 - Ergebnis: Anzahl richtiger Antworten, Bestwert, Würfelbrücke, Noch einmal und Auswahl. Schrift und Größenregler folgen den gemeinsamen Spielregeln.
 - Würfelbrücke je Kinderprofil und Teilspiel. Der gültige Bestwert bestimmt die Länge. Ab Würfel 8 steigt der Weg über den Fluss, Würfel 20 erreicht das andere Ufer. Dahinter geht die Würfelstraße weiter.
 - Das Würstchen hüpft stets vom Start bis zum aktuellen Rundenergebnis. Auf dem letzten Würfel schaut es über die Kante und zeigt den Klasse-Daumen. Nur erreichte Rundenenden bekommen eine bleibende Zahl auf der Vorderseite. Auch eine kürzere Runde kann so eine Zahl ergänzen.
