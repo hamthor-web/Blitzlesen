@@ -1,5 +1,5 @@
 # Blitzschnelle Spiele – verbindliche Design- und Spielregeln
-Version 1.4 · 02.12.2026
+Version 1.5 · 02.12.2026
 
 ## Geltung
 Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.html`, `bild-und-satz/index.html`, `game-layout.css`, `display-settings.css` und `display-settings.js`. Gemeinsame Regeln zentral pflegen; keine eigenmächtigen Änderungen an bestehenden Spielen. Abweichungen vorab abstimmen.
@@ -35,7 +35,8 @@ Drittes Spiel, blau, eigenes freigegebenes Würstchen mit Würfel. Genau vier Au
 - Bestwert und markierte Rundenenden gehören zur bestehenden Spielstandspeicherung samt Sicherung und Zurücksetzen. Die Brückengrafiken werden für den Offline-Betrieb mitgespeichert.
 
 ## Wörter lesen – Blitzschnell!
-- Während der Runde sitzt „Weiter“ direkt unter der kompakten Lesewortkachel, im Hoch- und Querformat. Die Größenregler wirken weiterhin auf Spielfläche und Schrift.
+- Während der Runde sitzen „Zurück“ und „Weiter“ direkt unter der kompakten Lesewortkachel. Im Hochformat steht diese Gruppe mittig unter der Zeitanzeige. Die Größenregler wirken weiterhin auf Spielfläche und Schrift.
+- „Zurück“ zeigt das vorige Wort. Die Zeit läuft weiter. Beim ersten „Weiter“ je Wort wird ein Punkt gezählt. Das Wiederansehen ändert die Punktzahl und den Wortvorrat nicht.
 
 ## Abnahme
 Vor Veröffentlichung Syntax und tatsächliche Bedienung prüfen: alle vier Varianten, eindeutige Lösungen, Durchlaufgrenzen, Timer, Navigation, Profile, Bestwerte, Offlinebetrieb sowie Hoch-/Querformat. Optisch gegen bestehende Spiele vergleichen. Geplant, implementiert, getestet und veröffentlicht getrennt dokumentieren.
