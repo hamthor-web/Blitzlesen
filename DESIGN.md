@@ -1,5 +1,5 @@
 # Blitzschnelle Spiele – verbindliche Design- und Spielregeln
-Version 1.0 · 02.12.2026
+Version 1.1 · 02.12.2026
 
 ## Geltung
 Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.html`, `bild-und-satz/index.html`, `game-layout.css`, `display-settings.css` und `display-settings.js`. Gemeinsame Regeln zentral pflegen; keine eigenmächtigen Änderungen an bestehenden Spielen. Abweichungen vorab abstimmen.
@@ -12,6 +12,12 @@ Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.htm
 - Auswahlkacheln: freigegebenes Würstchenmotiv in Knetoptik, Bild über Beschriftung, keine schwarzen Bildränder; ungewählte Kacheln transparent, gewählte mit farbiger Umrandung und heller Akzentfläche. Hochformat zwei Spalten; Querformat verfügbare Breite wie in vorhandenen Spielen nutzen. Los geht’s! unter der Auswahl, im Hochformat über die Breite.
 - Große, kontrastreiche Lesewörter, ausreichend große Berührungsflächen, kurze kindgerechte Texte. Keine überflüssigen Erklärungen. Sicherheitsabstände und Hoch-/Querformat berücksichtigen. Keine abgeschnittenen Inhalte.
 - Gemeinsame Profilverwaltung nutzen; Spielstände je Profil und Spielvariante getrennt halten. Bestehende Daten nicht überschreiben. Bestwerte, Verlauf, Sicherung und Zurücksetzen konsistent integrieren.
+
+
+## Spielkacheln auf der Startseite
+Die Spielauswahl in `index.html` ist die Vorlage für alle weiteren Spiele. Auf jeder Kachel steht der Spieltitel über dem kursiven „Blitzschnell!“. Beide Zeilen haben dieselbe Schriftgröße, dieselbe Schriftstärke und dieselbe Spielfarbe. Die Schriftgrößen passen sich für alle Kacheln gemeinsam an die Bildschirmgröße an.
+
+Für neue Spiele die gemeinsame `.game-card`-Gestaltung übernehmen und die Spielfarbe über `--game-title-color` an der Kachel setzen. Diese Farbe auch für Titel und „Blitzschnell!“ in der Spielkopfzeile verwenden. Die heutigen Referenzfarben sind Rot (`#d82330`) für Wörter lesen, Grün (`#17684d`) für Lücken füllen und Blau (`#1764b0`) für Wörter zuordnen. Neue Kacheln im Hoch- und Querformat mit den bestehenden vergleichen.
 
 ## Wörter zuordnen – Blitzschnell!
 Drittes Spiel, blau, eigenes freigegebenes Würstchen mit Würfel. Genau vier Auswahlkacheln: Farben, Begleiter, Ich, du, er …, Reimwörter. Keine Wortanfänge, Wortarten oder Mehrzahl.
