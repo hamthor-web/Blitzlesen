@@ -304,7 +304,9 @@ main:has(> #setup) > #playing {
   border-radius: 14px;
   padding: 12px;
   font-size: clamp(25px, min(6vw, 8dvh), 44px);
+  -webkit-tap-highlight-color: transparent;
 }
+#playing .next:disabled { opacity: 1; }
 #playing .counter {
   margin: 0;
   padding: 6px 8px;
@@ -317,6 +319,19 @@ main:has(> #setup) > #playing {
   overflow-wrap: anywhere;
 }
 #playing .counter strong { white-space: nowrap; }
+
+@media (orientation: portrait) {
+  main:has(> #setup) > #playing {
+    flex: 1;
+    grid-template:
+      'status' auto
+      '.' minmax(0, 1fr)
+      'word' auto
+      'actions' auto
+      '.' minmax(0, 1fr)
+      / minmax(0, 1fr);
+  }
+}
 
 /* Keep picture choices near the illustration, with a different layout in landscape. */
 #app #game .puzzle-status {
