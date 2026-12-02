@@ -2,7 +2,7 @@
   "id": "/blitzlesen-pwa-v1",
   "name": "Blitzschnelle Spiele",
   "short_name": "Blitzspiele",
-  "description": "Wörter lesen und Lücken füllen – blitzschnell!",
+  "description": "Wörter lesen, Lücken füllen und Wörter zuordnen – blitzschnell!",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

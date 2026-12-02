@@ -1,0 +1,262 @@
+'use strict';
+
+(() => {
+  const groups = {
+    farben: {
+      Weiß: ['Schnee', 'Milch', 'Salz', 'Zucker'],
+      Gelb: ['Sonnenblume', 'Zitrone', 'Sonne'],
+      Orange: ['Orange', 'Mandarine', 'Kürbis'],
+      Grün: ['Gras', 'Gurke', 'Erbse'],
+      Rot: ['Erdbeere', 'Kirsche', 'Tomaten'],
+      Schwarz: ['Ruß', 'Kohle', 'Rabe'],
+    },
+    begleiter: {
+      der: ['Hund', 'Baum', 'Tisch'],
+      die: ['Maus', 'Blume', 'Tasse'],
+      das: ['Haus', 'Buch', 'Kind'],
+      ein: ['Hund', 'Baum', 'Haus', 'Buch', 'Tisch', 'Kind'],
+      eine: ['Maus', 'Blume', 'Tasse'],
+    },
+    pronomen: {
+      ich: ['spiele', 'lache', 'lese'],
+      du: ['spielst', 'lachst', 'liest'],
+      'er/sie/es': ['spielt', 'lacht', 'liest'],
+      wir: ['spielen', 'lachen', 'lesen'],
+      ihr: ['spielt', 'lacht', 'lest'],
+      sie: ['spielen', 'lachen', 'lesen'],
+    },
+    reime: {
+      Haus: ['Maus', 'Laus', 'raus'],
+      Hand: ['Sand', 'Land', 'Wand'],
+      Hut: ['Mut', 'gut', 'Wut'],
+    },
+  };
+  const colors = {
+    Weiß: ['#fff', '#18384e'],
+    Gelb: ['#f4d535', '#18384e'],
+    Orange: ['#f59b35', '#18384e'],
+    Grün: ['#58a64d', '#132f1a'],
+    Rot: ['#bd2929', '#fff'],
+    Schwarz: ['#252525', '#fff'],
+  };
+
+  function shuffle(items) {
+    const shuffled = [...items];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+
+  function deck(items) {
+    let remaining = [];
+    let last;
+    return () => {
+      if (!remaining.length) {
+        remaining = shuffle(items);
+        if (remaining[0] === last && remaining.length > 1) {
+          const i = 1 + Math.floor(Math.random() * (remaining.length - 1));
+          [remaining[0], remaining[i]] = [remaining[i], remaining[0]];
+        }
+      }
+      last = remaining.shift();
+      return last;
+    };
+  }
+
+  function makeQuestions(mode, rows) {
+    const nextPrompt = deck(Object.keys(rows));
+    const pool = [...new Set(Object.values(rows).flat())];
+    const answers = new Map(Object.entries(rows).map(([prompt, words]) => [prompt, deck(words)]));
+    return () => {
+      const prompt = nextPrompt();
+      const answer = answers.get(prompt)();
+      const valid = new Set(rows[prompt]);
+      // Das freistehende „sie“ kann für eine einzelne Person oder mehrere stehen.
+      if (mode === 'pronomen' && prompt === 'sie') {
+        groups.pronomen['er/sie/es'].forEach(word => valid.add(word));
+      }
+      const distractors = shuffle(pool.filter(word => !valid.has(word))).slice(0, 3);
+      return {prompt, answer, choices: shuffle([answer, ...distractors])};
+    };
+  }
+
+  const profile = MatchingResults.currentProfile();
+  if (!profile) {
+    location.replace('../');
+    return;
+  }
+
+  const labels = MatchingResults.labels;
+  const questions = Object.fromEntries(Object.entries(groups).map(([mode, rows]) => [mode, makeQuestions(mode, rows)]));
+  const app = document.querySelector('.matching');
+  const get = selector => app.querySelector(selector);
+  const setup = get('#setup');
+  const round = get('#round');
+  const result = get('#result');
+  const startButton = get('.start');
+  const dice = get('#dice');
+  const time = get('#time');
+  const feedback = get('.feedback');
+  const cards = [...round.querySelectorAll('.word')];
+  const tiles = new Map();
+  const duration = 60000;
+
+  let mode = 'farben';
+  let activeRound = null;
+  let timer;
+  let nextQuestion;
+
+  get('.profileBadge').textContent = 'Profil: ' + profile.name;
+  initDisplaySettings(app, app, 'woerterzuordnen');
+
+  for (const [id, label] of Object.entries(labels)) {
+    const button = document.createElement('button');
+    const name = document.createElement('strong');
+    const best = document.createElement('small');
+    button.type = 'button';
+    button.className = 'level';
+    name.textContent = label;
+    button.append(name, best);
+    button.addEventListener('click', () => {
+      mode = id;
+      highlightSelection();
+    });
+    tiles.set(id, {button, best});
+    get('.levels').append(button);
+  }
+
+  function highlightSelection() {
+    for (const [id, {button}] of tiles) {
+      button.classList.toggle('selected', id === mode);
+      button.setAttribute('aria-pressed', id === mode);
+    }
+  }
+
+  function show(view) {
+    setup.hidden = view !== setup;
+    round.hidden = view !== round;
+    result.hidden = view !== result;
+    app.classList.toggle('is-start', view === setup);
+    app.classList.toggle('in-round', view === round);
+  }
+
+  function stop() {
+    clearInterval(timer);
+    clearTimeout(nextQuestion);
+    activeRound = null;
+  }
+
+  function menu(focus) {
+    stop();
+    show(setup);
+    highlightSelection();
+    const history = MatchingResults.history().filter(attempt => attempt.profileId === profile.id);
+    for (const [id, {best}] of tiles) {
+      const rounds = history.filter(attempt => attempt.mode === id);
+      best.textContent = rounds.length ? 'Bestwert: ' + MatchingResults.best(rounds) : '';
+      best.hidden = !rounds.length;
+    }
+    focus?.focus();
+  }
+
+  function renderQuestion() {
+    const question = questions[mode]();
+    activeRound.answer = question.answer;
+    activeRound.locked = false;
+    dice.textContent = question.prompt;
+    const color = mode === 'farben' ? colors[question.prompt] : null;
+    dice.style.setProperty('--dice-color', color?.[0] ?? '');
+    dice.style.setProperty('--dice-ink', color?.[1] ?? '');
+    feedback.textContent = '';
+    cards.forEach((card, i) => {
+      card.textContent = question.choices[i];
+      card.classList.remove('good', 'bad');
+      card.removeAttribute('aria-disabled');
+    });
+  }
+
+  function tick() {
+    if (!activeRound) return;
+    const remaining = Math.max(0, Math.ceil((activeRound.deadline - performance.now()) / 1000));
+    time.textContent = remaining + ' s';
+    if (!remaining) void finish();
+  }
+
+  function start() {
+    if (activeRound || MatchingResults.currentProfile()?.id !== profile.id) return;
+    activeRound = {score: 0, deadline: performance.now() + duration};
+    get('#variant').textContent = labels[mode];
+    show(round);
+    renderQuestion();
+    tick();
+    timer = setInterval(tick, 100);
+    get('#instruction').focus();
+  }
+
+  async function finish() {
+    const {score} = activeRound;
+    stop();
+    get('#result-title').textContent = labels[mode];
+    get('.score').textContent = score === 1 ? '1 richtige Antwort' : score + ' richtige Antworten';
+    const warning = get('.storage-warning');
+    warning.textContent = '';
+    show(result);
+    get('#result-title').focus();
+
+    const attempt = {profileId: profile.id, mode, score, timestamp: Date.now()};
+    try {
+      if (await MatchingResults.save(attempt)) return;
+    } catch {}
+    warning.textContent = 'Dieses Ergebnis konnte nicht gespeichert werden.';
+  }
+
+  for (const card of cards) {
+    card.addEventListener('click', () => {
+      if (!activeRound || activeRound.locked) return;
+      if (performance.now() >= activeRound.deadline) {
+        void finish();
+        return;
+      }
+      if (card.textContent !== activeRound.answer) {
+        card.classList.add('bad');
+        feedback.textContent = 'Überlege noch einmal.';
+        return;
+      }
+      activeRound.locked = true;
+      activeRound.score++;
+      cards.forEach(option => option.setAttribute('aria-disabled', 'true'));
+      card.classList.add('good');
+      feedback.textContent = 'Richtig!';
+      nextQuestion = setTimeout(() => {
+        if (performance.now() >= activeRound.deadline) void finish();
+        else renderQuestion();
+      }, 550);
+    });
+  }
+
+  startButton.addEventListener('click', start);
+  app.querySelectorAll('.back').forEach(button => button.addEventListener('click', () => menu(tiles.get(mode).button)));
+  get('.again').addEventListener('click', () => menu(startButton));
+  get('header .home').addEventListener('click', stop);
+  window.addEventListener('pagehide', stop);
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    if (MatchingResults.currentProfile()?.id !== profile.id) location.replace('../');
+    else menu();
+  });
+  window.addEventListener('storage', event => {
+    if ([null, MatchingResults.activeKey, MatchingResults.profilesKey].includes(event.key)
+      && MatchingResults.currentProfile()?.id !== profile.id) {
+      stop();
+      location.replace('../');
+    }
+    if (event.key === MatchingResults.storageKey && !setup.hidden) menu();
+  });
+
+  menu();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('../sw.js').catch(error => console.warn('Offline:', error));
+  }
+})();

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#087fef">
+  <title>Wörter zuordnen – Blitzschnell!</title>
+  <link rel="manifest" href="../manifest.webmanifest?version=7">
+  <link rel="icon" href="../icons/icon-192.png?v=6">
+  <link rel="stylesheet" href="../display-settings.css?v=21">
+  <link rel="stylesheet" href="../game-layout.css?v=29">
+  <link rel="stylesheet" href="matching.css">
+  <script defer src="../display-settings.js?v=26"></script>
+  <script defer src="../matching-results.js"></script>
+  <script defer src="matching.js"></script>
+</head>
+<body>
+  <main class="matching is-start">
+    <header>
+      <div class="title">
+        <div class="eyebrow">Blitzschnelle Spiele</div>
+        <h1>Wörter zuordnen</h1>
+        <p class="game-slogan">Blitzschnell!</p>
+      </div>
+      <a class="home" href="../">‹ Zur Spielauswahl</a>
+      <details class="display-settings" data-display-settings hidden><summary aria-label="Darstellung einstellen">Aa</summary></details>
+    </header>
+    <div class="profileBadge"></div>
+    <section id="setup" class="panel" aria-labelledby="setup-title">
+      <h2 id="setup-title">Was möchtest du üben?</h2>
+      <div class="levels"></div>
+      <button class="start" type="button">Los geht’s!</button>
+    </section>
+    <section id="round" aria-label="Spielrunde" hidden>
+      <div class="status">
+        <strong id="variant"></strong>
+        <strong id="time" role="timer" aria-label="Restzeit"></strong>
+      </div>
+      <div id="dice" class="dice"></div>
+      <div class="task">
+        <h2 id="instruction" tabindex="-1">Was passt?</h2>
+        <div class="cards" role="group" aria-labelledby="instruction dice">
+          <button type="button" class="word"></button>
+          <button type="button" class="word"></button>
+          <button type="button" class="word"></button>
+          <button type="button" class="word"></button>
+        </div>
+        <p class="feedback" role="status"></p>
+        <button class="home back" type="button">‹ Zurück zur Auswahl</button>
+      </div>
+    </section>
+    <section id="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1"></h2>
+      <p class="score"></p>
+      <p class="storage-warning" role="status"></p>
+      <div class="result-actions">
+        <button class="home again" type="button">Noch einmal</button>
+        <button class="home back" type="button">‹ Zurück zur Auswahl</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

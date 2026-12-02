@@ -1,8 +1,8 @@
 # Blitzschnelle Spiele
 
-Dieses Repository enthält den gemeinsamen Einstieg für **Wörter lesen** und **Lücken füllen**. Beide Spiele verwenden lokale Kinderprofile und sind für die Installation als PWA und den Offlinebetrieb vorbereitet.
+Dieses Repository enthält den gemeinsamen Einstieg für **Wörter lesen**, **Lücken füllen** und **Wörter zuordnen**. Alle drei Spiele verwenden lokale Kinderprofile und sind für die Installation als PWA und den Offlinebetrieb vorbereitet.
 
-Stand dieser Beschreibung: 31.10.2026, mit den vorhandenen Quellen abgeglichen. Eine Quellcodeprüfung ersetzt keinen Geräte- oder Offline-Test.
+Stand dieser Beschreibung: 02.12.2026.
 
 ## Spiele und Einstieg
 
@@ -11,6 +11,7 @@ Stand dieser Beschreibung: 31.10.2026, mit den vorhandenen Quellen abgeglichen. 
 | [index.html](index.html) | Spielauswahl, Profilwahl, Ergebnisübersicht und Erwachsenenbereich |
 | [woerterlesen/index.html](woerterlesen/index.html) | Wörter lesen |
 | [bild-und-satz/index.html](bild-und-satz/index.html) | Lücken füllen |
+| [woerterzuordnen/index.html](woerterzuordnen/index.html) | Wörter zuordnen |
 | [manifest.webmanifest](manifest.webmanifest) / [sw.js](sw.js) | Gemeinsames Installations- und Offline-Paket |
 
 „Blitzlesen“ bleibt der Repository-Name. Die gemeinsame Oberfläche heißt „Blitzschnelle Spiele“.
@@ -58,19 +59,23 @@ Die sechs Stufen verwenden die drei Vorräte mehrfach; es sind insgesamt 60 unte
 - Falsche Einsetzversuche bleiben korrigierbar. In Zeitrunden werden gelöste Sätze und falsche Einsetzversuche getrennt dargestellt. „Noch einmal“ zählt hier Einsetzfehler, beim Wörterlesen dagegen Wortwiederholungen.
 - Ergebnisse und Bestwerte der Zeitrunden werden je Profil und Stufe gespeichert.
 
+## Wörter zuordnen
+
+Zur Auswahl stehen Farben, Begleiter, Ich, du, er … und Reimwörter. Nach „Los geht’s!“ läuft eine 60-Sekunden-Runde. Der Würfel zeigt die Aufgabe und das Kind tippt die passende von vier Wortkarten an. Eine richtige Antwort zählt einen Punkt und führt zur nächsten Aufgabe. Ein falscher Versuch kann korrigiert werden. Pro Profil und Variante werden die Ergebnisse und der daraus ermittelte Bestwert gespeichert.
+
 ## Kinderprofile, Ergebnisse und Erwachsenenbereich
 
-Die gemeinsame Startseite verwaltet Kinderprofile und zeigt pro Stufe Bestwerte sowie die drei jüngsten Ergebnisbalken. Die Daten bleiben im lokalen Speicher dieses Browsers auf diesem Gerät.
+Die gemeinsame Startseite verwaltet Kinderprofile und zeigt pro Stufe oder Variante Bestwerte sowie die drei jüngsten Ergebnisse. Die Daten bleiben im lokalen Speicher dieses Browsers auf diesem Gerät.
 
 Im **Erwachsenenbereich** lassen sich für ein gewähltes Profil:
 
 - einzelne Stufen zurücksetzen,
-- Ergebnisse eines Spiels oder beider Spiele zurücksetzen,
+- Ergebnisse eines Spiels oder aller Spiele zurücksetzen,
 - schwierige Wörter löschen,
 - das gesamte Profil samt Ergebnissen löschen,
 - Sicherungen aller Profile und Spielstände als JSON-Datei herunterladen und wieder einlesen.
 
-Ein Import ersetzt nach Bestätigung die aktuellen Profile und Ergebnisse dieses Pakets durch die Sicherung. Es gibt keine automatische Cloud-Synchronisierung. Browser-/Websitedaten löschen, privater Modus, eine andere Webadresse oder ein Gerätewechsel können den Zugriff auf bisherige lokale Daten verändern. Vor einem Wechsel eine Sicherungsdatei erstellen und aufbewahren.
+Ein Import ersetzt nach Bestätigung die aktuellen Profile und Ergebnisse dieses Pakets durch die Sicherung. Beim Import einer älteren Sicherung (Version 1) bleiben Zuordnungsergebnisse zu Profilen mit derselben ID erhalten. Es gibt keine automatische Cloud-Synchronisierung. Browser-/Websitedaten löschen, privater Modus, eine andere Webadresse oder ein Gerätewechsel können den Zugriff auf bisherige lokale Daten verändern. Vor einem Wechsel eine Sicherungsdatei erstellen und aufbewahren.
 
 Die Messwerte zählen bestätigte Eingaben; sie sind kein standardisierter Lesetest.
 
@@ -84,19 +89,19 @@ python -m http.server 8765 --bind 127.0.0.1
 
 Anschließend http://127.0.0.1:8765/ öffnen. Für die Installation und Service Worker sind HTTPS oder localhost erforderlich; eine direkt geöffnete HTML-Datei bietet kein gemeinsames Offline-Paket.
 
-Beim Bereitstellen den **gesamten Bestand mit beiden Teilspielordnern, Bildern, Symbolen, Manifest und Service Worker** erhalten. Nur die Hauptdatei hochzuladen reicht nicht. Die tatsächliche GitHub-Pages-/Domainkonfiguration ist von den Quelldateien zu unterscheiden.
+Beim Bereitstellen den **gesamten Bestand mit den drei Teilspielordnern, Bildern, Symbolen, Manifest und Service Worker** erhalten. Nur die Hauptdatei hochzuladen reicht nicht. Die tatsächliche GitHub-Pages-/Domainkonfiguration ist von den Quelldateien zu unterscheiden.
 
 ## Installation, Offline und Aktualisierung
 
-Die Startseite einmal über die vorgesehene Webadresse online öffnen. Der Service Worker enthält beide Spiele und alle 60 Lückenfüllbilder. Eine Installation über die Browserfunktion hängt vom Gerät und Browser ab. Den Offlinebetrieb nach vollständigem Laden durch erneutes Öffnen ohne Netz prüfen.
+Die Startseite einmal über die vorgesehene Webadresse online öffnen. Der Service Worker enthält alle drei Spiele und alle 90 Lückenfüllbilder. Eine Installation über die Browserfunktion hängt vom Gerät und Browser ab. Den Offlinebetrieb nach vollständigem Laden durch erneutes Öffnen ohne Netz prüfen.
 
-Aktueller Cache im Quellcode: **`blitzlesen-offline-v9`**. Ältere Hinweise auf v2 beschreiben einen früheren Stand. Bei Änderungen an den Anwendungsdateien auch den Offline-Cache berücksichtigen. Ein Wechsel von Domain oder Browser überträgt lokale Profile nicht automatisch.
+Aktueller Cache im Quellcode: **`blitzlesen-offline-v36`**. Bei Änderungen an den Anwendungsdateien auch den Offline-Cache berücksichtigen. Ein Wechsel von Domain oder Browser überträgt lokale Profile nicht automatisch.
 
 ## Technik und Dokumentationsstand
 
 Statische HTML-/CSS-/JavaScript-Dateien ohne externe JavaScript-Bibliotheken. Ergebnisse werden nicht ins Repository hochgeladen.
 
-Die Beschreibung wurde mit Startseite, beiden Teilspielen, Manifest und Service Worker abgeglichen. Gerätebedienung, Installation und Offlinebetrieb müssen separat geprüft werden. Die frühere Aussage „keine Export-/Import-Funktion“ ist durch den vorhandenen Erwachsenenbereich überholt.
+Die Beschreibung wurde mit Startseite, Teilspielen, Manifest und Service Worker abgeglichen. Gerätebedienung, Installation und Offlinebetrieb müssen separat geprüft werden. Die frühere Aussage „keine Export-/Import-Funktion“ ist durch den vorhandenen Erwachsenenbereich überholt.
 
 Historie: Am 08.10.2026 wurde die Freigabe von Neustart/Stufenwechsel nach Rundenende berichtigt. Der heutige gemeinsame Einstieg und Cache v6 sind davon zu unterscheiden.
 
