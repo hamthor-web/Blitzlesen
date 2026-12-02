@@ -95,7 +95,7 @@ Beim Bereitstellen den **gesamten Bestand mit den drei Teilspielordnern, Bildern
 
 Die Startseite einmal über die vorgesehene Webadresse online öffnen. Der Service Worker enthält alle drei Spiele und alle 90 Lückenfüllbilder. Eine Installation über die Browserfunktion hängt vom Gerät und Browser ab. Den Offlinebetrieb nach vollständigem Laden durch erneutes Öffnen ohne Netz prüfen.
 
-Aktueller Cache im Quellcode: **`blitzlesen-offline-v36`**. Bei Änderungen an den Anwendungsdateien auch den Offline-Cache berücksichtigen. Ein Wechsel von Domain oder Browser überträgt lokale Profile nicht automatisch.
+Aktueller Cache im Quellcode: **`blitzlesen-offline-v37`**. Bei Änderungen an den Anwendungsdateien auch den Offline-Cache berücksichtigen. Ein Wechsel von Domain oder Browser überträgt lokale Profile nicht automatisch.
 
 ## Technik und Dokumentationsstand
 
