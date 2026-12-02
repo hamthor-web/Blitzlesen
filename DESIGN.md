@@ -1,5 +1,5 @@
 # Blitzschnelle Spiele – verbindliche Design- und Spielregeln
-Version 1.3 · 02.12.2026
+Version 1.4 · 02.12.2026
 
 ## Geltung
 Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.html`, `bild-und-satz/index.html`, `game-layout.css`, `display-settings.css` und `display-settings.js`. Gemeinsame Regeln zentral pflegen; keine eigenmächtigen Änderungen an bestehenden Spielen. Abweichungen vorab abstimmen.
@@ -9,7 +9,7 @@ Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.htm
 - Zur Spielauswahl rechts neben Titel, Aa ganz rechts; Profilanzeige rechts unter Kopfzeile. Bei schmalen Ansichten Umbruch wie in den bestehenden Spielen. Während des Spiels Titel bei Platzmangel ausblenden.
 - Navigation und Einstellungen kompakt, nicht unnötig breit. Aa ohne Maskottchen. Gemeinsame Größensteuerung für Lesetext und Spielfläche verwenden.
 - Navigations- und Startbuttons nach vorhandener Vorlage: flach, hellgrün (#edf5e6), dünne grüne Umrandung (#58744e), dunkelgrüner Text (#233621), kleine Rundung (ca. 10–12 px), kein plastischer Schatten. Würstchen als kleines Kachelmotiv ganz rechts mit etwa 4–5 px Abstand, unabhängig vom mittigen Text. Auch Zur Spielauswahl, Auswahl und Noch einmal entsprechend gestalten. Kein großes Bild neben dem Text.
-- Auswahlkacheln: freigegebenes Würstchenmotiv in Knetoptik, Bild über Beschriftung, keine schwarzen Bildränder; ungewählte Kacheln transparent, gewählte mit farbiger Umrandung und heller Akzentfläche. Hochformat zwei Spalten; Querformat verfügbare Breite wie in vorhandenen Spielen nutzen. Los geht’s! unter der Auswahl, im Hochformat über die Breite.
+- Auswahlkacheln: freigegebenes Würstchenmotiv in Knetoptik, Bild über Beschriftung, keine schwarzen Bildränder; ungewählte Kacheln transparent, gewählte mit farbiger Umrandung und heller Akzentfläche. Hochformat zwei Spalten; Querformat verfügbare Breite wie in vorhandenen Spielen nutzen. Die Kachel öffnet die gewählte Runde mit verfügbarer Größensteuerung. Erst „Start“ zeigt die erste Aufgabe und startet bei Zeitrunden die Uhr. „Noch einmal“ führt wieder zu „Start“.
 - Große, kontrastreiche Lesewörter, ausreichend große Berührungsflächen, kurze kindgerechte Texte. Keine überflüssigen Erklärungen. Sicherheitsabstände und Hoch-/Querformat berücksichtigen. Keine abgeschnittenen Inhalte.
 - Gemeinsame Profilverwaltung nutzen; Spielstände je Profil und Spielvariante getrennt halten. Bestehende Daten nicht überschreiben. Bestwerte, Verlauf, Sicherung und Zurücksetzen konsistent integrieren.
 
@@ -21,7 +21,7 @@ Für neue Spiele die gemeinsame `.game-card`-Gestaltung übernehmen und die Spie
 
 ## Wörter zuordnen – Blitzschnell!
 Drittes Spiel, blau, eigenes freigegebenes Würstchen mit Würfel. Genau vier Auswahlkacheln: Farben, Begleiter, Ich, du, er …, Reimwörter. Keine Wortanfänge, Wortarten oder Mehrzahl.
-- Die vier Auswahlkacheln füllen die verfügbare Höhe zwischen Überschrift und Los geht’s!; Auswahl markieren, Start erst mit Los geht’s!; 60 Sekunden. Würfel und vier Wortkarten; einzige Arbeitsanweisung: Was passt?
+- Die vier Auswahlkacheln füllen die verfügbare Höhe unter der Überschrift. Die Zeitrunde dauert 60 Sekunden. Würfel und vier Wortkarten; einzige Arbeitsanweisung: Was passt?
 - Würfel in Knetoptik, bei Farben Farbe UND Farbwort sichtbar, kontrastreiche Schrift.
 - Je Aufgabe genau eine richtige und drei eindeutig falsche, unterschiedliche Antworten. Positionen mischen. Falsche Antwort: Überlege noch einmal, erneuter Versuch; richtige Antwort: Richtig!, Punkt und automatisch nächste Aufgabe. Keine Mehrfachwertung. Bei einer neuen Aufgabe alle vier Karten neutral anzeigen. Timer bei Verlassen stoppen.
 - Ausgangswörter bzw. Würfelseiten ohne Zurücklegen mischen, erst nach vollständigem Durchlauf neu mischen; auch an der Durchlaufgrenze keine unmittelbare Wiederholung. Richtige Antwortwörter je Ausgangswort ebenfalls ohne Wiederholung bis Vorrat erschöpft. Bei Reimen beginnt jede neue 60-Sekunden-Runde mit dem vollständig neu gemischten Pool.
@@ -33,6 +33,9 @@ Drittes Spiel, blau, eigenes freigegebenes Würstchen mit Würfel. Genau vier Au
 - Würfelbrücke je Kinderprofil und Teilspiel. Der gültige Bestwert bestimmt die Länge. Ab Würfel 8 steigt der Weg über den Fluss, Würfel 20 erreicht das andere Ufer. Dahinter geht die Würfelstraße weiter.
 - Das Würstchen hüpft stets vom Start bis zum aktuellen Rundenergebnis. Auf dem letzten Würfel schaut es über die Kante und zeigt den Klasse-Daumen. Nur erreichte Rundenenden bekommen eine bleibende Zahl auf der Vorderseite. Auch eine kürzere Runde kann so eine Zahl ergänzen.
 - Bestwert und markierte Rundenenden gehören zur bestehenden Spielstandspeicherung samt Sicherung und Zurücksetzen. Die Brückengrafiken werden für den Offline-Betrieb mitgespeichert.
+
+## Wörter lesen – Blitzschnell!
+- Während der Runde sitzt „Weiter“ direkt unter der kompakten Lesewortkachel, im Hoch- und Querformat. Die Größenregler wirken weiterhin auf Spielfläche und Schrift.
 
 ## Abnahme
 Vor Veröffentlichung Syntax und tatsächliche Bedienung prüfen: alle vier Varianten, eindeutige Lösungen, Durchlaufgrenzen, Timer, Navigation, Profile, Bestwerte, Offlinebetrieb sowie Hoch-/Querformat. Optisch gegen bestehende Spiele vergleichen. Geplant, implementiert, getestet und veröffentlicht getrennt dokumentieren.

@@ -8,12 +8,12 @@
   <link rel="manifest" href="../manifest.webmanifest?version=7">
   <link rel="icon" href="../icons/icon-192.png?v=6">
   <link rel="stylesheet" href="../display-settings.css?v=21">
-  <link rel="stylesheet" href="../game-layout.css?v=29">
-  <link rel="stylesheet" href="matching.css?v=3">
+  <link rel="stylesheet" href="../game-layout.css?v=30">
+  <link rel="stylesheet" href="matching.css?v=4">
   <script defer src="../display-settings.js?v=26"></script>
   <script defer src="../matching-results.js?v=2"></script>
   <script defer src="bridge.js"></script>
-  <script defer src="matching.js?v=3"></script>
+  <script defer src="matching.js?v=4"></script>
 </head>
 <body>
   <main class="matching is-start">
@@ -30,7 +30,13 @@
     <section id="setup" class="panel" aria-labelledby="setup-title">
       <h2 id="setup-title">Was möchtest du üben?</h2>
       <div class="levels"></div>
-      <button class="start" type="button">Los geht’s!</button>
+    </section>
+    <section id="ready" class="round-ready" aria-labelledby="ready-title" hidden>
+      <h2 id="ready-title"></h2>
+      <div class="round-ready-actions">
+        <button id="start" class="round-start" type="button">Start</button>
+        <button id="ready-back" class="round-back" type="button">‹ Zurück zur Auswahl</button>
+      </div>
     </section>
     <section id="round" aria-label="Spielrunde" hidden>
       <div class="status">

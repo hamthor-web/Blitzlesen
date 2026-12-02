@@ -111,7 +111,7 @@ h1{font-size:clamp(24px,6vw,31px);line-height:1.15;margin:9px 0 9px}.intro{font-
 @media (orientation:landscape) and (max-height:460px){
  #game .word{--reading-base:clamp(15px,2vw,19px)}
 }
-</style><link rel="stylesheet" href="beach.css?v=28"><link rel="stylesheet" href="../display-settings.css?v=21"><link rel="stylesheet" href="../game-layout.css?v=29"><script src="../display-settings.js?v=26"></script><script src="beach.js?v=28"></script></head><body><div id="app" class="is-start">
+</style><link rel="stylesheet" href="beach.css?v=28"><link rel="stylesheet" href="../display-settings.css?v=21"><link rel="stylesheet" href="../game-layout.css?v=30"><script src="../display-settings.js?v=26"></script><script src="beach.js?v=28"></script></head><body><div id="app" class="is-start">
 <header><div><div class="brand">Blitzschnelle Spiele</div><h1 class="game-heading">Lücken füllen</h1><p class="game-slogan">Blitzschnell!</p></div><nav class="appNav" aria-label="Navigation zur Spieleübersicht"><a id="backToGames" href="../" class="btn mainLink">‹ Zur Spielauswahl</a></nav><details class="display-settings" data-display-settings hidden><summary aria-label="Größe ändern" title="Größe ändern">Aa</summary></details></header><div class="profileBadge" id="hinfo"></div>
 
 <section id="menu">
@@ -120,6 +120,14 @@ h1{font-size:clamp(24px,6vw,31px);line-height:1.15;margin:9px 0 9px}.intro{font-
 <div class="modegrid" id="modegrid"></div>
 <label class="practice"><input type="checkbox" id="practice"><span><strong>Ohne Zeitlimit üben</strong><br>Alle 30 Aufgaben in Ruhe ansehen, vor- und zurückblättern.</span></label>
 <p class="note">Dein persönlicher Rekord bleibt nur auf diesem Gerät gespeichert. Die Bilder und das Spiel funktionieren auch offline, nachdem die App vollständig geladen wurde.</p>
+</section>
+<section id="ready" class="round-ready hidden" aria-labelledby="ready-title">
+  <h2 id="ready-title"></h2>
+  <p id="ready-practice" hidden>Ohne Zeitlimit</p>
+  <div class="round-ready-actions">
+    <button id="start" class="round-start" type="button">Start</button>
+    <button id="ready-back" class="round-back" type="button">‹ Zurück zur Auswahl</button>
+  </div>
 </section>
 <section id="game" class="hidden" aria-label="Bildrätsel spielen">
 <div class="puzzle-status"><div class="status"><button class="btn" id="goMenu">‹ Auswahl</button><span class="stage" id="stage"></span><span class="num" id="count"></span><span class="clock" id="clock">1:00</span></div>
@@ -154,8 +162,8 @@ const MAX_SECONDS=60;
 let mode=0,deck=[],choicesByQuestion=[],index=0,states=[],wrong=0,attempted=new Set(),practice=false,remaining=60,timer=null,startedAt=0,drag=null,selected=null,pending=null,inGame=false;
 const rand=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b};
 function show(id){
-  $('app').classList.toggle('is-start',id==='menu');
-  ['menu','game','results'].forEach(n=>$(n).classList.toggle('hidden',n!==id));
+  $('app').classList.toggle('is-start',id==='menu'||id==='ready');
+  ['menu','ready','game','results'].forEach(n=>$(n).classList.toggle('hidden',n!==id));
 }
 function clearPending(){if(pending){clearTimeout(pending);pending=null}}
 function clearTimer(){if(timer){clearInterval(timer);timer=null}}
@@ -174,8 +182,16 @@ const strandJourney=new BeachJourney($('strandJourney'));
 window.initDisplaySettings?.($('app'), document.documentElement, 'bild-und-satz');
 function storageWarning(message){$('storageWarning').textContent=message}
 
-MODES.forEach((m,i)=>{const b=document.createElement('button');b.className='mode';const a=document.createElement('strong'),s=document.createElement('small'),p=document.createElement('em');a.textContent=m[0];s.textContent=m[1];p.textContent=DATA[m[2]].length+' Bilder · 1 Minute';b.append(a,s,p);b.addEventListener('click',()=>start(i));$('modegrid').append(b)});
-function start(m){strandJourney.stop();clearPending();cancelDrag();clearTimer();mode=m;practice=$('practice').checked;deck=MODES[m][3]?rand(DATA[MODES[m][2]]):[...DATA[MODES[m][2]]];choicesByQuestion=deck.map(wordOrderForRound);index=0;states=deck.map(q=>({words:q.answers.map(()=>null),touches:0,repeated:false}));wrong=0;attempted=new Set();selected=null;remaining=MAX_SECONDS;inGame=true;show('game');$('stage').textContent=MODES[m][0];$('clock').classList.toggle('hidden',practice);$('timertrack').classList.toggle('hidden',practice);$('prev').classList.toggle('hidden',!practice);$('next').classList.toggle('hidden',!practice);$('reset').classList.toggle('hidden',!practice);showQuestion();if(!practice){startedAt=performance.now();timer=setInterval(tick,100);tick();}}
+function prepareRound(m) {
+  strandJourney.stop();
+  mode=m;
+  $('ready-title').textContent=MODES[mode][0];
+  $('ready-practice').hidden=!$('practice').checked;
+  show('ready');
+  $('start').focus({preventScroll:true});
+}
+MODES.forEach((m,i)=>{const b=document.createElement('button');b.className='mode';const a=document.createElement('strong'),s=document.createElement('small'),p=document.createElement('em');a.textContent=m[0];s.textContent=m[1];p.textContent=DATA[m[2]].length+' Bilder · 1 Minute';b.append(a,s,p);b.addEventListener('click',()=>prepareRound(i));$('modegrid').append(b)});
+function start(){if($('ready').classList.contains('hidden'))return;const m=mode;clearPending();cancelDrag();clearTimer();practice=$('practice').checked;deck=MODES[m][3]?rand(DATA[MODES[m][2]]):[...DATA[MODES[m][2]]];choicesByQuestion=deck.map(wordOrderForRound);index=0;states=deck.map(q=>({words:q.answers.map(()=>null),touches:0,repeated:false}));wrong=0;attempted=new Set();selected=null;remaining=MAX_SECONDS;inGame=true;show('game');$('stage').textContent=MODES[m][0];$('clock').classList.toggle('hidden',practice);$('timertrack').classList.toggle('hidden',practice);$('prev').classList.toggle('hidden',!practice);$('next').classList.toggle('hidden',!practice);$('reset').classList.toggle('hidden',!practice);showQuestion();if(!practice){startedAt=performance.now();timer=setInterval(tick,100);tick();}}
 function tick(){if(!inGame||practice)return;remaining=Math.max(0,MAX_SECONDS-Math.floor((performance.now()-startedAt)/1000));const seconds=Math.max(0,MAX_SECONDS-(performance.now()-startedAt)/1000);$('clock').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');$('timerfill').style.width=(seconds/MAX_SECONDS*100)+'%';$('timerfill').classList.toggle('low',seconds<=15);if(seconds<=0)finish('time')}
 function showQuestion(){$('game').querySelector('.content').scrollTop=0;clearFlights();clearPending();cancelDrag();selected=null;const q=deck[index],state=states[index];$('count').textContent=(index+1)+' / '+deck.length;$('picture').src=q.image;$('picture').alt=q.description;$('next').textContent=index===deck.length-1?'Auswertung ›':'Weiter ›';$('prev').disabled=index===0;render();feedback(state.words.every(Boolean)?'Richtig gelöst!':'Tippe auf das passende Wort oder ziehe es in die Lücke.',state.words.every(Boolean)?'ok':'');preloadNext()}
 function preloadNext(){if(index+1<deck.length){const im=new Image();im.src=deck[index+1].image}}
@@ -229,7 +245,9 @@ function finish(reason){
 }
 
 function leave(){clearFlights();strandJourney.stop();clearTimer();clearPending();cancelDrag();inGame=false;show('menu')}
-$('goMenu').addEventListener('click',leave);$('next').addEventListener('click',()=>{if(index===deck.length-1)finish('practice');else{index++;showQuestion()}});$('prev').addEventListener('click',()=>{if(index>0){index--;showQuestion()}});$('reset').addEventListener('click',()=>{states[index]={words:deck[index].answers.map(()=>null),touches:0,repeated:false};showQuestion()});$('choose').addEventListener('click',leave);$('again').addEventListener('click',()=>start(mode));
+$('goMenu').addEventListener('click',leave);$('next').addEventListener('click',()=>{if(index===deck.length-1)finish('practice');else{index++;showQuestion()}});$('prev').addEventListener('click',()=>{if(index>0){index--;showQuestion()}});$('reset').addEventListener('click',()=>{states[index]={words:deck[index].answers.map(()=>null),touches:0,repeated:false};showQuestion()});$('choose').addEventListener('click',leave);$('again').addEventListener('click',()=>prepareRound(mode));
+$('start').addEventListener('click',start);
+$('ready-back').addEventListener('click',()=>{leave();$('modegrid').children[mode].focus({preventScroll:true});});
 // Der gemeinsame Service Worker in der Hauptauswahl sorgt für Offline-Nutzung.
 
 try{$('hinfo').textContent='Profil: '+currentProfileName()}catch(e){}

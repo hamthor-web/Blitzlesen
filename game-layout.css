@@ -18,7 +18,7 @@ main:has(> #setup), #app {
   --game-art: url('stufenkachel-lueckenfuellen.webp?v=2');
 }
 .home, #app .appNav .mainLink, #app #game .btn, #app #results .btn,
-#app .beachTools button, #setup .start, #done .actions button {
+#app .beachTools button, .round-start, #done .actions button {
   min-height: var(--target);
   min-width: 56px;
   padding: 9px clamp(10px, 2vw, 20px);
@@ -42,12 +42,12 @@ main:has(> #setup), #app {
   color: #1d3624;
   border-color: #58744e;
 }
-.home, #app .appNav .mainLink, #setup .start, #app #results #again {
+.home, #app .appNav .mainLink, .round-start, #app #results #again {
   position: relative;
   background: #edf5e6;
   padding-inline-end: calc(var(--button-art-width) + 12px);
 }
-.home::after, #app .appNav .mainLink::after, #setup .start::after, #app #results #again::after {
+.home::after, #app .appNav .mainLink::after, .round-start::after, #app #results #again::after {
   content: "";
   position: absolute;
   inset-inline-end: 5px;
@@ -192,17 +192,54 @@ main:has(> #setup) > .panel {
   outline: 3px solid currentColor;
   outline-offset: 2px;
 }
-#setup .start, #app #results #again {
+#app #results #again {
   color: #233621;
   border: 2px solid #58744e;
 }
-#setup .start {
-  width: 100%;
-  min-height: 72px;
-  justify-self: stretch;
+.round-ready {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space);
+  padding-block: clamp(14px, 4dvh, 32px);
   text-align: center;
-  font-size: clamp(23px, 5vw, 34px);
 }
+.round-ready h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: calc(clamp(23px, 4.5vw, 43px) * var(--reading-scale, 1));
+  line-height: 1.15;
+}
+.round-ready p { margin: 0; }
+.round-ready-actions {
+  width: min(100%, 28rem);
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.round-ready .round-start {
+  width: 100%;
+  min-height: 60px;
+  padding-inline: calc(var(--button-art-width) + 10px);
+  border: 1px solid #58744e;
+  border-radius: 10px;
+  background: #edf5e6;
+  color: #233621;
+  box-shadow: none;
+  font-size: calc(clamp(23px, 4vw, 34px) * var(--reading-scale, 1));
+}
+.round-ready .round-back {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #9aab94;
+  border-radius: 10px;
+  background: transparent;
+  color: #233621;
+  font: inherit;
+  font-weight: 750;
+}
+.round-ready button:focus-visible { outline: 3px solid #925410; outline-offset: 3px; }
 #setup > .muted, #menu .intro { margin: 0; font-size: clamp(15px, 2vw, 18px); }
 #resultsPanel .difficult { padding: var(--space) 0; }
 #resultsPanel .difficultChip { font-size: 17px; }
@@ -213,12 +250,13 @@ main:has(> #setup) > .panel {
 #app #menu .practice { min-height: var(--target); margin: var(--space) 0; font-size: var(--control-text); }
 #app #menu .practice input { width: 28px; height: 28px; }
 
-/* The word and the next action fill the available view. */
+/* Keep Weiter directly under the reading card. */
 main:has(> #setup) > #playing {
-  flex: 1;
+  --reading-card-width: min(100%, calc(88% * var(--field-scale, 1)), 46rem);
   display: grid;
   min-height: 0;
-  grid-template: 'status' auto 'word' minmax(min-content, 1fr) 'actions' auto / minmax(0, 1fr);
+  align-content: start;
+  grid-template: 'status' auto 'word' auto 'actions' auto / minmax(0, 1fr);
   gap: var(--space);
 }
 #playing .reading-status {
@@ -234,9 +272,8 @@ main:has(> #setup) > #playing {
 #playing .timerTrack { margin: 8px 0 0; }
 #playing .wordcard {
   grid-area: word;
-  width: min(100%,calc(100% * var(--field-scale,1)));
-  align-self: stretch;
-  min-height: calc(clamp(135px,28dvh,500px) * var(--field-scale,1));
+  width: var(--reading-card-width);
+  min-height: calc(clamp(104px, 19dvh, 210px) * var(--field-scale, 1));
   margin: 0 auto;
   background: #fffef9;
   border: 2px solid #c5ab95;
@@ -245,24 +282,28 @@ main:has(> #setup) > #playing {
 }
 #wordText {
   min-width: 0;
-  font-size: calc(max(28px,min(clamp(42px,11vw,120px),92cqi / var(--word-width,3))) * var(--reading-scale,1));
+  font-size: max(26px, min(
+    calc(clamp(36px, min(10vw, 18dvh), 106px) * var(--reading-scale, 1)),
+    calc(96cqi / var(--word-width, 3))
+  ));
   overflow-wrap: anywhere;
   hyphens: auto;
 }
 #playing .reading-actions {
   grid-area: actions;
   display: grid;
-  grid-template-rows: minmax(min-content,1fr) auto;
+  width: var(--reading-card-width);
+  justify-self: center;
   min-width: 0;
   gap: var(--space);
 }
 #playing .next {
   width: 100%;
   height: auto;
-  min-height: clamp(74px,13dvh,130px);
+  min-height: clamp(64px, 9dvh, 96px);
   border-radius: 14px;
   padding: 12px;
-  font-size: clamp(25px, 6vw, 48px);
+  font-size: clamp(25px, min(6vw, 8dvh), 44px);
 }
 #playing .counter {
   margin: 0;
@@ -325,17 +366,13 @@ main:has(> #setup) > #playing {
   #setup .levels, #menu .modegrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #menu .modegrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #setup .level, #menu .mode { font-size: clamp(18px,2.4vw,31px); }
-  #setup .start { max-width: 36rem; justify-self: end; }
   main:has(> #setup) > #playing {
-    grid-template: 'status word actions' minmax(min-content, 1fr) /
-                   clamp(106px,17vw,208px) minmax(0, 1fr) clamp(150px,25vw,300px);
+    grid-template: 'status word' auto 'status actions' auto /
+                   clamp(106px, 17vw, 208px) minmax(0, 1fr);
   }
   #playing .reading-status { align-self: start; }
   #playing .stats { flex-direction: column; align-items: flex-start; }
-  #playing .controls { align-self: stretch; }
   #playing .counter { font-size: calc(clamp(20px,2.4vw,30px) * var(--reading-scale,1)); }
-  #playing .next { height: 100%; }
-  #playing .wordcard { min-height: calc(clamp(120px,40dvh,520px) * var(--field-scale,1)); }
   #app #game {
     display: grid;
     grid-template: 'status board' minmax(0,1fr) 'actions actions' auto /
@@ -448,7 +485,6 @@ main.is-start:has(> #setup) > .profileBadge, #app.is-start > .profileBadge {
 #setup .level, #menu .mode, #app #menu .practice strong { font-size: var(--menu-title); font-weight: 850; }
 #setup .level small, #menu .mode small, #menu .mode em,
 #app #menu .intro, #app #menu .practice, #setup > .muted, #menu .note { font-size: var(--menu-detail); }
-#setup .start { font-size: calc(clamp(23px,5vw,34px) * var(--reading-scale,1)); }
 #setup .levels, #menu .modegrid {
   width: clamp(min(290px,100%),calc(100% * var(--field-scale,1)),100%);
   margin-inline: auto;

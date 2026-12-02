@@ -129,10 +129,11 @@
   const app = document.querySelector('.matching');
   const get = selector => app.querySelector(selector);
   const setup = get('#setup');
+  const ready = get('#ready');
   const round = get('#round');
   const result = get('#result');
   const bridge = createMatchingBridge(get('.result-bridge'));
-  const startButton = get('.start');
+  const startButton = get('#start');
   const dice = get('#dice');
   const time = get('#time');
   const feedback = get('.feedback');
@@ -160,7 +161,7 @@
     button.append(name, best);
     button.addEventListener('click', () => {
       mode = id;
-      highlightSelection();
+      prepareRound();
     });
     tiles.set(id, {button, best});
     get('.levels').append(button);
@@ -175,9 +176,10 @@
 
   function show(view) {
     setup.hidden = view !== setup;
+    ready.hidden = view !== ready;
     round.hidden = view !== round;
     result.hidden = view !== result;
-    app.classList.toggle('is-start', view === setup);
+    app.classList.toggle('is-start', view === setup || view === ready);
     app.classList.toggle('in-round', view === round);
   }
 
@@ -230,17 +232,24 @@
     if (!remaining) void finish();
   }
 
+  function prepareRound() {
+    stop();
+    get('#ready-title').textContent = labels[mode];
+    show(ready);
+    startButton.focus({preventScroll: true});
+  }
+
   function start() {
-    if (activeRound || MatchingResults.currentProfile()?.id !== profile.id) return;
+    if (ready.hidden || activeRound || MatchingResults.currentProfile()?.id !== profile.id) return;
     stop();
     activeRound = {
       score: 0,
-      deadline: performance.now() + duration,
       next: questions[mode] ?? makeQuestions(mode, groups[mode]),
     };
     get('#variant').textContent = labels[mode];
     show(round);
     renderQuestion();
+    activeRound.deadline = performance.now() + duration;
     tick();
     timer = setInterval(tick, 100);
     get('#instruction').focus();
@@ -310,7 +319,8 @@
 
   startButton.addEventListener('click', start);
   app.querySelectorAll('.back').forEach(button => button.addEventListener('click', () => menu(tiles.get(mode).button)));
-  get('.again').addEventListener('click', () => menu(startButton));
+  get('#ready-back').addEventListener('click', () => menu(tiles.get(mode).button));
+  get('.again').addEventListener('click', prepareRound);
   get('header .home').addEventListener('click', stop);
   window.addEventListener('pagehide', stop);
   window.addEventListener('pageshow', event => {
