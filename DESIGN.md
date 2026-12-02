@@ -1,5 +1,5 @@
 # Blitzschnelle Spiele – verbindliche Design- und Spielregeln
-Version 1.1 · 02.12.2026
+Version 1.2 · 02.12.2026
 
 ## Geltung
 Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.html`, `bild-und-satz/index.html`, `game-layout.css`, `display-settings.css` und `display-settings.js`. Gemeinsame Regeln zentral pflegen; keine eigenmächtigen Änderungen an bestehenden Spielen. Abweichungen vorab abstimmen.
@@ -29,7 +29,10 @@ Drittes Spiel, blau, eigenes freigegebenes Würstchen mit Würfel. Genau vier Au
 - Begleiter: der, die, das, ein, eine in einem Spiel. Ein akzeptiert männliche und sächliche Nomen; einer nicht als Nominativartikel verwenden.
 - Personalpronomen: ich, du, er/sie/es, wir, ihr, sie; passende konjugierte Verben. Mehrdeutig passende Verbformen dürfen nicht als falsche Karten erscheinen.
 - Reimwörter: Ausgangswort und genau ein passendes Reimwort unter vier Karten. Wortbestände außer Farben sind noch nicht endgültig abgestimmt.
-- Ergebnis: Anzahl richtiger Wörter, Noch einmal, Auswahl. Eigene Fortschrittsanimation noch offen; weder Rakete noch Strand übernehmen.
+- Ergebnis: Anzahl richtiger Antworten, Bestwert, Würfelbrücke, Noch einmal und Auswahl. Schrift und Größenregler folgen den gemeinsamen Spielregeln.
+- Würfelbrücke je Kinderprofil und Teilspiel. Der gültige Bestwert bestimmt die Länge. Ab Würfel 8 steigt der Weg über den Fluss, Würfel 20 erreicht das andere Ufer. Dahinter geht die Würfelstraße weiter.
+- Das Würstchen hüpft stets vom Start bis zum aktuellen Rundenergebnis. Auf dem letzten Würfel schaut es über die Kante und zeigt den Klasse-Daumen. Nur erreichte Rundenenden bekommen eine bleibende Zahl auf der Vorderseite. Auch eine kürzere Runde kann so eine Zahl ergänzen.
+- Bestwert und markierte Rundenenden gehören zur bestehenden Spielstandspeicherung samt Sicherung und Zurücksetzen. Die Brückengrafiken werden für den Offline-Betrieb mitgespeichert.
 
 ## Abnahme
 Vor Veröffentlichung Syntax und tatsächliche Bedienung prüfen: alle vier Varianten, eindeutige Lösungen, Durchlaufgrenzen, Timer, Navigation, Profile, Bestwerte, Offlinebetrieb sowie Hoch-/Querformat. Optisch gegen bestehende Spiele vergleichen. Geplant, implementiert, getestet und veröffentlicht getrennt dokumentieren.

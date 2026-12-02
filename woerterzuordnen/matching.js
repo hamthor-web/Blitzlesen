@@ -95,6 +95,7 @@
   const setup = get('#setup');
   const round = get('#round');
   const result = get('#result');
+  const bridge = createMatchingBridge(get('.result-bridge'));
   const startButton = get('.start');
   const dice = get('#dice');
   const time = get('#time');
@@ -105,11 +106,13 @@
 
   let mode = 'farben';
   let activeRound = null;
+  let resultAttempt;
   let timer;
   let nextQuestion;
 
   get('.profileBadge').textContent = 'Profil: ' + profile.name;
   initDisplaySettings(app, app, 'woerterzuordnen');
+  get('[data-display-settings]').addEventListener('input', bridge.resize);
 
   for (const [id, label] of Object.entries(labels)) {
     const button = document.createElement('button');
@@ -146,6 +149,8 @@
     clearInterval(timer);
     clearTimeout(nextQuestion);
     activeRound = null;
+    resultAttempt = null;
+    bridge.stop();
   }
 
   function menu(focus) {
@@ -186,6 +191,7 @@
 
   function start() {
     if (activeRound || MatchingResults.currentProfile()?.id !== profile.id) return;
+    stop();
     activeRound = {score: 0, deadline: performance.now() + duration};
     get('#variant').textContent = labels[mode];
     show(round);
@@ -198,18 +204,40 @@
   async function finish() {
     const {score} = activeRound;
     stop();
+    const bridgeId = Array.from(crypto.getRandomValues(new Uint32Array(2))).join('-');
+    const attempt = {profileId: profile.id, mode, score, timestamp: Date.now(), bridgeId};
+    resultAttempt = attempt;
     get('#result-title').textContent = labels[mode];
     get('.score').textContent = score === 1 ? '1 richtige Antwort' : score + ' richtige Antworten';
+    const bestLabel = get('.bridge-best');
     const warning = get('.storage-warning');
     warning.textContent = '';
+    let progress = MatchingResults.bridgeProgress(attempt, MatchingResults.history());
+    bestLabel.textContent = 'Bestwert: ' + progress.best;
     show(result);
     get('#result-title').focus();
 
-    const attempt = {profileId: profile.id, mode, score, timestamp: Date.now()};
-    try {
-      if (await MatchingResults.save(attempt)) return;
-    } catch {}
-    warning.textContent = 'Dieses Ergebnis konnte nicht gespeichert werden.';
+    let saved;
+    try { saved = await MatchingResults.save(attempt); } catch {}
+    if (resultAttempt !== attempt) return;
+    if (saved) {
+      progress = saved;
+      bestLabel.textContent = 'Bestwert: ' + progress.best;
+    } else {
+      warning.textContent = 'Dieses Ergebnis konnte nicht gespeichert werden.';
+    }
+
+    async function saveLanding() {
+      if (!saved) return;
+      try {
+        if (await MatchingResults.markBridgeLanding(attempt)) return;
+      } catch {}
+      if (resultAttempt === attempt) warning.textContent = 'Die Würfelzahl konnte nicht gespeichert werden.';
+    }
+    const played = await bridge.play(progress, saveLanding);
+    if (!played && resultAttempt === attempt && saved) {
+      warning.textContent = 'Die Würfelbrücke konnte nicht geladen werden.';
+    }
   }
 
   for (const card of cards) {

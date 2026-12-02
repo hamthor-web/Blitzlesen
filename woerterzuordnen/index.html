@@ -9,10 +9,11 @@
   <link rel="icon" href="../icons/icon-192.png?v=6">
   <link rel="stylesheet" href="../display-settings.css?v=21">
   <link rel="stylesheet" href="../game-layout.css?v=29">
-  <link rel="stylesheet" href="matching.css">
+  <link rel="stylesheet" href="matching.css?v=2">
   <script defer src="../display-settings.js?v=26"></script>
-  <script defer src="../matching-results.js"></script>
-  <script defer src="matching.js"></script>
+  <script defer src="../matching-results.js?v=2"></script>
+  <script defer src="bridge.js"></script>
+  <script defer src="matching.js?v=2"></script>
 </head>
 <body>
   <main class="matching is-start">
@@ -51,7 +52,11 @@
     </section>
     <section id="result" aria-labelledby="result-title" hidden>
       <h2 id="result-title" tabindex="-1"></h2>
-      <p class="score"></p>
+      <div class="result-scores">
+        <p class="score"></p>
+        <p class="bridge-best"></p>
+      </div>
+      <canvas class="result-bridge" role="img" aria-label="Würfelbrücke mit dem hüpfenden Würstchen" hidden></canvas>
       <p class="storage-warning" role="status"></p>
       <div class="result-actions">
         <button class="home again" type="button">Noch einmal</button>
