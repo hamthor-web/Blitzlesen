@@ -213,6 +213,7 @@
     dice.style.setProperty('--dice-color', color?.[0] ?? '');
     dice.style.setProperty('--dice-ink', color?.[1] ?? '');
     feedback.textContent = '';
+    delete feedback.dataset.state;
     const restoreKeyboardFocus = cards.contains(document.activeElement)
       && document.activeElement.matches('.word:focus-visible');
     cards.replaceChildren(...question.choices.map(word => {
@@ -303,6 +304,7 @@
     }
     if (card.textContent !== activeRound.answer) {
       card.classList.add('bad');
+      feedback.dataset.state = 'retry';
       feedback.textContent = 'Überlege noch einmal.';
       return;
     }
@@ -310,6 +312,7 @@
     activeRound.score++;
     for (const option of cards.children) option.setAttribute('aria-disabled', 'true');
     card.classList.add('good');
+    feedback.dataset.state = 'correct';
     feedback.textContent = 'Richtig!';
     nextQuestion = setTimeout(() => {
       if (performance.now() >= activeRound.deadline) void finish();

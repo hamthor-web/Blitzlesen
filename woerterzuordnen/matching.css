@@ -26,11 +26,12 @@ main.matching:has(> #setup) > header .game-slogan {
   line-height: 1.08;
 }
 main.matching:has(> #setup) > header .home {
-  --button-art-width: 38px;
+  --button-art-width: 42px;
   justify-self: end;
-  min-height: 44px;
-  padding-inline-start: 12px;
-  font-size: 15px;
+  min-height: 56px;
+  max-width: 100%;
+  padding-inline-start: 14px;
+  font-size: calc(clamp(17px, 2.4vw, 23px) * var(--reading-scale, 1));
   text-decoration: none;
 }
 .matching .display-settings summary {
@@ -136,8 +137,28 @@ main.matching:has(> #setup) > header .home {
 .word:focus-visible { outline: 3px solid #1764b0; outline-offset: 2px; }
 .word.good { background: #d4efce; border-color: #487741; }
 .word.bad { background: #ffe5cf; border-color: #a75938; }
-.feedback { min-height: 1.5em; font-weight: 750; }
-.task .back { justify-self: end; }
+.feedback {
+  display: grid;
+  place-items: center;
+  min-block-size: calc(1.25em + 12px);
+  padding: 6px 8px;
+  border-radius: 12px;
+  font-size: calc(clamp(24px, 5vw, 38px) * var(--reading-scale, 1));
+  font-weight: 850;
+  line-height: 1.2;
+}
+.feedback[data-state="correct"] { background: #e0f1d8; color: #245627; }
+.feedback[data-state="retry"] { background: #fff0dc; color: #773c1a; }
+.matching .task .back {
+  --button-art-width: 46px;
+  justify-self: center;
+  width: min(100%, 36rem);
+  min-height: clamp(62px, 8dvh, 80px);
+  padding-inline: calc(var(--button-art-width) + 10px);
+  font-size: calc(clamp(19px, 4.5vw, 28px) * var(--reading-scale, 1));
+  text-align: center;
+  overflow-wrap: anywhere;
+}
 #result { display: grid; gap: var(--space); padding-block-start: var(--space); text-align: center; }
 #result h2, .score { margin: 0; font-size: calc(clamp(24px, 5vw, 42px) * var(--reading-scale, 1)); }
 .result-scores { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 4px var(--space); }
@@ -175,6 +196,9 @@ main.matching:has(> #setup) > header .home {
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
+  main.matching.in-round:has(> #setup) { --space: 6px; }
+  .task h2 { font-size: calc(24px * var(--reading-scale, 1)); }
+  .feedback { font-size: calc(26px * var(--reading-scale, 1)); }
   main.matching.is-start:has(> #setup) { --space: clamp(6px, 1.8dvh, 9px); }
   main.matching.is-start:has(> #setup) > header .title .eyebrow {
     font-size: calc(clamp(16px, 4dvh, 21px) * var(--reading-scale, 1));
