@@ -148,8 +148,8 @@
   let nextQuestion;
 
   get('.profileBadge').textContent = 'Profil: ' + profile.name;
-  initDisplaySettings(app, app, 'woerterzuordnen');
-  get('[data-display-settings]').addEventListener('input', bridge.resize);
+  const displayDialog = initDisplaySettings(app, app, 'woerterzuordnen');
+  displayDialog.addEventListener('input', bridge.resize);
 
   for (const [id, label] of Object.entries(labels)) {
     const button = document.createElement('button');

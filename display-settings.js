@@ -14,8 +14,24 @@
     let saved;
     try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
     const values = {reading:100, field:100};
+    const trigger = details.querySelector('summary');
+    const dialog = document.createElement('dialog');
+    const title = document.createElement('h2');
     const fields = document.createElement('div');
+    const close = document.createElement('button');
+    dialog.className = 'display-dialog';
+    dialog.id = game + '-display-dialog';
+    title.id = dialog.id + '-title';
+    title.textContent = 'Größe ändern';
+    dialog.setAttribute('aria-labelledby', title.id);
+    trigger.setAttribute('aria-controls', dialog.id);
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-expanded', 'false');
     fields.className = 'display-fields';
+    close.className = 'display-close';
+    close.type = 'button';
+    close.textContent = 'Fertig';
+    close.autofocus = true;
     for (const {key, label, min, max} of controls) {
       const row = document.createElement('div');
       row.className = 'display-control';
@@ -51,16 +67,26 @@
       row.append(caption, output, slider);
       fields.append(row);
     }
-    details.append(fields);
+    dialog.append(title, fields, close);
+    details.after(dialog);
     details.hidden = false;
 
-    document.addEventListener('pointerdown', event => {
-      if (details.open && !event.composedPath().includes(details)) details.open = false;
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      if (dialog.open) return;
+      dialog.showModal();
+      trigger.setAttribute('aria-expanded', 'true');
     });
-    document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || !details.open) return;
-      details.open = false;
-      details.querySelector('summary').focus();
+    function closeDialog() {
+      dialog.close();
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.focus({preventScroll: true});
+    }
+    close.addEventListener('click', closeDialog);
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      closeDialog();
     });
+    return dialog;
   };
 })();

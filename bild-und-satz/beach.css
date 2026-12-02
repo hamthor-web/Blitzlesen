@@ -30,3 +30,10 @@
   .beachCard > .beachResult { grid-area: 1 / 2; }
   .beachCard > .beachTop { grid-area: 2 / 2; }
 }
+
+.beachResult p, .recentList strong {
+  font-size: calc(clamp(17px, 4vw, 22px) * var(--reading-scale, 1));
+}
+.beachChip, .recentList span, .recentList time, .beachWarning {
+  font-size: calc(clamp(15px, 3.5vw, 18px) * var(--reading-scale, 1));
+}
