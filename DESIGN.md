@@ -1,5 +1,5 @@
 # Blitzschnelle Spiele – verbindliche Design- und Spielregeln
-Version 1.6 · 02.12.2026
+Version 1.7 · 03.12.2026
 
 ## Geltung
 Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.html`, `bild-und-satz/index.html`, `game-layout.css`, `display-settings.css` und `display-settings.js`. Gemeinsame Regeln zentral pflegen; keine eigenmächtigen Änderungen an bestehenden Spielen. Abweichungen vorab abstimmen.
@@ -40,3 +40,11 @@ Drittes Spiel, blau, eigenes freigegebenes Würstchen mit Würfel. Genau vier Au
 
 ## Abnahme
 Vor Veröffentlichung Syntax und tatsächliche Bedienung prüfen: alle vier Varianten, eindeutige Lösungen, Durchlaufgrenzen, Timer, Navigation, Profile, Bestwerte, Offlinebetrieb sowie Hoch-/Querformat. Optisch gegen bestehende Spiele vergleichen. Geplant, implementiert, getestet und veröffentlicht getrennt dokumentieren.
+
+## Verbindliche Layoutregel – ausgewogene Bildschirmaufteilung
+
+- Elemente so anordnen, dass die verfügbare Bildschirmfläche sinnvoll genutzt wird und ein ästhetisches, ausgewogenes Gesamtbild entsteht. Hoch- und Querformat jeweils eigenständig berücksichtigen.
+- Buttons und Spielfelder müssen gut lesbar und sicher bedienbar sein; ihre Größe richtet sich nach Inhalt, Zielgruppe und verfügbarer Fläche.
+- Spielfelder mit nur einem Wort oder wenig Inhalt nicht künstlich vergrößern, nur um freien Platz zu füllen. Stattdessen kompakte Spielfelder und zugehörige Bedienelemente als zusammengehörige Gruppe bei ausreichend Platz vertikal eher mittig anordnen.
+- Keine unnötige Ausrichtung am oberen Bildschirmrand, wenn dadurch unten viel ungenutzter Leerraum entsteht. Freiraum ausgewogen verteilen; notwendige Navigation, Statusanzeigen und Sicherheitsabstände erhalten.
+- Bei der Abnahme beide Bildschirmformate visuell prüfen, auch bei unterschiedlichen Aa-Einstellungen. Keine starren Mindestmaße oder erzwungene Zentrierung bei Platzmangel ableiten.
