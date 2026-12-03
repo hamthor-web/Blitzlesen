@@ -341,6 +341,7 @@
     let pausedRound;
     window.initDisplaySettings(document, app, 'stimmt-das', {
       before: screen,
+      readingBaseline: 1.5,
       onToggle(open) {
         app.toggleAttribute('data-display-open', open);
         screen.inert = open;
