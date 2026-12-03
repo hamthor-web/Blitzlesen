@@ -157,38 +157,70 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
 
 @media (orientation: portrait) {
   main[data-view="levels"] {
-    max-width: 920px;
-    justify-content: center;
-    gap: clamp(18px, 4dvh, 56px);
-    padding-block-start: max(14px, env(safe-area-inset-top));
-    padding-block-end: max(clamp(14px, 13dvh, 180px), env(safe-area-inset-bottom));
+    max-width: 960px;
+    gap: clamp(10px, 2dvh, 30px);
   }
   main[data-view="levels"] header {
-    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
     row-gap: 8px;
   }
-  main[data-view="levels"] header .heading { grid-column: 1 / -1 }
-  main[data-view="levels"] header h1 {
-    font-size: calc(clamp(28px, 7vw, 48px) * var(--reading-scale, 1));
+  main[data-view="levels"] header .series {
+    font-size: calc(clamp(16px, 3.6vw, 36px) * var(--reading-scale, 1));
   }
-  main[data-view="levels"] header > .nav { grid-column: 1; justify-self: end }
-  main[data-view="levels"] header .display-settings { grid-column: 2 }
-  main[data-view="levels"] #screen { flex: 0 0 auto }
+  main[data-view="levels"] header > .nav {
+    font-size: calc(clamp(17px, 2.4vw, 23px) * var(--reading-scale, 1));
+  }
+  main[data-view="levels"] #screen {
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
+    align-content: stretch;
+    gap: clamp(8px, 1.4dvh, 22px);
+  }
+  main[data-view="levels"] #screen h2 {
+    text-align: left;
+    font-size: calc(clamp(23px, 5vw, 46px) * var(--reading-scale, 1));
+  }
+  main[data-view="levels"] .levels {
+    width: min(100%, 38rem);
+    justify-self: center;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(min-content, 1fr);
+    gap: clamp(8px, 1.4dvh, 22px);
+  }
   main[data-view="levels"] .levels .tile {
-    padding: clamp(8px, 1.8dvh, 24px) 8px;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 4px;
+    padding: clamp(6px, 1.2dvh, 18px) 8px;
+    font-size: calc(clamp(20px, 4vw, 38px) * var(--reading-scale, 1));
   }
   main[data-view="levels"] .levels img {
-    width: min(100%, clamp(64px, 14dvh, 148px));
-    max-height: 16dvh;
+    width: clamp(48px, 11dvh, 194px);
+    max-width: 100%;
+    max-height: none;
+    margin: 0;
   }
+  main[data-view="levels"][data-large-type] header { grid-template-columns: minmax(0, 1fr) auto }
+  main[data-view="levels"][data-large-type] header .heading { grid-column: 1 / -1 }
+  main[data-view="levels"][data-large-type] header > .nav { grid-column: 1; justify-self: end }
+  main[data-view="levels"][data-large-type] header .display-settings { grid-column: 2 }
   .result-actions > .nav { flex: 1 1 145px; max-width: 24rem }
-  .levels .tile:last-child { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center }
 }
 @media (max-width: 490px) {
   header .heading { grid-column: 1 / -1 }
   header > .nav { grid-column: 1; justify-self: start }
   header .display-settings { grid-column: 3 }
   .actions .mascot, .response.mascot { padding-inline: 8px 31px }
+}
+@media (orientation: portrait) and (max-width: 620px) {
+  main[data-view="levels"] header { grid-template-columns: minmax(0, 1fr) auto }
+  main[data-view="levels"] header .heading { grid-column: 1 / -1 }
+  main[data-view="levels"] header > .nav { grid-column: 1; justify-self: end }
+  main[data-view="levels"] header .display-settings { grid-column: 2 }
+}
+@media (orientation: portrait) and (max-height: 700px) {
+  main[data-view="levels"] .levels img { width: clamp(42px, 8.5dvh, 60px) }
+  main[data-view="levels"] .levels .tile { padding-block: 6px }
 }
 @media (orientation: portrait) and (max-width: 430px) {
   main[data-large-type] .result-actions > .nav { flex-basis: 100% }
