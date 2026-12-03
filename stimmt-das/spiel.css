@@ -104,6 +104,7 @@ main[data-view="levels"] .levels .tile {
   overflow-wrap: anywhere;
 }
 .response {
+  -webkit-tap-highlight-color: transparent;
   border: 0;
   border-radius: 16px;
   min-height: 65px;
@@ -114,6 +115,7 @@ main[data-view="levels"] .levels .tile {
 }
 .yes { background: #17703a; box-shadow: 0 4px #0e4a26 }
 .no { background: #b1293c; box-shadow: 0 4px #821d2b }
+.response:active { box-shadow: none }
 button:disabled { cursor: default }
 .subtle { background: transparent; color: #402264; border-color: #9c7bc3 }
 .discuss-highlight {
