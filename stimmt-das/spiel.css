@@ -25,6 +25,10 @@ h2 { font-size: clamp(23px, 5vw, 32px); line-height: 1.15 }
 .series { font-size: clamp(14px, 3vw, 19px) }
 #profileBadge { grid-column: 1 / -1; text-align: right; overflow-wrap: anywhere }
 #screen { flex: 1; display: grid; align-content: center; gap: clamp(10px, 2dvh, 18px); text-align: center }
+main[data-view="levels"] #screen h2 {
+  font-size: calc(clamp(23px, 5vw, 32px) * var(--reading-scale, 1));
+}
+main[data-view="levels"] #screen > .nav { overflow-wrap: anywhere }
 #screen h2:focus, .sentence:focus { outline: none }
 .choices, .actions, .responses {
   display: grid;
@@ -152,6 +156,23 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
 .storage-warning { color: #821d2b }
 
 @media (orientation: portrait) {
+  main[data-view="levels"] {
+    max-width: 664px;
+    justify-content: center;
+    gap: clamp(18px, 4dvh, 36px);
+    padding-block-start: max(14px, env(safe-area-inset-top));
+  }
+  main[data-view="levels"] header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+  }
+  main[data-view="levels"] header .heading { grid-column: 1 / -1 }
+  main[data-view="levels"] header h1 {
+    font-size: calc(clamp(28px, 7vw, 48px) * var(--reading-scale, 1));
+  }
+  main[data-view="levels"] header > .nav { grid-column: 1; justify-self: end }
+  main[data-view="levels"] header .display-settings { grid-column: 2 }
+  main[data-view="levels"] #screen { flex: 0 0 auto }
   .result-actions > .nav { flex: 1 1 145px; max-width: 24rem }
   .levels .tile:last-child { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center }
 }
