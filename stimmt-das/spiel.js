@@ -202,8 +202,8 @@
       return;
     }
     show(status, sentence(), group('responses',
-      button('Stimmt!', () => answer(true), 'response yes mascot'),
-      button('Quatsch!', () => answer(false), 'response no mascot')),
+      button('Stimmt!', () => answer(true), 'response yes'),
+      button('Quatsch!', () => answer(false), 'response no')),
     group('actions', button('Darüber reden', talk, 'nav subtle'), button('Runde beenden', finish)));
   }
 
@@ -260,8 +260,8 @@
     pauseClock();
     show(heading('Darüber reden'), sentence(),
       group('responses',
-        button('Richtig begründet', () => resolve(true), 'response yes mascot'),
-        button('Falsch', () => resolve(false), 'response no mascot')),
+        button('Richtig begründet', () => resolve(true), 'response yes'),
+        button('Falsch', () => resolve(false), 'response no')),
       button('Zurück', () => {
         if (!round.disputed) resumeClock();
         renderQuestion();
