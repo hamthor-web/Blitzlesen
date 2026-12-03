@@ -1,6 +1,6 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#087fef"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?version=7"><link rel="icon" href="./icons/icon-192.png?v=6"><link rel="apple-touch-icon" href="./icons/icon-192.png?v=6"><title>Blitzschnelle Spiele</title><style>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#087fef"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?version=7"><link rel="icon" href="./icons/icon-192.png?v=6"><link rel="apple-touch-icon" href="./icons/icon-192.png?v=6"><title>Blitzschnelle Spiele</title><link rel="stylesheet" href="./display-settings.css?v=23"><style>
 
-:root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#183753;background:#e6f5ff}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,#fff 4%,#e6f7ff 50%,#cfe9ff 100%)}.shell{max-width:850px;margin:auto;padding:20px 16px 35px;text-align:center}.brand{display:flex;justify-content:center;gap:14px;align-items:center}.brand img{width:76px;height:76px;border-radius:18px;box-shadow:0 6px 17px #13437b22}h1{font-size:clamp(29px,5vw,43px);margin:0;line-height:1.15;color:#0b4089}.subtitle{font-size:17px;margin:9px auto 23px;color:#496a7c}.profile{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin:10px auto 23px;padding:10px;border-radius:16px;background:#ffffffc9;border:1px solid #bfdcec;max-width:590px}.profile strong{font-size:15px}.profile button,.profile select,.profile input{font:inherit;border:1px solid #b4d1e2;border-radius:12px;padding:9px 12px;background:white;color:#174666;min-height:43px}.profile button{background:#d9f0ff;font-weight:750;cursor:pointer}.profile label{font-size:14px}.profile select{max-width:100%;min-width:160px}.profile form{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.profile input{width:min(220px,100%)}.profile .small{font-size:12px;color:#5f6f79;flex-basis:100%}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.game-card{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;border:3px solid #a1d6ff;border-radius:25px;background:white;padding:16px 12px 23px;box-shadow:0 12px 29px #2d6ea91e;cursor:pointer;transition:transform .18s,border-color .18s;min-width:0}.game-card:hover,.game-card:focus-visible{transform:translateY(-3px);border-color:#1386ef;outline:none}.card-img{height:clamp(125px,20vw,220px);width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f1f9ff;border-radius:19px}.card-img img{height:100%;width:auto;max-width:100%;object-fit:contain;clip-path:inset(0 2.5% 0 3.2% round 9% / 10.5%)}.game-card :is(h2,.flash){font-size:clamp(20px,3.8vw,31px);font-weight:850;line-height:1.15;color:var(--game-title-color)}.game-card h2{margin:16px 0 3px}.game-card .flash{font-style:italic}.hint{font-size:13px;color:#486377;margin-top:8px}.note{font-size:13px;color:#466478;margin:22px 0 0}.error{color:#ae3333;min-height:21px;font-size:13px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f1a800;outline-offset:3px}@media(max-width:560px){.shell{padding:16px 11px}.brand img{width:57px;height:57px}.cards{gap:10px}.game-card{padding:8px 7px 18px;border-radius:17px}.card-img{height:150px}.game-card :is(h2,.flash){font-size:clamp(17px,5vw,23px)}.hint{font-size:12px}.profile{margin-bottom:14px}}
+:root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#183753;background:#e6f5ff}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,#fff 4%,#e6f7ff 50%,#cfe9ff 100%)}.shell{max-width:850px;margin:auto;padding:20px 16px 35px;text-align:center}.brand{display:flex;justify-content:center;gap:14px;align-items:center}.brand img{width:76px;height:76px;border-radius:18px;box-shadow:0 6px 17px #13437b22}h1{font-size:calc(clamp(29px,5vw,43px) * var(--reading-scale,1));margin:0;line-height:1.15;color:#0b4089}.subtitle{font-size:17px;margin:9px auto 23px;color:#496a7c}.profile{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin:10px auto 23px;padding:10px;border-radius:16px;background:#ffffffc9;border:1px solid #bfdcec;max-width:590px}.profile strong{font-size:15px}.profile button,.profile select,.profile input{font:inherit;border:1px solid #b4d1e2;border-radius:12px;padding:9px 12px;background:white;color:#174666;min-height:43px}.profile button{background:#d9f0ff;font-weight:750;cursor:pointer}.profile label{font-size:14px}.profile select{max-width:100%;min-width:160px}.profile form{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.profile input{width:min(220px,100%)}.profile .small{font-size:12px;color:#5f6f79;flex-basis:100%}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.game-card{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;border:3px solid #a1d6ff;border-radius:25px;background:white;padding:16px 12px 23px;box-shadow:0 12px 29px #2d6ea91e;cursor:pointer;transition:transform .18s,border-color .18s;min-width:0}.game-card:hover,.game-card:focus-visible{transform:translateY(-3px);border-color:#1386ef;outline:none}.card-img{height:calc(var(--card-image-height) * var(--field-scale,1));width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f1f9ff;border-radius:19px}.card-img img{height:100%;width:auto;max-width:100%;object-fit:contain;clip-path:inset(0 2.5% 0 3.2% round 9% / 10.5%)}.game-card :is(h2,.flash){font-size:calc(var(--card-title-size) * var(--reading-scale,1));font-weight:850;line-height:1.15;color:var(--game-title-color)}.game-card h2{margin:16px 0 3px}.game-card .flash{font-style:italic}.hint{font-size:calc(13px * var(--reading-scale,1));color:#486377;margin-top:8px}.note{font-size:13px;color:#466478;margin:22px 0 0}.error{color:#ae3333;min-height:21px;font-size:13px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f1a800;outline-offset:3px}@media(max-width:560px){.shell{padding:16px 11px}.brand img{width:57px;height:57px}.cards{gap:10px}.game-card{padding:8px 7px 18px;border-radius:17px}.hint{font-size:calc(12px * var(--reading-scale,1))}.profile{margin-bottom:14px}}
 
 
 /* Neue Profilwahl: wie die ruhige Profilauswahl der großen Spielesammlung. */
@@ -102,6 +102,28 @@ body.chooser-open{overflow:hidden}
 .legacy-progress h3{font-size:17px;margin:0 0 6px;color:#1a4834}
 .legacy-progress p{font-size:13px;line-height:1.45;margin:0 0 11px}
 .legacy-progress button{font:inherit;font-size:14px;font-weight:750;min-height:43px;border:1.5px solid #81a98d;border-radius:12px;background:#e4f5df;color:#1c4d32;padding:9px 14px;cursor:pointer}
+.shell{
+  --card-image-height:clamp(125px,20vw,220px);
+  --card-title-size:clamp(20px,3.8vw,31px);
+}
+@media (max-width:560px){
+  .shell{--card-image-height:150px;--card-title-size:clamp(17px,5vw,23px)}
+}
+.home-header {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:10px;
+}
+.home-header .brand { flex-wrap:wrap; gap:8px 14px; }
+.home-header h1, .game-card h2 { overflow-wrap:anywhere; }
+.home-header .display-settings summary {
+  --display-border:#a8d1ed;
+  --display-background:#fff;
+  --display-accent:#0b4089;
+}
+.home-header .display-dialog { text-align:start; }
+
 /* Give the game selection room on tall screens. */
 .shell{
   --start-space:clamp(20px,calc(19dvh - 85px),126px);
@@ -112,9 +134,7 @@ body.chooser-open{overflow:hidden}
  .shell{padding-top:clamp(18px,4dvh,65px);padding-inline:clamp(10px,2.4vw,20px)}
  .cards{grid-template-columns:1fr;gap:clamp(12px,2dvh,24px)}
  .game-card{padding:clamp(8px,2vw,16px) clamp(8px,2vw,16px) 18px}
- .card-img{height:clamp(128px,38vw,320px)}
- .game-card :is(h2,.flash){font-size:clamp(23px,5.5vw,36px)}
- .hint{font-size:clamp(14px,3vw,17px)}
+ .shell{--card-image-height:clamp(128px,38vw,320px);--card-title-size:clamp(23px,5.5vw,36px)}
 }
 #change{min-height:56px;padding:10px 16px;font-size:17px;font-weight:800}
 .reading-selection{--game-title-color:#d82330}
@@ -126,7 +146,7 @@ body.chooser-open{overflow:hidden}
 .chooser-dialog .cancel { min-height: 48px; font-size: 17px; }
 @media (orientation: portrait) {
   .profile-info { font-size: 17px; }
-  .hint { font-size: clamp(16px, 3.6vw, 18px); }
+  .hint { font-size: calc(clamp(16px, 3.6vw, 18px) * var(--reading-scale,1)); }
   .progress-overview summary { font-size: clamp(22px, 4.8vw, 28px); }
   .progress-head p, .progress-legend, .progress-group > p,
   .progress-empty, .progress-summary, .matching-progress .progress-attempts { font-size: 15px; }
@@ -135,7 +155,12 @@ body.chooser-open{overflow:hidden}
   .progress-when { flex-basis: auto; }
 }
 
-</style><script src="./matching-results.js"></script></head><body><main class="shell"><div class="brand"><img src="icons/icon-192.png?v=6" alt="Blitz und Spiele"><h1>Blitzschnelle Spiele</h1></div><p class="subtitle">Such dir ein Spiel aus!</p><section class="profile" id="selectedProfileBar" hidden aria-label="Ausgewähltes Kinderprofil"><div class="profile-info">Heute spielt: <span class="profile-name" id="profileName"></span></div><button id="change" type="button">Anderes Kind</button></section><div class="cards"><a class="game-card reading-selection" href="woerterlesen/"><div class="card-img"><img src="stufenkachel-woerterlesen.webp?v=2" alt=""></div><h2>Wörter lesen</h2><div class="flash">Blitzschnell!</div><div class="hint">Wie viele Wörter schaffst du?</div></a><a class="game-card picture-selection" href="bild-und-satz/"><div class="card-img"><img src="stufenkachel-lueckenfuellen.webp?v=2" alt=""></div><h2>Lücken füllen</h2><div class="flash">Blitzschnell!</div><div class="hint">Finde die passenden Wörter!</div></a><a class="game-card matching-selection" href="woerterzuordnen/"><div class="card-img"><img src="stufenkachel-woerterzuordnen.webp" alt=""></div><h2>Wörter zuordnen</h2><div class="flash">Blitzschnell!</div></a></div><p class="note">Drei Spiele · eine App · offline nutzbar</p><section class="progress-panel" id="progressPanel" hidden aria-label="Deine bisherigen Lesetreppen">
+</style><script src="./display-settings.js?v=27"></script><script src="./matching-results.js"></script></head><body><main class="shell">
+<header class="home-header">
+  <div class="brand"><img src="icons/icon-192.png?v=6" alt="Blitz und Spiele"><h1>Blitzschnelle Spiele</h1></div>
+  <details class="display-settings" data-display-settings hidden><summary aria-label="Größe ändern" title="Größe ändern">Aa</summary></details>
+</header>
+<p class="subtitle">Such dir ein Spiel aus!</p><section class="profile" id="selectedProfileBar" hidden aria-label="Ausgewähltes Kinderprofil"><div class="profile-info">Heute spielt: <span class="profile-name" id="profileName"></span></div><button id="change" type="button">Anderes Kind</button></section><div class="cards"><a class="game-card reading-selection" href="woerterlesen/"><div class="card-img"><img src="stufenkachel-woerterlesen.webp?v=2" alt=""></div><h2>Wörter lesen</h2><div class="flash">Blitzschnell!</div><div class="hint">Wie viele Wörter schaffst du?</div></a><a class="game-card picture-selection" href="bild-und-satz/"><div class="card-img"><img src="stufenkachel-lueckenfuellen.webp?v=2" alt=""></div><h2>Lücken füllen</h2><div class="flash">Blitzschnell!</div><div class="hint">Finde die passenden Wörter!</div></a><a class="game-card matching-selection" href="woerterzuordnen/"><div class="card-img"><img src="stufenkachel-woerterzuordnen.webp" alt=""></div><h2>Wörter zuordnen</h2><div class="flash">Blitzschnell!</div></a></div><p class="note">Drei Spiele · eine App · offline nutzbar</p><section class="progress-panel" id="progressPanel" hidden aria-label="Deine bisherigen Lesetreppen">
   <details class="progress-overview" id="progressOverview">
     <summary><img src="spielstaende-strand.webp" width="540" height="480" alt=""><span>Spielstände-Übersicht</span><span class="progress-overview-chevron" aria-hidden="true"></span></summary>
     <div class="progress-overview-body">
@@ -204,6 +229,9 @@ body.chooser-open{overflow:hidden}
 </div>
 <script>
 'use strict';
+const shell = document.querySelector('.shell');
+window.initDisplaySettings?.(shell, shell, 'spielauswahl');
+
 const PK='blitzlesen-local-profiles-v1',AK='blitzspiele-active-profile-v1',OLD='abdullah-blitzlesen-v2',SESSION='blitzspiele-profil-gewaehlt-v2',HISTORY_KEY='blitzlesen-bildsatz-lesetreppe-v2';
 const $=id=>document.getElementById(id);
 let profiles=[];
