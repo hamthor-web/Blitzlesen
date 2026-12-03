@@ -17,7 +17,7 @@
     mask.append(svgElement('path', { d: path }));
     const [, , w, h] = geometry.split(' ');
     artwork.append(mask, svgElement('image', {
-      href: source, width: w, height: h, 'clip-path': 'url(#' + id + '-mask)',
+      href: new URL(source, assetBase), width: w, height: h, 'clip-path': 'url(#' + id + '-mask)',
     }));
     return artwork;
   }
@@ -34,7 +34,14 @@
     return defs;
   }
 
-  function renderBalloonFlight(world, previousMarks, result, best) {
+  const assetBase = new URL('.', document.currentScript.src);
+  const assets = ['wolkenweg-ballon.webp', 'wolkenweg-wolke.webp'].map(file => {
+    const image = new Image();
+    image.src = new URL(file, assetBase);
+    return image.decode().catch(() => undefined);
+  });
+
+  function renderBalloonFlight(world, previousMarks, result, best, { allowMotion = false, onLand } = {}) {
     const marks = new Set(previousMarks.filter(value => Number.isInteger(value) && value > 0));
     const count = Math.max(10, Math.ceil(Math.max(best, ...marks) / 10) * 10);
     const height = 250 + (Math.ceil(count / columns) - 1) * 113;
@@ -81,24 +88,28 @@
       if (result > 0) labels[result - 1].textContent = result;
       move(...points[result]);
       world.setAttribute('aria-label', result ? 'Wolkenweg, gelandet auf Wolke ' + result : 'Wolkenweg, Ballon am Start');
+      onLand?.();
     }
 
     const observer = new ResizeObserver(centerCamera);
     observer.observe(world);
+    let stopped = false;
     const stop = () => {
+      stopped = true;
       observer.disconnect();
       cancelAnimationFrame(animation);
     };
     move(...points[0]);
-    if (!result || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!result || (!allowMotion && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
       land();
       return stop;
     }
-    const start = performance.now();
-    const duration = Math.min(7800, 650 + result * 320);
+    let start;
+    const duration = Math.min(7800, 1050 + result * 320);
     let emittedAt = -Infinity;
     function frame(now) {
       if (!world.isConnected) return;
+      start ??= now;
       const ratio = Math.min(1, (now - start) / duration);
       const step = ratio * result;
       const index = Math.floor(step);
@@ -119,7 +130,9 @@
       if (ratio < 1) animation = requestAnimationFrame(frame);
       else land();
     }
-    animation = requestAnimationFrame(frame);
+    Promise.all(assets).then(() => {
+      if (!stopped && world.isConnected) animation = requestAnimationFrame(frame);
+    });
     return stop;
   }
 

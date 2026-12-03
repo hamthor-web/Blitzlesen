@@ -12,7 +12,6 @@
   let level;
   let limit;
   let timer;
-  let nextQuestion;
   let stopFlight;
 
   function read(key, fallback) {
@@ -83,7 +82,6 @@
 
   function stop() {
     clearInterval(timer);
-    clearTimeout(nextQuestion);
     stopFlight?.();
     stopFlight = undefined;
     round = undefined;
@@ -161,7 +159,7 @@
     due.forEach((item, index) => queue.splice(Math.min(queue.length, 2 + index * 4), 0, item));
     round = {
       queue, retries: [], answered: new Set(), shown: 0, score: 0,
-      deadline: performance.now() + limit * 1000, pausedAt: null, feedback: false,
+      deadline: performance.now() + limit * 1000, pausedAt: null, disputed: false,
     };
     if (limit) timer = setInterval(updateClock, 100);
     next();
@@ -188,54 +186,69 @@
       return;
     }
     round.shown++;
-    round.feedback = false;
+    round.disputed = false;
     renderQuestion();
   }
 
   function renderQuestion() {
     const clock = group('round-info', limit ? secondsLeft() + ' s' : 'Ohne Zeitlimit');
     clock.id = 'clock';
-    show(group('round-info', clock, round.score + ' richtig'), sentence(),
-      group('responses',
-        button('Stimmt!', () => grade(round.current.truth), 'response yes mascot'),
-        button('Quatsch!', () => grade(!round.current.truth), 'response no mascot')),
-      group('actions', button('Darüber reden', talk, 'nav subtle'), button('Runde beenden', finish)));
+    const status = group('round-info', clock, round.score + ' richtig');
+    if (round.disputed) {
+      show(status, sentence(), group('actions',
+        button('Darüber reden', talk, 'nav mascot discuss-highlight'),
+        button('Weiter', () => resolve(false))));
+      return;
+    }
+    show(status, sentence(), group('responses',
+      button('Stimmt!', () => answer(true), 'response yes mascot'),
+      button('Quatsch!', () => answer(false), 'response no mascot')),
+    group('actions', button('Darüber reden', talk, 'nav subtle'), button('Runde beenden', finish)));
   }
 
-  function grade(correct) {
-    if (!round || round.feedback || round.pausedAt !== null) return;
+  function pauseClock() {
+    round.pausedAt ??= performance.now();
+  }
+
+  function resumeClock() {
+    if (round.pausedAt === null) return;
+    round.deadline += performance.now() - round.pausedAt;
+    round.pausedAt = null;
+  }
+
+  function answer(value) {
+    if (!round || round.pausedAt !== null) return;
     if (limit && !secondsLeft()) {
       finish();
       return;
     }
+    if (value === round.current.truth) {
+      resolve(true);
+      return;
+    }
+    round.disputed = true;
+    pauseClock();
+    renderQuestion();
+  }
+
+  function resolve(correct) {
     const item = round.current;
     const first = !round.answered.has(item.id);
     round.answered.add(item.id);
-    if (correct) {
-      if (first) {
-        round.score++;
-        if (Object.hasOwn(readProgress().review, item.id)) changeProgress(data => {
-          if (!Object.hasOwn(data.review, item.id)) return;
-          data.review[item.id]++;
-          if (data.review[item.id] >= 2) delete data.review[item.id];
-        });
-      }
-      next();
-      return;
+    if (correct && first) {
+      round.score++;
+      if (Object.hasOwn(readProgress().review, item.id)) changeProgress(data => {
+        if (!Object.hasOwn(data.review, item.id)) return;
+        data.review[item.id]++;
+        if (data.review[item.id] >= 2) delete data.review[item.id];
+      });
     }
-    changeProgress(data => { data.review[item.id] = 0; });
-    if (first) round.retries.push({ item, after: round.shown + 3 });
-    round.feedback = true;
-    document.querySelector('.sentence').classList.add('question-overlay');
-    const feedback = group('feedback', 'Lies noch einmal.');
-    feedback.setAttribute('role', 'status');
-    feedback.classList.add('visually-hidden');
-    document.querySelector('.sentence').after(feedback);
-    screen.querySelectorAll('button').forEach(control => { control.disabled = true; });
-    nextQuestion = setTimeout(() => {
-      if (limit && !secondsLeft()) finish();
-      else next();
-    }, 850);
+    if (!correct) {
+      changeProgress(data => { data.review[item.id] = 0; });
+      if (first) round.retries.push({ item, after: round.shown + 3 });
+    }
+    resumeClock();
+    next();
   }
 
   function talk() {
@@ -243,17 +256,15 @@
       finish();
       return;
     }
-    round.pausedAt = performance.now();
-    function resume() {
-      round.deadline += performance.now() - round.pausedAt;
-      round.pausedAt = null;
-      renderQuestion();
-    }
+    pauseClock();
     show(heading('Darüber reden'), sentence(),
       group('responses',
-        button('Richtig begründet', () => { resume(); grade(true); }, 'response yes mascot'),
-        button('Noch einmal überlegen', () => { resume(); grade(false); }, 'response no mascot')),
-      button('Zurück', resume));
+        button('Richtig begründet', () => resolve(true), 'response yes mascot'),
+        button('Falsch', () => resolve(false), 'response no mascot')),
+      button('Zurück', () => {
+        if (!round.disputed) resumeClock();
+        renderQuestion();
+      }));
   }
 
   function finish() {
@@ -282,11 +293,25 @@
     const bestText = group('result-best', 'Bestwert: ' + best);
     const warning = group('storage-warning', saved ? '' : 'Dieses Ergebnis konnte nicht gespeichert werden.');
     warning.setAttribute('role', 'status');
-    show(title, group('result-scores', scoreText, bestText), world, warning,
-      group('result-actions', button('Noch einmal', () => ready(limit)), button('‹ Zurück zur Auswahl', home)));
+    const actions = group('result-actions', button('Noch einmal', () => ready(limit)), button('‹ Zurück zur Auswahl', home));
+    const replay = score > 0
+      ? button('Ballonfahrt abspielen', () => play(true), 'flight-action')
+      : group('flight-note', 'Der Ballon bleibt am Start.');
+    function play(allowMotion = false) {
+      stopFlight?.();
+      world.replaceChildren();
+      world.setAttribute('aria-label', 'Wolkenweg');
+      if (score > 0) replay.hidden = true;
+      stopFlight = window.renderBalloonFlight(world, oldMarks, score, best, {
+        allowMotion,
+        onLand: () => { replay.hidden = false; },
+      });
+    }
+    show(title, group('result-scores', scoreText, bestText),
+      group('result-scene', world, replay), warning, actions);
     title.tabIndex = -1;
     title.focus({ preventScroll: true });
-    stopFlight = window.renderBalloonFlight(world, oldMarks, score, best);
+    play();
   }
 
   function updateProfile() {

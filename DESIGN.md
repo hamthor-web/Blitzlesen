@@ -1,5 +1,5 @@
 # Blitzschnelle Spiele – verbindliche Design- und Spielregeln
-Version 1.8 · 03.12.2026
+Version 1.9 · 03.12.2026
 
 ## Geltung
 Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.html`, `bild-und-satz/index.html`, `game-layout.css`, `display-settings.css` und `display-settings.js`. Gemeinsame Regeln zentral pflegen; keine eigenmächtigen Änderungen an bestehenden Spielen. Abweichungen vorab abstimmen.
@@ -47,6 +47,10 @@ Viertes Spiel, violett (`#6735a5`). Drei Schwierigkeitsstufen und vier Zeitvaria
 3. Der Wolkenweg steht unter den Zahlen. Im kurzen Querformat ist die Szene kompakter, damit darunter beide Aktionen sichtbar bleiben. Der Aa-Spielfeldregler skaliert die Szene. Die Wolkenzahl wächst bei Bedarf in Zehnerschritten, der Ballon fliegt vom Start bis zum aktuellen Rundenergebnis. Nur tatsächlich erreichte Wolken behalten ihre Zahl.
 4. Unter der Szene folgen „Noch einmal“ und „‹ Zurück zur Auswahl“ in dieser Reihenfolge. Wie bei der Würfelbrücke haben die hellgrünen Buttons mindestens 54 px Höhe, 11 px Eckenradius und die Schriftgröße `clamp(17px, 3vw, 22px)` mit Aa-Skalierung. Das 38 px große Würstchenmotiv sitzt 5 px vom rechten Rand entfernt. Im Hochformat teilen sich die Buttons die Zeile gleichmäßig, solange beide gut lesbar bleiben. Im Querformat steht das Paar mittig.
 5. „Noch einmal“ führt zum Start derselben Variante, „‹ Zurück zur Auswahl“ zur Schwierigkeitsauswahl. Ergebnisverlauf, Bestwert und Wolkenlandungen bleiben je Kinderprofil, Stufe und Zeitvariante getrennt.
+
+Bei einer von der hinterlegten Lösung abweichenden Antwort bleibt der Satz sichtbar und die Uhr pausiert. „Darüber reden“ ist hervorgehoben. „Weiter“ wertet die Antwort als falsch. Im Gespräch bestätigen Erwachsene „Richtig begründet“ oder „Falsch“. Danach folgt automatisch der nächste Satz und die Uhr läuft weiter. Eine beim ersten Auftreten akzeptierte Begründung zählt regulär und erzeugt keinen neuen Fehlereintrag. Ein bestätigter Fehler wird für eine spätere Wiederholung gespeichert.
+
+Mit „Ballonfahrt abspielen“ lässt sich derselbe Flug erneut ansehen. Bei aktivierter Systemeinstellung für reduzierte Bewegung wird das Ziel zunächst ohne Flug angezeigt, die Wiedergabe lässt sich manuell starten. Bei null Punkten bleibt der Ballon am Start.
 
 ## Abnahme
 Vor Veröffentlichung Syntax und tatsächliche Bedienung prüfen: alle vier Varianten, eindeutige Lösungen, Durchlaufgrenzen, Timer, Navigation, Profile, Bestwerte, Offlinebetrieb sowie Hoch-/Querformat. Optisch gegen bestehende Spiele vergleichen. Geplant, implementiert, getestet und veröffentlicht getrennt dokumentieren.

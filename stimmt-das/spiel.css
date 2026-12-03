@@ -95,18 +95,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid #402264; outline-offs
 .no { background: #b1293c; box-shadow: 0 4px #821d2b }
 button:disabled { cursor: default }
 .subtle { background: transparent; color: #402264; border-color: #9c7bc3 }
-.question-overlay { position: relative }
-.question-overlay::after {
-  content: "?";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: #fffef9eb;
-  color: var(--violet);
-  font-size: clamp(54px, 14vw, 100px);
-  line-height: .8;
-  border-radius: inherit;
+.discuss-highlight {
+  border: 2px solid var(--violet);
+  background: #e9daf9;
+  color: #402264;
 }
 .review-row {
   background: white;
@@ -119,16 +111,6 @@ button:disabled { cursor: default }
 }
 .review-row summary { font-size: 1rem; cursor: pointer; margin-top: 6px }
 .round-info { display: flex; justify-content: center; gap: 12px; align-items: baseline }
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .heading { min-width: 0; overflow-wrap: anywhere }
 header > .nav { min-height: 56px; justify-self: end; max-width: 100%; }
 header .display-settings summary { min-width: 56px; min-height: 56px; font-size: 24px }
@@ -209,3 +191,21 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
     height: calc(clamp(120px, 34dvh, 170px) * var(--field-scale, 1));
   }
 }
+
+
+.result-scene { position: relative; min-width: 0 }
+.result-scene .cloud-world { margin-inline: auto }
+.flight-action, .flight-note {
+  position: absolute;
+  inset-inline-end: 6px;
+  inset-block-start: 6px;
+  width: max-content;
+  max-width: 90%;
+  border: 1px solid #7744ad;
+  border-radius: 10px;
+  background: #fffaf4;
+  color: #402264;
+  font-size: calc(0.9rem * var(--reading-scale, 1));
+  padding: 5px 9px;
+}
+.flight-action { min-height: 44px }
