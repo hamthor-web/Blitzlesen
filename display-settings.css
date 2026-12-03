@@ -55,17 +55,25 @@
 }
 .display-fields { display: grid; gap: 12px; }
 .display-control {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 2px 6px;
+  gap: 2px 8px;
   font-size: clamp(17px, 4.5vw, 22px);
 }
-.display-control label { font-weight: 750; }
-.display-control output { font-weight: 750; font-variant-numeric: tabular-nums; }
+.display-control label {
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.display-control output {
+  margin-inline-start: auto;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .display-control input {
-  grid-column: 1 / -1;
   box-sizing: border-box;
+  flex: 0 0 100%;
   width: 100%;
   height: 58px;
   margin: 0;
@@ -121,7 +129,10 @@
   cursor: pointer;
 }
 @media (orientation: landscape) and (max-height: 420px) {
-  .display-dialog { padding: 14px 20px; }
+  .display-dialog {
+    width: min(36rem, calc(100% - 48px));
+    padding: 14px 20px;
+  }
   .display-dialog h2 { margin-bottom: 10px; }
   .display-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 }
