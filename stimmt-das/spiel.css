@@ -238,7 +238,7 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
   header .heading { grid-column: 1 / -1 }
   header > .nav { grid-column: 1; justify-self: start }
   header .display-settings { grid-column: 3 }
-  .actions .mascot, .response.mascot { padding-inline: 8px 31px }
+  .actions .mascot { padding-inline: 8px 31px }
 }
 @media (orientation: portrait) and (max-width: 620px) {
   main[data-view="levels"] header { grid-template-columns: minmax(0, 1fr) auto }
