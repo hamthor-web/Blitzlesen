@@ -1,0 +1,31 @@
+.cloud-world {
+  width: min(100%, calc(92% * var(--field-scale, 1)));
+  height: clamp(150px, calc(270px * var(--field-scale, 1)), 48dvh);
+  align-self: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  background: #d7d9f3 url(wolkenweg-himmel.webp) center bottom / cover no-repeat;
+}
+.cloud-world svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+}
+.cloud-world text {
+  font-size: calc(26px * var(--reading-scale, 1));
+  font-weight: 850;
+  fill: #492068;
+  paint-order: stroke;
+  stroke: #fff8f1;
+  stroke-width: 2px;
+}
+.cloud-world .sparkles {
+  fill: #ffda67;
+  stroke: #fff2b0;
+  stroke-width: 1;
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .cloud-world { width: min(100%, calc(78dvh * var(--field-scale, 1))) }
+}
