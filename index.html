@@ -140,7 +140,8 @@ body.chooser-open{overflow:hidden}
 .reading-selection{--game-title-color:#d82330}
 .picture-selection{--game-title-color:#17684d}
 .matching-selection{--game-title-color:#1764b0}
-.game-card.matching-selection .card-img img{clip-path:none}
+.truth-selection{--game-title-color:#6735a5}
+.game-card:is(.matching-selection,.truth-selection) .card-img img{clip-path:none}
 .matching-progress{grid-column:1/-1}
 .matching-progress .progress-attempts{font-size:13px;color:#435365}
 .chooser-dialog .cancel { min-height: 48px; font-size: 17px; }
@@ -155,12 +156,12 @@ body.chooser-open{overflow:hidden}
   .progress-when { flex-basis: auto; }
 }
 
-</style><script src="./display-settings.js?v=27"></script><script src="./matching-results.js"></script></head><body><main class="shell">
+</style><script src="./display-settings.js?v=27"></script><script src="./matching-results.js"></script><script src="./satz-ergebnisse.js"></script></head><body><main class="shell">
 <header class="home-header">
   <div class="brand"><img src="icons/icon-192.png?v=6" alt="Blitz und Spiele"><h1>Blitzschnelle Spiele</h1></div>
   <details class="display-settings" data-display-settings hidden><summary aria-label="Größe ändern" title="Größe ändern">Aa</summary></details>
 </header>
-<p class="subtitle">Such dir ein Spiel aus!</p><section class="profile" id="selectedProfileBar" hidden aria-label="Ausgewähltes Kinderprofil"><div class="profile-info">Heute spielt: <span class="profile-name" id="profileName"></span></div><button id="change" type="button">Anderes Kind</button></section><div class="cards"><a class="game-card reading-selection" href="woerterlesen/"><div class="card-img"><img src="stufenkachel-woerterlesen.webp?v=2" alt=""></div><h2>Wörter lesen</h2><div class="flash">Blitzschnell!</div><div class="hint">Wie viele Wörter schaffst du?</div></a><a class="game-card picture-selection" href="bild-und-satz/"><div class="card-img"><img src="stufenkachel-lueckenfuellen.webp?v=2" alt=""></div><h2>Lücken füllen</h2><div class="flash">Blitzschnell!</div><div class="hint">Finde die passenden Wörter!</div></a><a class="game-card matching-selection" href="woerterzuordnen/"><div class="card-img"><img src="stufenkachel-woerterzuordnen.webp" alt=""></div><h2>Wörter zuordnen</h2><div class="flash">Blitzschnell!</div></a></div><p class="note">Drei Spiele · eine App · offline nutzbar</p><section class="progress-panel" id="progressPanel" hidden aria-label="Deine bisherigen Lesetreppen">
+<p class="subtitle">Such dir ein Spiel aus!</p><section class="profile" id="selectedProfileBar" hidden aria-label="Ausgewähltes Kinderprofil"><div class="profile-info">Heute spielt: <span class="profile-name" id="profileName"></span></div><button id="change" type="button">Anderes Kind</button></section><div class="cards"><a class="game-card reading-selection" href="woerterlesen/"><div class="card-img"><img src="stufenkachel-woerterlesen.webp?v=2" alt=""></div><h2>Wörter lesen</h2><div class="flash">Blitzschnell!</div><div class="hint">Wie viele Wörter schaffst du?</div></a><a class="game-card picture-selection" href="bild-und-satz/"><div class="card-img"><img src="stufenkachel-lueckenfuellen.webp?v=2" alt=""></div><h2>Lücken füllen</h2><div class="flash">Blitzschnell!</div><div class="hint">Finde die passenden Wörter!</div></a><a class="game-card matching-selection" href="woerterzuordnen/"><div class="card-img"><img src="stufenkachel-woerterzuordnen.webp" alt=""></div><h2>Wörter zuordnen</h2><div class="flash">Blitzschnell!</div></a><a class="game-card truth-selection" href="stimmt-das/"><div class="card-img"><img src="stimmt-das/kachel.webp" alt=""></div><h2>Stimmt das?</h2><div class="flash">Blitzschnell!</div></a></div><p class="note">Vier Spiele · eine App · offline nutzbar</p><section class="progress-panel" id="progressPanel" hidden aria-label="Deine bisherigen Lesetreppen">
   <details class="progress-overview" id="progressOverview">
     <summary><img src="spielstaende-strand.webp" width="540" height="480" alt=""><span>Spielstände-Übersicht</span><span class="progress-overview-chevron" aria-hidden="true"></span></summary>
     <div class="progress-overview-body">
@@ -170,6 +171,7 @@ body.chooser-open{overflow:hidden}
         <section class="progress-group"><h3>Wörter lesen</h3><p>Wie viele Wörter schaffst du in einer Minute?</p><div id="wordSteps"></div></section>
         <section class="progress-group"><h3>Lücken füllen</h3><p>Wie viele Sätze schaffst du in einer Minute?</p><div id="pictureSteps"></div></section>
         <section class="progress-group matching-progress"><h3>Wörter zuordnen</h3><div id="matchingSteps"></div></section>
+        <section class="progress-group matching-progress"><h3>Stimmt das?</h3><div id="truthSteps"></div></section>
       </div>
     </div>
   </details>
@@ -199,6 +201,8 @@ body.chooser-open{overflow:hidden}
         <button class="adult-button wide danger" type="button" id="clearPictureGame">Alle Ergebnisse von „Lücken füllen“ zurücksetzen</button></div></details>
         <details class="adult-game"><summary>Wörter zuordnen</summary><div class="adult-inner"><div id="adultMatchingStages"></div>
         <button class="adult-button wide danger" type="button" id="clearMatchingGame">Alle Ergebnisse von „Wörter zuordnen“ zurücksetzen</button></div></details>
+        <details class="adult-game"><summary>Stimmt das?</summary><div class="adult-inner"><div id="adultTruthStages"></div>
+        <button class="adult-button wide danger" type="button" id="clearTruthGame">Alle Spielstände von „Stimmt das?“ zurücksetzen</button></div></details>
       </section>
       <section class="adult-section"><h3>Alles für dieses Kind</h3>
         <button class="adult-button wide danger" type="button" id="clearProfileResults">Alle Spielstände dieses Profils zurücksetzen</button>
@@ -340,15 +344,38 @@ function renderMatchingProgress(profile){
   }
   return history.length>0;
 }
+function renderTruthProgress(profile){
+  const host=$('truthSteps');host.replaceChildren();
+  const variants=SatzErgebnisse.variants(profile).filter(variant=>variant.rounds.length||variant.best);
+  for(const {label,best,rounds} of variants){
+    const row=document.createElement('div');row.className='progress-row';
+    const heading=document.createElement('div');heading.className='progress-row-title';
+    const name=document.createElement('strong');name.textContent=label;
+    const record=document.createElement('span');record.className='personal-best';record.textContent='Bestwert: '+best;
+    heading.append(name,record);row.append(heading);
+    const recent=document.createElement('div');recent.className='progress-attempts';
+    for(const round of rounds.slice(0,3)){
+      const line=document.createElement('div');
+      line.textContent=new Date(round.timestamp).toLocaleDateString('de-DE')+' · '+round.score+(round.score===1?' richtige Antwort':' richtige Antworten');
+      recent.append(line);
+    }
+    row.append(recent);host.append(row);
+  }
+  if(!variants.length){
+    const empty=document.createElement('p');empty.className='progress-empty';empty.textContent='Hier wartet deine erste Runde.';
+    host.append(empty);
+  }
+  return variants.length>0;
+}
 function renderHome(){
   profiles=readProfiles();const p=unlockedProfile();
   $('profileName').textContent=p?p.name:'Noch niemand ausgewählt';
   $('selectedProfileBar').hidden=!p;$('progressPanel').hidden=!p;
   $('legacyProgress').hidden=!p||!legacyProfile()?.results?.length;
-  if(!p){$('wordSteps').replaceChildren();$('pictureSteps').replaceChildren();$('matchingSteps').replaceChildren();return}
+  if(!p){$('wordSteps').replaceChildren();$('pictureSteps').replaceChildren();$('matchingSteps').replaceChildren();$('truthSteps').replaceChildren();return}
   const words=renderProgressForGame('wordSteps',p,'word'),pictures=renderProgressForGame('pictureSteps',p,'picture');
-  const matching=renderMatchingProgress(p);
-  $('progressIntro').textContent=(words||pictures||matching)?'Die letzten drei Runden je Stufe – die neueste zuerst.':'Deine Lesetreppen wachsen mit jeder gespielten Runde.';
+  const matching=renderMatchingProgress(p),truth=renderTruthProgress(p);
+  $('progressIntro').textContent=(words||pictures||matching||truth)?'Die letzten drei Runden je Stufe – die neueste zuerst.':'Deine Lesetreppen wachsen mit jeder gespielten Runde.';
 }
 function takePreviousResults(){
   const child=unlockedProfile(),older=legacyProfile();
@@ -453,13 +480,13 @@ init();
     const detail=document.createElement('small');detail.textContent=count+' gespeicherte '+(count===1?'Runde':'Runden')+(hasBest?' · Bestwert vorhanden':'');
     description.append(detail);
     const b=document.createElement('button');b.type='button';b.className='adult-button';b.textContent='Zurücksetzen';b.disabled=!count&&!hasBest;
-    b.setAttribute('aria-label',label+' zurücksetzen');b.addEventListener('click',()=>{if(kind==='matching')resetMatching(i);else resetStage(kind,i)});
+    b.setAttribute('aria-label',label+' zurücksetzen');b.addEventListener('click',()=>{if(kind==='matching')resetMatching(i);else if(kind==='truth')resetTruth(i);else resetStage(kind,i)});
     row.append(description,b);host.append(row);
   }
   function renderStages(){
     const p=forSelected(),h=history();
-    const wh=el('adultWordStages'),ph=el('adultPictureStages'),mh=el('adultMatchingStages');
-    wh.replaceChildren();ph.replaceChildren();mh.replaceChildren();
+    const wh=el('adultWordStages'),ph=el('adultPictureStages'),mh=el('adultMatchingStages'),th=el('adultTruthStages');
+    wh.replaceChildren();ph.replaceChildren();mh.replaceChildren();th.replaceChildren();
     if(!p)return;
     const matching=MatchingResults.history().filter(round=>round.profileId===p.id);
     for(const [mode,label] of Object.entries(MatchingResults.labels)){
@@ -467,6 +494,10 @@ init();
       makeStageRow(mh,mode,label,count,'matching',count>0);
     }
     el('clearMatchingGame').disabled=!matching.length;
+    for(const {key,label,best,rounds} of SatzErgebnisse.variants(p)){
+      if(rounds.length||best)makeStageRow(th,key,label,rounds.length,'truth',best>0);
+    }
+    el('clearTruthGame').disabled=!SatzErgebnisse.hasData(p);
     wordLabels.forEach((label,i)=>makeStageRow(wh,i,label,(p.results||[]).filter(r=>belongsToLevel(r,i)).length,'word',false));
     pictureLabels.forEach((label,i)=>makeStageRow(ph,i,label,h.filter(a=>a&&a.profileId===p.id&&Number(a.mode)===i).length,'picture',localStorage.getItem(bestKey(p.id,i))!==null));
     const wordCount=(p.results||[]).length;const picCount=h.filter(a=>a?.profileId===p.id).length;
@@ -474,7 +505,7 @@ init();
     el('clearWordGame').disabled=!wordCount&&!(p.difficultWords||[]).length;
     el('clearDifficult').disabled=!(p.difficultWords||[]).length&&!Object.keys(p.readingTimingByLevel||{}).length;
     el('clearPictureGame').disabled=!picCount&&!bestExists;
-    el('clearProfileResults').disabled=!wordCount&&!picCount&&!matching.length&&!(p.difficultWords||[]).length&&!bestExists;
+    el('clearProfileResults').disabled=!wordCount&&!picCount&&!matching.length&&!SatzErgebnisse.hasData(p)&&!(p.difficultWords||[]).length&&!bestExists;
   }
   function resetStage(kind,level){
     const p=forSelected();if(!p)return;const name=kind==='word'?wordLabels[level]:pictureLabels[level];
@@ -522,6 +553,15 @@ init();
       }
     });
   }
+  function resetTruth(key=null){
+    const p=forSelected();if(!p)return;
+    const label=key===null?'alle Spielstände':'„'+SatzErgebnisse.label(key)+'“';
+    if(!confirmAction('Für „'+p.name+'“ wirklich '+label+' in „Stimmt das?“ zurücksetzen?'))return;
+    const ps=profiles(),found=ps.find(x=>x.id===p.id);
+    if(!found)return;
+    SatzErgebnisse.reset(found,key);
+    if(updateStorage({[ids.profiles]:ps}))afterUpdate('Die Spielstände von „Stimmt das?“ wurden für '+p.name+' zurückgesetzt.');
+  }
   function resetEntireProfile(){
     const p=forSelected();if(!p)return;
     if(!confirmAction('Für „'+p.name+'“ wirklich ALLE Spielstände, Bestwerte und schwierigen Wörter löschen? Das Profil bleibt bestehen.'))return;
@@ -529,6 +569,7 @@ init();
       const ps=profiles(),found=ps.find(x=>x.id===p.id);
       if(!found)return;
       found.results=[];found.difficultWords=[];found.difficultByLevel={};found.difficultLegacyWords=[];found.readingTimingByLevel={};
+      SatzErgebnisse.reset(found);
       const c=clearPictureFor(p.id,null);
       const updates={[ids.profiles]:ps,[ids.history]:c.history,[MatchingResults.storageKey]:withoutMatching(p.id)};
       if(updateStorage(updates,c.deleted))afterUpdate('Alle Spielstände von '+p.name+' wurden gelöscht. Das Profil bleibt erhalten.');
@@ -625,6 +666,7 @@ init();
   el('clearWordGame').addEventListener('click',()=>resetWord(true));
   el('clearPictureGame').addEventListener('click',resetPicture);
   el('clearMatchingGame').addEventListener('click',()=>resetMatching());
+  el('clearTruthGame').addEventListener('click',()=>resetTruth());
   el('clearProfileResults').addEventListener('click',resetEntireProfile);
   el('deleteAdultProfile').addEventListener('click',deleteProfile);
   el('exportProfiles').addEventListener('click',exportBackup);

@@ -1,6 +1,6 @@
 # Blitzschnelle Spiele
 
-Dieses Repository enthält den gemeinsamen Einstieg für **Wörter lesen**, **Lücken füllen** und **Wörter zuordnen**. Alle drei Spiele verwenden lokale Kinderprofile und sind für die Installation als PWA und den Offlinebetrieb vorbereitet.
+Dieses Repository enthält den gemeinsamen Einstieg für **Wörter lesen**, **Lücken füllen**, **Wörter zuordnen** und **Stimmt das?**. Alle vier Spiele verwenden lokale Kinderprofile und sind für die Installation als PWA und den Offlinebetrieb vorbereitet.
 
 Stand dieser Beschreibung: 02.12.2026.
 
