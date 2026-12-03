@@ -1,5 +1,5 @@
 # Blitzschnelle Spiele – verbindliche Design- und Spielregeln
-Version 1.7 · 03.12.2026
+Version 1.8 · 03.12.2026
 
 ## Geltung
 Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.html`, `bild-und-satz/index.html`, `game-layout.css`, `display-settings.css` und `display-settings.js`. Gemeinsame Regeln zentral pflegen; keine eigenmächtigen Änderungen an bestehenden Spielen. Abweichungen vorab abstimmen.
@@ -37,6 +37,16 @@ Drittes Spiel, blau, eigenes freigegebenes Würstchen mit Würfel. Genau vier Au
 ## Wörter lesen – Blitzschnell!
 - Während der Runde sitzen „Zurück“ und „Weiter“ direkt unter der kompakten Lesewortkachel. Im Hochformat steht diese Gruppe mittig unter der Zeitanzeige. Die Größenregler wirken weiterhin auf Spielfläche und Schrift.
 - „Zurück“ zeigt das vorige Wort. Die Zeit läuft weiter. Beim ersten „Weiter“ je Wort wird ein Punkt gezählt. Das Wiederansehen ändert die Punktzahl und den Wortvorrat nicht.
+
+## Stimmt das? – Blitzschnell!
+
+Viertes Spiel, violett (`#6735a5`). Drei Schwierigkeitsstufen und vier Zeitvarianten je Stufe. Die Reihenfolge am Rundenende folgt der Würfelbrücke:
+
+1. Mittig oben die gewählte Variante, bestehend aus Stufe und Rundendauer. Darunter die Anzahl richtiger Antworten und der Bestwert auf gemeinsamer Grundlinie. Bei engem Platz dürfen beide Angaben umbrechen.
+2. Variante und Ergebniszahl nutzen `clamp(24px, 5vw, 42px)`, die Ergebniszahl mit Schriftgewicht 800. Der violette Bestwert nutzt `clamp(16px, 3.4vw, 24px)` und Gewicht 750. Alle drei Texte folgen dem Aa-Schriftregler. Im kurzen Querformat folgt nur die Variantenüberschrift der verfügbaren Höhe mit `clamp(24px, 7dvh, 42px)`.
+3. Der Wolkenweg steht unter den Zahlen. Im kurzen Querformat ist die Szene kompakter, damit darunter beide Aktionen sichtbar bleiben. Der Aa-Spielfeldregler skaliert die Szene. Die Wolkenzahl wächst bei Bedarf in Zehnerschritten, der Ballon fliegt vom Start bis zum aktuellen Rundenergebnis. Nur tatsächlich erreichte Wolken behalten ihre Zahl.
+4. Unter der Szene folgen „Noch einmal“ und „‹ Zurück zur Auswahl“ in dieser Reihenfolge. Wie bei der Würfelbrücke haben die hellgrünen Buttons mindestens 54 px Höhe, 11 px Eckenradius und die Schriftgröße `clamp(17px, 3vw, 22px)` mit Aa-Skalierung. Das 38 px große Würstchenmotiv sitzt 5 px vom rechten Rand entfernt. Im Hochformat teilen sich die Buttons die Zeile gleichmäßig, solange beide gut lesbar bleiben. Im Querformat steht das Paar mittig.
+5. „Noch einmal“ führt zum Start derselben Variante, „‹ Zurück zur Auswahl“ zur Schwierigkeitsauswahl. Ergebnisverlauf, Bestwert und Wolkenlandungen bleiben je Kinderprofil, Stufe und Zeitvariante getrennt.
 
 ## Abnahme
 Vor Veröffentlichung Syntax und tatsächliche Bedienung prüfen: alle vier Varianten, eindeutige Lösungen, Durchlaufgrenzen, Timer, Navigation, Profile, Bestwerte, Offlinebetrieb sowie Hoch-/Querformat. Optisch gegen bestehende Spiele vergleichen. Geplant, implementiert, getestet und veröffentlicht getrennt dokumentieren.
