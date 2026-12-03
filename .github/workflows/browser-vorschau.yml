@@ -1,0 +1,84 @@
+name: Browser-Vorschau zum Pull Request
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, closed]
+
+permissions: {}
+
+concurrency:
+  group: preview-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login == 'hamthor-web'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    env:
+      PREVIEW_REPO: hamthor-web/Blitzlesen-Preview
+      PREVIEW_ROOT: https://hamthor-web.github.io/Blitzlesen-Preview/
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      EVENT_ACTION: ${{ github.event.action }}
+    steps:
+      - name: Vorschau aktualisieren
+        env:
+          GH_TOKEN: ${{ secrets.BLITZLESEN_PREVIEW_DISPATCH }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::BLITZLESEN_PREVIEW_DISPATCH fehlt"
+            exit 1
+          fi
+          gh api --method POST "repos/$PREVIEW_REPO/dispatches" -f event_type=blitzlesen-pr
+      - name: Auslieferung verifizieren und im Pull Request dokumentieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          preview_url="${PREVIEW_ROOT}pr-$PR_NUMBER/"
+          marker='<!-- blitzlesen-browser-preview -->'
+          verified=false
+          for attempt in {1..36}; do
+            response_file="$RUNNER_TEMP/preview-commit.txt"
+            if code=$(curl -sS --max-time 10 --output "$response_file" --write-out '%{http_code}' "${preview_url}preview-commit.txt?sha=$HEAD_SHA&check=$GITHUB_RUN_ID-$attempt"); then
+              if [[ "$EVENT_ACTION" == closed && "$code" == 404 ]]; then
+                root_code=$(curl -sS --max-time 10 --output /dev/null --write-out '%{http_code}' "$preview_url" || true)
+                if [[ "$root_code" == 404 ]]; then
+                  verified=true
+                  break
+                fi
+              elif [[ "$EVENT_ACTION" != closed && "$code" == 200 && "$(cat "$response_file")" == "$HEAD_SHA" ]]; then
+                root_code=$(curl -sS --max-time 10 --output /dev/null --write-out '%{http_code}' "$preview_url" || true)
+                if [[ "$root_code" == 200 ]]; then
+                  verified=true
+                  break
+                fi
+              fi
+            fi
+            sleep 10
+          done
+          if [[ "$verified" != true ]]; then
+            echo "::error::Die Auslieferung der Vorschau konnte nicht bestätigt werden"
+            exit 1
+          fi
+
+          current=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
+          if [[ "$EVENT_ACTION" == closed ]]; then
+            [[ "$(jq -r '.state' <<< "$current")" == closed ]] || exit 0
+            message="Die Browser-Vorschau zu Commit \`$HEAD_SHA\` wurde entfernt."
+          else
+            jq -e --arg sha "$HEAD_SHA" '.state == "open" and .head.sha == $sha' <<< "$current" >/dev/null || exit 0
+            message="[Browser-Vorschau öffnen]($preview_url) · Commit \`$HEAD_SHA\`"
+          fi
+          body=$(printf '%s\n%s\n' "$marker" "$message")
+          comment_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments"             --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id")
+          if [[ -n "$comment_id" ]]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" -f body="$body" --silent
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" -f body="$body" --silent
+          fi
