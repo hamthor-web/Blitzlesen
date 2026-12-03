@@ -40,7 +40,7 @@ Drittes Spiel, blau, eigenes freigegebenes Würstchen mit Würfel. Genau vier Au
 
 ## Stimmt das? – Blitzschnell!
 
-Viertes Spiel, violett (`#6735a5`). Drei Schwierigkeitsstufen und vier Zeitvarianten je Stufe. In der Schwierigkeitsauswahl im Hochformat beginnt die Kopfzeile oben. Die drei Kacheln stehen untereinander und nutzen den verfügbaren Platz bis zum Wiederholungsbutton. Bei großer Schrift oder wenig Höhe kann die Ansicht scrollen.
+Viertes Spiel, violett (`#6735a5`). Drei Schwierigkeitsstufen und vier Zeitvarianten je Stufe. In der Schwierigkeitsauswahl im Hochformat beginnt die Kopfzeile oben. Bei normaler Spielfeldgröße stehen die drei Kacheln untereinander und nutzen den verfügbaren Platz bis zum Wiederholungsbutton. Der Aa-Regler für die Spielfeldgröße skaliert Kacheln und Motive. Bei kleinerer Einstellung passen zwei Kacheln nebeneinander, sofern genug Platz für die Beschriftung bleibt. Bei großer Schrift oder wenig Höhe kann die Ansicht scrollen.
 
 Die Reihenfolge am Rundenende folgt der Würfelbrücke:
 

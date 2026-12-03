@@ -73,7 +73,21 @@ button:focus-visible, a:focus-visible { outline: 3px solid #402264; outline-offs
   padding: 8px;
 }
 .tile:hover { background: #e9daf9 }
-.levels img { display: block; width: min(94px, 100%); max-height: 12dvh; object-fit: contain; margin: 0 auto 4px }
+main[data-view="levels"] .levels {
+  width: clamp(min(270px, 100%), calc(100% * var(--field-scale, 1)), 100%);
+  justify-self: center;
+}
+main[data-view="levels"] .levels .tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.levels img {
+  display: block;
+  width: min(100%, calc(94px * var(--field-scale, 1)));
+  max-height: calc(12dvh * var(--field-scale, 1));
+  object-fit: contain;
+  margin: 0 auto 4px;
+}
 .sentence {
   width: min(100%, calc(88% * var(--field-scale, 1)));
   justify-self: center;
@@ -180,9 +194,8 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
     font-size: calc(clamp(23px, 5vw, 46px) * var(--reading-scale, 1));
   }
   main[data-view="levels"] .levels {
-    width: min(100%, 38rem);
-    justify-self: center;
-    grid-template-columns: minmax(0, 1fr);
+    width: clamp(min(270px, 100%), calc(min(100%, 38rem) * var(--field-scale, 1)), 100%);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, calc(52% * var(--field-scale, 1)))), 1fr));
     grid-auto-rows: minmax(min-content, 1fr);
     gap: clamp(8px, 1.4dvh, 22px);
   }
@@ -191,11 +204,11 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
     place-content: center;
     justify-items: center;
     gap: 4px;
-    padding: clamp(6px, 1.2dvh, 18px) 8px;
+    padding: calc(clamp(6px, 1.2dvh, 18px) * var(--field-scale, 1)) 8px;
     font-size: calc(clamp(20px, 4vw, 38px) * var(--reading-scale, 1));
   }
   main[data-view="levels"] .levels img {
-    width: clamp(48px, 11dvh, 194px);
+    width: calc(clamp(48px, 11dvh, 194px) * var(--field-scale, 1));
     max-width: 100%;
     max-height: none;
     margin: 0;
@@ -217,10 +230,11 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
   main[data-view="levels"] header .heading { grid-column: 1 / -1 }
   main[data-view="levels"] header > .nav { grid-column: 1; justify-self: end }
   main[data-view="levels"] header .display-settings { grid-column: 2 }
+  main[data-view="levels"][data-large-type] .levels { grid-template-columns: minmax(0, 1fr) }
 }
 @media (orientation: portrait) and (max-height: 700px) {
-  main[data-view="levels"] .levels img { width: clamp(42px, 8.5dvh, 60px) }
-  main[data-view="levels"] .levels .tile { padding-block: 6px }
+  main[data-view="levels"] .levels img { width: calc(clamp(42px, 8.5dvh, 60px) * var(--field-scale, 1)) }
+  main[data-view="levels"] .levels .tile { padding-block: calc(6px * var(--field-scale, 1)) }
 }
 @media (orientation: portrait) and (max-width: 430px) {
   main[data-large-type] .result-actions > .nav { flex-basis: 100% }
@@ -235,7 +249,10 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
   main { max-width: 920px }
   #screen { gap: 8px }
   .levels, .times { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)) }
-  .levels img { max-height: 14dvh }
+  main[data-view="levels"] .levels {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(135px * var(--field-scale, 1))), 1fr));
+  }
+  .levels img { max-height: calc(14dvh * var(--field-scale, 1)) }
   .response { min-height: 50px }
   .sentence { padding: calc(9px * var(--field-scale, 1)) }
 }
