@@ -35,7 +35,7 @@ main[data-view="levels"] #screen > .nav { overflow-wrap: anywhere }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
-button, a.nav { font: inherit; cursor: pointer; touch-action: manipulation }
+button, a.nav { font-family: inherit; font-weight: inherit; cursor: pointer; touch-action: manipulation }
 button:focus-visible, a:focus-visible { outline: 3px solid #402264; outline-offset: 3px }
 .nav {
   display: grid;
@@ -129,6 +129,13 @@ button:disabled { cursor: default }
 }
 .review-row summary { font-size: 1rem; cursor: pointer; margin-top: 6px }
 .round-info { display: flex; justify-content: center; gap: 12px; align-items: baseline }
+main[data-view="round"] .round-info {
+  flex-wrap: wrap;
+  font-size: calc(clamp(16px, 2.8vw, 22px) * var(--reading-scale, 1));
+}
+main[data-view="round"] .responses, main[data-view="round"] .actions { gap: 12px }
+main[data-view="round"] .response { min-height: 76px }
+main[data-view="round"] .actions > .nav { min-height: 64px }
 .heading { min-width: 0; overflow-wrap: anywhere }
 header > .nav { min-height: 56px; justify-self: end; max-width: 100%; }
 header .display-settings summary { min-width: 56px; min-height: 56px; font-size: 24px }
@@ -213,10 +220,12 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
     max-height: none;
     margin: 0;
   }
-  main[data-view="levels"][data-large-type] header { grid-template-columns: minmax(0, 1fr) auto }
-  main[data-view="levels"][data-large-type] header .heading { grid-column: 1 / -1 }
-  main[data-view="levels"][data-large-type] header > .nav { grid-column: 1; justify-self: end }
-  main[data-view="levels"][data-large-type] header .display-settings { grid-column: 2 }
+  main[data-large-type] header { grid-template-columns: minmax(0, 1fr) auto }
+  main[data-large-type] header .heading { grid-column: 1 / -1 }
+  main[data-large-type] header > .nav { grid-column: 1; justify-self: end }
+  main[data-large-type] header .display-settings { grid-column: 2 }
+  main[data-view="round"] header > .nav,
+  main[data-view="round"] header .display-settings summary { min-height: 64px }
   .result-actions > .nav { flex: 1 1 145px; max-width: 24rem }
 }
 @media (max-width: 490px) {
@@ -253,7 +262,7 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
     grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(135px * var(--field-scale, 1))), 1fr));
   }
   .levels img { max-height: calc(14dvh * var(--field-scale, 1)) }
-  .response { min-height: 50px }
+  main[data-view="round"] .response, main[data-view="round"] .actions > .nav { min-height: 54px }
   .sentence { padding: calc(9px * var(--field-scale, 1)) }
 }
 @media (orientation: landscape) and (max-height: 500px) {
