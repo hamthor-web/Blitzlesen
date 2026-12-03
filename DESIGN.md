@@ -40,7 +40,9 @@ Drittes Spiel, blau, eigenes freigegebenes Würstchen mit Würfel. Genau vier Au
 
 ## Stimmt das? – Blitzschnell!
 
-Viertes Spiel, violett (`#6735a5`). Drei Schwierigkeitsstufen und vier Zeitvarianten je Stufe. Die Reihenfolge am Rundenende folgt der Würfelbrücke:
+Viertes Spiel, violett (`#6735a5`). Drei Schwierigkeitsstufen und vier Zeitvarianten je Stufe. In der Schwierigkeitsauswahl im Hochformat beginnt die Kopfzeile oben. Bei normaler Spielfeldgröße stehen die drei Kacheln untereinander und nutzen den verfügbaren Platz bis zum Wiederholungsbutton. Der Aa-Regler für die Spielfeldgröße skaliert Kacheln und Motive. Bei kleinerer Einstellung passen zwei Kacheln nebeneinander, sofern genug Platz für die Beschriftung bleibt. Bei großer Schrift oder wenig Höhe kann die Ansicht scrollen.
+
+Die Reihenfolge am Rundenende folgt der Würfelbrücke:
 
 1. Mittig oben die gewählte Variante, bestehend aus Stufe und Rundendauer. Darunter die Anzahl richtiger Antworten und der Bestwert auf gemeinsamer Grundlinie. Bei engem Platz dürfen beide Angaben umbrechen.
 2. Variante und Ergebniszahl nutzen `clamp(24px, 5vw, 42px)`, die Ergebniszahl mit Schriftgewicht 800. Der violette Bestwert nutzt `clamp(16px, 3.4vw, 24px)` und Gewicht 750. Alle drei Texte folgen dem Aa-Schriftregler. Im kurzen Querformat folgt nur die Variantenüberschrift der verfügbaren Höhe mit `clamp(24px, 7dvh, 42px)`.
