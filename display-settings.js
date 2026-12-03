@@ -6,7 +6,7 @@
     {key:'field', label:'Spielfeldgröße', min:75, max:140},
   ];
 
-  window.initDisplaySettings = function (scope, target, game, { before, onToggle } = {}) {
+  window.initDisplaySettings = function (scope, target, game, { before, onToggle, readingBaseline = 1 } = {}) {
     const details = scope.querySelector('[data-display-settings]');
     if (!details) return;
 
@@ -14,6 +14,7 @@
     let saved;
     try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
     const values = {reading:100, field:100};
+    if (readingBaseline !== 1) values.readingBaseline = readingBaseline;
     const trigger = details.querySelector('summary');
     const dialog = document.createElement('dialog');
     const title = document.createElement('h2');
@@ -49,16 +50,21 @@
 
       function update(value) {
         values[key] = value;
-        target.style.setProperty('--' + key + '-scale', value / 100);
+        const baseline = key === 'reading' ? readingBaseline : 1;
+        target.style.setProperty('--' + key + '-scale', value * baseline / 100);
         target.toggleAttribute('data-size-adjusted', values.reading !== 100 || values.field !== 100);
         target.toggleAttribute('data-wide-field', values.field > 112);
-        target.toggleAttribute('data-large-type', values.reading > 110);
+        target.toggleAttribute('data-large-type', values.reading * readingBaseline > 110);
         slider.value = value;
         slider.setAttribute('aria-valuetext', value + ' Prozent');
         output.value = value + ' %';
       }
 
-      const value = saved?.[key];
+      let value = saved?.[key];
+      if (key === 'reading' && readingBaseline !== 1 && Number.isInteger(value)) {
+        const previousBaseline = saved.readingBaseline === readingBaseline ? readingBaseline : 1;
+        value = Math.round(value * previousBaseline / readingBaseline);
+      }
       update(Number.isInteger(value) ? Math.min(max, Math.max(min, value)) : 100);
       slider.addEventListener('input', () => {
         update(slider.valueAsNumber);
