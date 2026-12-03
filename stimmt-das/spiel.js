@@ -122,6 +122,7 @@
     delete screen.dataset.layout;
     limit = seconds;
     show(heading(levels[level]), group('round-info', limit ? limit + ' Sekunden' : 'Ohne Zeitlimit'),
+      group('sentence', 'So groß ist dein Lesefeld.'),
       group('actions', button('Zurück', chooseTime), button('Start', begin)));
   }
 
@@ -337,7 +338,22 @@
 
   async function init() {
     if (!updateProfile()) return;
-    window.initDisplaySettings(document, app, 'stimmt-das');
+    let pausedRound;
+    window.initDisplaySettings(document, app, 'stimmt-das', {
+      before: screen,
+      onToggle(open) {
+        app.toggleAttribute('data-display-open', open);
+        screen.inert = open;
+        if (open && round?.pausedAt === null) {
+          pausedRound = round;
+          pauseClock();
+        }
+        if (!open) {
+          if (round && round === pausedRound) resumeClock();
+          pausedRound = undefined;
+        }
+      },
+    });
     try {
       const response = await fetch('saetze.json');
       if (!response.ok) throw new Error('Satzpool fehlt');

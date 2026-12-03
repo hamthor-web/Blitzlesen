@@ -6,7 +6,7 @@
     {key:'field', label:'Spielfeldgröße', min:75, max:140},
   ];
 
-  window.initDisplaySettings = function (scope, target, game) {
+  window.initDisplaySettings = function (scope, target, game, { before, onToggle } = {}) {
     const details = scope.querySelector('[data-display-settings]');
     if (!details) return;
 
@@ -31,7 +31,7 @@
     close.className = 'display-close';
     close.type = 'button';
     close.textContent = 'Fertig';
-    close.autofocus = true;
+    close.autofocus = !before;
     for (const {key, label, min, max} of controls) {
       const row = document.createElement('div');
       row.className = 'display-control';
@@ -68,25 +68,40 @@
       fields.append(row);
     }
     dialog.append(title, fields, close);
-    details.after(dialog);
+    if (before) {
+      dialog.classList.add('display-inline');
+      before.before(dialog);
+    } else {
+      details.after(dialog);
+    }
     details.hidden = false;
 
     trigger.addEventListener('click', event => {
       event.preventDefault();
-      if (dialog.open) return;
-      dialog.showModal();
+      if (dialog.open) {
+        if (before) dialog.close();
+        return;
+      }
+      if (before) {
+        dialog.show();
+        dialog.querySelector('input').focus({ preventScroll: true });
+      } else {
+        dialog.showModal();
+      }
       trigger.setAttribute('aria-expanded', 'true');
+      onToggle?.(true);
     });
-    function closeDialog() {
-      dialog.close();
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
       trigger.setAttribute('aria-expanded', 'false');
-      trigger.focus({preventScroll: true});
-    }
-    close.addEventListener('click', closeDialog);
-    dialog.addEventListener('cancel', event => {
-      event.preventDefault();
-      closeDialog();
+      onToggle?.(false);
+      trigger.focus({ preventScroll: true });
     });
+    if (before) {
+      dialog.addEventListener('keydown', event => {
+        if (event.key === 'Escape') dialog.close();
+      });
+    }
     return dialog;
   };
 })();
