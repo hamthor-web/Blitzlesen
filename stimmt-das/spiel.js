@@ -89,7 +89,7 @@
 
   function home() {
     stop();
-    app.dataset.view = 'setup';
+    app.dataset.view = 'levels';
     delete screen.dataset.layout;
     const review = readProgress().review;
     const tiles = Object.entries(levels).map(([id, label]) => {
