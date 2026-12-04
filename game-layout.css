@@ -7,15 +7,11 @@ main:has(> #setup), #app {
   --surface: #fffaf0;
   --accent-strong: #ac1c29;
   --accent-soft: #ffeadf;
-  --game-art: url('stufenkachel-woerterlesen.webp?v=2');
-  --game-art-outline: inset(0 2.5% 0 3.2% round 9% / 10.5%);
-  --button-art-width: clamp(42px, 8vw, 60px);
 }
 #app {
   --surface: #f2faef;
   --accent-strong: #17684d;
   --accent-soft: #dcefe3;
-  --game-art: url('stufenkachel-lueckenfuellen.webp?v=2');
 }
 .home, #app .appNav .mainLink, #app #game .btn, #app #results .btn,
 #app .beachTools button, .round-start, #done .actions button {
@@ -43,21 +39,7 @@ main:has(> #setup), #app {
   border-color: #58744e;
 }
 .home, #app .appNav .mainLink, .round-start, #app #results #again {
-  position: relative;
   background: #edf5e6;
-  padding-inline-end: calc(var(--button-art-width) + 12px);
-}
-.home::after, #app .appNav .mainLink::after, .round-start::after, #app #results #again::after {
-  content: "";
-  position: absolute;
-  inset-inline-end: 5px;
-  inset-block-start: 50%;
-  width: var(--button-art-width);
-  aspect-ratio: 630 / 592;
-  transform: translateY(-50%);
-  background: var(--game-art) center / contain no-repeat;
-  clip-path: var(--game-art-outline);
-  pointer-events: none;
 }
 .home:focus-visible, #app .btn:focus-visible, .mode:focus-visible,
 #setup button:focus-visible, #app .practice:focus-within {
@@ -180,14 +162,6 @@ main:has(> #setup) > .panel {
 }
 #menu .mode { border-color: #8ebba5; background: #fafffa; color: #203d31; }
 #menu .mode strong { font-size: inherit; margin-bottom: 5px; }
-#setup .level::before, #menu .mode::before {
-  content: "";
-  flex: none;
-  width: min(100%, clamp(92px, 18dvh, 210px));
-  aspect-ratio: 630 / 592;
-  background: var(--game-art) center / contain no-repeat;
-  clip-path: var(--game-art-outline);
-}
 #setup .level:focus-visible, #menu .mode:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 2px;
@@ -221,7 +195,7 @@ main:has(> #setup) > .panel {
 .round-ready .round-start {
   width: 100%;
   min-height: 60px;
-  padding-inline: calc(var(--button-art-width) + 10px);
+  padding-inline: 12px;
   border: 1px solid #58744e;
   border-radius: 10px;
   background: #edf5e6;
@@ -469,15 +443,17 @@ main.is-start:has(> #setup) > header .title h1,
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  min-height: 0;
+  min-height: calc(64px * var(--field-scale, 1));
   width: 100%;
-  padding: clamp(5px, 1vw, 12px);
-  border-color: transparent;
+  padding: clamp(9px, 1vw, 14px);
   background: transparent;
   text-align: center;
   font-size: clamp(19px, 3.5vw, 36px);
 }
+#setup .level { border-color: #c7ac92; }
+#menu .mode { border-color: #8ebba5; }
 #setup .level small, #menu .mode small, #menu .mode em {
   color: #3b392f;
   font-size: clamp(15px, 2.4vw, 24px);
