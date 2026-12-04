@@ -294,12 +294,14 @@
   function review(text, opener) {
     const pair = Satzpaare.find(item => item[1] === text);
     const cards = byId('reviewCards');
-    byId('reviewFeedback').textContent = '';
+    const feedback = byId('reviewFeedback');
+    feedback.textContent = '';
     cards.replaceChildren(...shuffle(pair).map(sentence => {
       const button = makeSentence(sentence);
       button.addEventListener('click', () => {
         const correct = sentence === pair[0];
-        byId('reviewFeedback').textContent = correct ? '👍 Richtig!' : '👎 Schau noch einmal genau hin.';
+        feedback.textContent = correct ? '👍 Richtig!' : '👎 Schau noch einmal genau hin.';
+        feedback.scrollIntoView({ block: 'nearest' });
         if (correct) {
           for (const card of cards.children) card.disabled = true;
           opener.textContent = '👍 ' + text;

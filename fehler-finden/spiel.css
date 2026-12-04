@@ -240,7 +240,26 @@ button { cursor: pointer; font-family: inherit; }
   text-align: center;
 }
 #reviewDialog::backdrop { background: #0007; }
-#reviewFeedback { font-weight: 750; min-height: 1.5em; }
+#reviewFeedback {
+  font-weight: 750;
+  min-height: 1.5rem;
+  margin-block: 1rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#reviewFeedback:not(:empty) {
+  --review-scale: var(--review-reading-scale, var(--reading-scale));
+  font-size: calc(48px + (var(--review-scale) - .8) * var(--review-growth, 60px));
+  line-height: 1.15;
+}
+#app[data-phone] #reviewFeedback {
+  --review-reading-scale: calc(var(--reading-scale) / 1.625);
+}
+@media (max-width: 360px), (max-height: 360px) {
+  #reviewFeedback {
+    --review-growth: 32px;
+  }
+}
 @media (max-width: 520px) {
   header { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   header > div:first-child { grid-column: 1; grid-row: 1; }
