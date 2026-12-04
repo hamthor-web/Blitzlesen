@@ -1798,5 +1798,125 @@
     "level": "einfach",
     "text": "Blumen melken Ziegen.",
     "truth": false
+  },
+  {
+    "id": "winter-1",
+    "level": "winter",
+    "text": "Schnee besteht aus Eis.",
+    "truth": true
+  },
+  {
+    "id": "winter-2",
+    "level": "winter",
+    "text": "Im Winter sind die Nächte kurz.",
+    "truth": false
+  },
+  {
+    "id": "winter-3",
+    "level": "winter",
+    "text": "Ein Schneemann kann schmelzen.",
+    "truth": true
+  },
+  {
+    "id": "winter-4",
+    "level": "winter",
+    "text": "Der Igel hält Winterschlaf.",
+    "truth": true
+  },
+  {
+    "id": "winter-5",
+    "level": "winter",
+    "text": "Schneeflocken sind heiß.",
+    "truth": false
+  },
+  {
+    "id": "winter-6",
+    "level": "winter",
+    "text": "Auf Eis kann man ausrutschen.",
+    "truth": true
+  },
+  {
+    "id": "winter-7",
+    "level": "winter",
+    "text": "Handschuhe wärmen die Füße.",
+    "truth": false
+  },
+  {
+    "id": "winter-8",
+    "level": "winter",
+    "text": "Eine Mütze kühlt den Kopf.",
+    "truth": false
+  },
+  {
+    "id": "winter-9",
+    "level": "winter",
+    "text": "Wasser kann zu Eis gefrieren.",
+    "truth": true
+  },
+  {
+    "id": "winter-10",
+    "level": "winter",
+    "text": "Aus Schnee kann man Feuer machen.",
+    "truth": false
+  },
+  {
+    "id": "winter-11",
+    "level": "winter",
+    "text": "Eis ist glatt.",
+    "truth": true
+  },
+  {
+    "id": "winter-12",
+    "level": "winter",
+    "text": "Ein Schneeball ist aus Sand.",
+    "truth": false
+  },
+  {
+    "id": "winter-13",
+    "level": "winter",
+    "text": "Im Winter kann es regnen.",
+    "truth": true
+  },
+  {
+    "id": "winter-14",
+    "level": "winter",
+    "text": "Eiszapfen sind aus Holz.",
+    "truth": false
+  },
+  {
+    "id": "winter-15",
+    "level": "winter",
+    "text": "Auch im Winter scheint die Sonne.",
+    "truth": true
+  },
+  {
+    "id": "winter-16",
+    "level": "winter",
+    "text": "Schnee knirscht manchmal unter den Schuhen.",
+    "truth": true
+  },
+  {
+    "id": "winter-17",
+    "level": "winter",
+    "text": "Mit einem Schlitten kann man fliegen.",
+    "truth": false
+  },
+  {
+    "id": "winter-18",
+    "level": "winter",
+    "text": "Schnee ist wärmer als heißer Tee.",
+    "truth": false
+  },
+  {
+    "id": "winter-19",
+    "level": "winter",
+    "text": "Im Winter haben viele Bäume keine Blätter.",
+    "truth": true
+  },
+  {
+    "id": "winter-20",
+    "level": "winter",
+    "text": "Schnee schmilzt in der Gefriertruhe.",
+    "truth": false
   }
 ]

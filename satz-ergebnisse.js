@@ -1,7 +1,7 @@
 'use strict';
 
 const SatzErgebnisse = (() => {
-  const levels = { einfach: 'Einfach', mittel: 'Mittel', knifflig: 'Knifflig' };
+  const levels = { einfach: 'Einfach', mittel: 'Mittel', knifflig: 'Knifflig', winter: 'Winter' };
   const limits = [30, 60, 120, 0];
   const keys = Object.keys(levels).flatMap(level => limits.map(limit => level + '-' + limit));
 

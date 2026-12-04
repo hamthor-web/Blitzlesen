@@ -1,5 +1,5 @@
 # Blitzschnelle Spiele – verbindliche Design- und Spielregeln
-Version 1.9 · 03.12.2026
+Version 1.10 · 04.12.2026
 
 ## Geltung
 Bestehende freigegebene Gestaltung erhalten. Referenzen: `woerterlesen/index.html`, `bild-und-satz/index.html`, `game-layout.css`, `display-settings.css` und `display-settings.js`. Gemeinsame Regeln zentral pflegen; keine eigenmächtigen Änderungen an bestehenden Spielen. Abweichungen vorab abstimmen.
@@ -40,7 +40,7 @@ Drittes Spiel, blau, eigenes freigegebenes Würstchen mit Würfel. Genau vier Au
 
 ## Stimmt das? – Blitzschnell!
 
-Viertes Spiel, violett (`#6735a5`). Drei Schwierigkeitsstufen und vier Zeitvarianten je Stufe. In der Schwierigkeitsauswahl im Hochformat beginnt die Kopfzeile oben. Bei normaler Spielfeldgröße stehen die drei Kacheln untereinander und nutzen den verfügbaren Platz bis zum Wiederholungsbutton. Der Aa-Regler für die Spielfeldgröße skaliert Kacheln und Motive. Bei kleinerer Einstellung passen zwei Kacheln nebeneinander, sofern genug Platz für die Beschriftung bleibt. Bei großer Schrift oder wenig Höhe kann die Ansicht scrollen. Die frühere Schriftgröße von 150 Prozent ist jetzt die Ausgangsgröße von 100 Prozent. Der Aa-Regler reicht von 80 bis 150 Prozent dieser Ausgangsgröße. Vor dem Start zeigt ein Beispielsatz die eingestellte Schrift- und Lesefeldgröße. Bei diesem Spiel gehören die Aa-Regler zum Seitenlayout, damit das Spielfeld beim Einstellen sichtbar bleibt. Eine laufende Zeitrunde pausiert währenddessen.
+Viertes Spiel, violett (`#6735a5`). Drei Schwierigkeitsstufen und die vierte Themenkachel Winter (20 Sätze, je zehn wahr und falsch), jeweils vier Zeitvarianten. In der Schwierigkeitsauswahl im Hochformat beginnt die Kopfzeile oben. Bei normaler Spielfeldgröße stehen die vier Kacheln untereinander und nutzen den verfügbaren Platz bis zum Wiederholungsbutton. Der Aa-Regler für die Spielfeldgröße skaliert Kacheln und Motive. Bei kleinerer Einstellung passen zwei Kacheln nebeneinander, sofern genug Platz für die Beschriftung bleibt. Bei großer Schrift oder wenig Höhe kann die Ansicht scrollen. Die frühere Schriftgröße von 150 Prozent ist jetzt die Ausgangsgröße von 100 Prozent. Der Aa-Regler reicht von 80 bis 150 Prozent dieser Ausgangsgröße. Vor dem Start zeigt ein Beispielsatz die eingestellte Schrift- und Lesefeldgröße. Bei diesem Spiel gehören die Aa-Regler zum Seitenlayout, damit das Spielfeld beim Einstellen sichtbar bleibt. Eine laufende Zeitrunde pausiert währenddessen.
 
 Die Reihenfolge am Rundenende folgt der Würfelbrücke:
 
