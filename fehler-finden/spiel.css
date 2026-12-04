@@ -1,0 +1,265 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #242b24;
+  background: #fffdf6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+#app {
+  --accent: #a45116;
+  --reading-scale: 1;
+  --field-scale: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 1050px;
+  margin: auto;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: start;
+  gap: 6px 9px;
+}
+.series { font-weight: 750; font-size: calc(clamp(15px, 3vw, 23px) * var(--reading-scale)); }
+h1 {
+  margin: 3px 0 0;
+  color: var(--accent);
+  font-size: calc(clamp(21px, 4vw, 34px) * var(--reading-scale));
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+#profileBadge {
+  grid-column: 1 / -1;
+  text-align: right;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+button { cursor: pointer; font-family: inherit; }
+:focus-visible { outline: 3px solid #a45116; outline-offset: 3px; }
+.nav {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  border: 1px solid #58744e;
+  border-radius: 11px;
+  padding: 8px 14px;
+  background: #edf5e6;
+  color: #233621;
+  font-size: calc(clamp(16px, 2.7vw, 22px) * var(--reading-scale));
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none;
+}
+.mascot { padding-inline: 46px; }
+.mascot::after {
+  content: '';
+  position: absolute;
+  right: 5px;
+  width: 36px;
+  height: 36px;
+  background: url('../bild-und-satz/assets/wuerstchen-krone.webp') center / contain no-repeat;
+}
+#screen { flex: 1; display: flex; flex-direction: column; }
+#status {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: calc(clamp(17px, 3vw, 24px) * var(--reading-scale));
+  font-weight: 750;
+}
+#intro, #game, #result { margin-block: auto; width: 100%; }
+#intro, #result { text-align: center; padding-block: 12px; }
+#intro p, #result h2 {
+  font-size: calc(clamp(23px, 4vw, 34px) * var(--reading-scale));
+  font-weight: 750;
+}
+#best, #noMistakes, #reviewBox { font-size: calc(clamp(17px, 3vw, 24px) * var(--reading-scale)); }
+#game { display: grid; gap: clamp(10px, 3vh, 30px); padding-block: 8px; }
+#cards, #targets, #reviewCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 20px);
+}
+.sentence {
+  min-height: calc(106px * var(--field-scale));
+  padding: 10px;
+  border: 2px solid #a9ad9c;
+  border-radius: 10px;
+  background: white;
+  color: #222;
+  font-size: calc(clamp(23px, 5vw, 42px) * var(--reading-scale));
+  font-weight: 750;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#cards .sentence { touch-action: none; user-select: none; }
+.sentence[aria-pressed="true"] { outline: 4px solid #b16a18; outline-offset: -4px; }
+.sentence.gone { visibility: hidden; }
+.target {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 0;
+  padding: 5px 5px 9px;
+  border: 2px dashed #9b9b80;
+  border-radius: 18px;
+  background: #fffdf3;
+  color: inherit;
+  font-size: calc(clamp(16px, 3vw, 22px) * var(--reading-scale));
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.target img {
+  height: calc(clamp(95px, 23dvh, 195px) * var(--field-scale));
+  max-width: 100%;
+  object-fit: contain;
+}
+.target.has-card { border-color: var(--accent); }
+.bed {
+  --pot-height: calc(clamp(36px, 7vw, 72px) * var(--field-scale));
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-end;
+  align-items: flex-end;
+  width: 96%;
+  min-height: calc(clamp(95px, 23dvh, 195px) * var(--field-scale));
+  padding: 5px 8% calc(var(--pot-height) * .72);
+}
+.bed::before, .bed::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.bed::before {
+  bottom: calc(var(--pot-height) * .62);
+  left: 5%;
+  right: 5%;
+  height: calc(var(--pot-height) * .48);
+  background: radial-gradient(ellipse at 30% 20%, #9a6540, #51301d 75%);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 6px #372014;
+  z-index: -1;
+}
+.bed::after {
+  inset: auto 0 0;
+  height: var(--pot-height);
+  background: url('blumenbeet.webp') center bottom / 100% 100% no-repeat;
+  z-index: 2;
+}
+.flower {
+  flex: 0 0 calc(clamp(22px, 5vw, 65px) * var(--field-scale));
+  height: calc(clamp(40px, 8vw, 106px) * var(--field-scale));
+  margin: 0 -2px -3px;
+  background: center bottom / contain no-repeat;
+  transform-origin: 50% 95%;
+}
+#bed .flower:last-child { animation: grow 1.5s cubic-bezier(.2, .7, .25, 1) both; }
+.flower:nth-child(odd) { background-image: url('blume-1.webp'); }
+.flower:nth-child(even) { background-image: url('blume-2.webp'); }
+.flower:nth-child(4n+3) { filter: hue-rotate(35deg); }
+.flower:nth-child(4n+4) { filter: hue-rotate(-35deg); }
+@keyframes grow {
+  0% { transform: scale(0, .05); }
+  35% { transform: scale(.55, .65); }
+  75% { transform: scale(1.05, 1.02); }
+  100% { transform: scale(1); }
+}
+#bed:has(.flower:nth-child(7)) .flower { margin-inline: -7px; }
+#bed .flower { flex-shrink: 1; }
+#garden { max-width: 520px; margin: 15px auto; }
+.placed, .ghost, .flying-card {
+  background: white;
+  color: #242b24;
+  border: 1px solid #a45116;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: calc(14px * var(--reading-scale));
+  font-weight: 750;
+}
+.placed { position: absolute; z-index: 3; bottom: 30%; max-width: 95%; }
+.ghost, .flying-card { position: fixed; z-index: 10; pointer-events: none; }
+.ghost { transform: translate(-50%, -50%); max-width: 54vw; }
+.flying-card { text-align: center; overflow: hidden; }
+.feedback { position: absolute; top: 5px; right: 5px; z-index: 4; font-size: 30px; }
+.visually-hidden { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+#reviewBox {
+  max-width: 760px;
+  margin: 14px auto;
+  padding: 12px;
+  border: 1px solid #98815a;
+  border-radius: 12px;
+  background: white;
+  text-align: left;
+}
+#reviewBox summary { cursor: pointer; font-weight: 750; }
+#reviewList { padding-inline-start: 22px; }
+.review-sentence {
+  width: 100%;
+  margin-block: 3px;
+  padding: 8px;
+  min-height: 44px;
+  text-align: left;
+  border: 1px solid #a9ad9c;
+  border-radius: 8px;
+  color: inherit;
+  background: #fffdf6;
+  font: inherit;
+}
+#reviewDialog {
+  width: min(94vw, 850px);
+  max-height: 90dvh;
+  border: 1px solid #58744e;
+  border-radius: 16px;
+  text-align: center;
+}
+#reviewDialog::backdrop { background: #0007; }
+#reviewFeedback { font-weight: 750; min-height: 1.5em; }
+@media (max-width: 520px) {
+  header .nav { padding-inline: 8px 30px; font-size: min(4vw, calc(16px * var(--reading-scale))); }
+  header .mascot::after { width: 23px; height: 23px; right: 3px; }
+  #reviewCards { grid-template-columns: 1fr; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #app { padding-block: 7px; }
+  h1 { font-size: calc(20px * var(--reading-scale)); }
+  #profileBadge { grid-row: 2; margin-top: -7px; }
+  #status { margin: 4px 0; }
+  #game { gap: 8px; }
+  .sentence { min-height: calc(62px * var(--field-scale)); font-size: calc(clamp(19px, 5.2dvh, 29px) * var(--reading-scale)); }
+  .target img, .bed { min-height: 0; height: calc(100px * var(--field-scale)); }
+  .bed { --pot-height: calc(35px * var(--field-scale)); }
+  .flower { height: calc(55px * var(--field-scale)); flex-basis: calc(38px * var(--field-scale)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bed .flower:last-child { animation: none; }
+}
+.display-inline {
+  position: static;
+  inset: auto;
+  width: min(100%, 36rem);
+  max-height: none;
+  margin: 8px auto;
+  padding: 10px 15px;
+  box-shadow: none;
+  border-color: #b7c8ac;
+  background: #edf5e6;
+}
+.display-inline h2 { margin-bottom: 6px; }
+.display-inline .display-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.display-inline input { height: 44px; }
+.display-inline .display-close { margin-top: 6px; min-height: 44px; }
+@media (max-width: 350px) {
+  .display-inline .display-fields { grid-template-columns: minmax(0, 1fr); }
+}
