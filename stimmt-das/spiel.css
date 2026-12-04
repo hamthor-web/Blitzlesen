@@ -50,18 +50,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid #402264; outline-offs
   text-align: center;
   overflow-wrap: anywhere;
 }
-.mascot { position: relative; padding-inline: calc(var(--button-art-width, 28px) + 10px) }
-.mascot::after {
-  content: "";
-  position: absolute;
-  right: 5px;
-  top: 50%;
-  width: var(--button-art-width, 28px);
-  height: var(--button-art-width, 28px);
-  transform: translateY(-50%);
-  background: url(kachel.webp) center / contain no-repeat;
-  pointer-events: none;
-}
 .tile {
   min-height: 54px;
   border: 2px solid #8e66be;
@@ -80,13 +68,6 @@ main[data-view="levels"] .levels {
 main[data-view="levels"] .levels .tile {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-.levels img {
-  display: block;
-  width: min(100%, calc(94px * var(--field-scale, 1)));
-  max-height: calc(12dvh * var(--field-scale, 1));
-  object-fit: contain;
-  margin: 0 auto 4px;
 }
 .sentence {
   display: grid;
@@ -172,11 +153,9 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
 }
 .result-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space) }
 .result-actions > .nav {
-  --button-art-width: 38px;
   max-width: 100%;
   min-width: 0;
   min-height: 54px;
-  padding-inline: calc(var(--button-art-width) + 10px);
   overflow-wrap: normal;
 }
 .storage-warning:empty { display: none }
@@ -220,12 +199,6 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
     padding: calc(clamp(6px, 1.2dvh, 18px) * var(--field-scale, 1)) 8px;
     font-size: calc(clamp(20px, 4vw, 38px) * var(--game-text-scale));
   }
-  main[data-view="levels"] .levels img {
-    width: calc(clamp(48px, 11dvh, 194px) * var(--field-scale, 1));
-    max-width: 100%;
-    max-height: none;
-    margin: 0;
-  }
   main[data-large-type] header { grid-template-columns: minmax(0, 1fr) auto }
   main[data-large-type] header .heading { grid-column: 1 / -1 }
   main[data-large-type] header > .nav { grid-column: 1; justify-self: end }
@@ -238,7 +211,6 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
   header .heading { grid-column: 1 / -1 }
   header > .nav { grid-column: 1; justify-self: start }
   header .display-settings { grid-column: 3 }
-  .actions .mascot { padding-inline: 8px 31px }
 }
 @media (orientation: portrait) and (max-width: 620px) {
   main[data-view="levels"] header { grid-template-columns: minmax(0, 1fr) auto }
@@ -248,7 +220,6 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
   main[data-view="levels"][data-large-type] .levels { grid-template-columns: minmax(0, 1fr) }
 }
 @media (orientation: portrait) and (max-height: 700px) {
-  main[data-view="levels"] .levels img { width: calc(clamp(42px, 8.5dvh, 60px) * var(--field-scale, 1)) }
   main[data-view="levels"] .levels .tile { padding-block: calc(6px * var(--field-scale, 1)) }
 }
 @media (orientation: portrait) and (max-width: 430px) {
@@ -267,7 +238,6 @@ header .display-settings summary { min-width: 56px; min-height: 56px; font-size:
   main[data-view="levels"] .levels {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(135px * var(--field-scale, 1))), 1fr));
   }
-  .levels img { max-height: calc(14dvh * var(--field-scale, 1)) }
   main[data-view="round"] .response, main[data-view="round"] .actions > .nav { min-height: 54px }
   .sentence {
     padding: calc(9px * var(--field-scale, 1));

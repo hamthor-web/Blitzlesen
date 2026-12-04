@@ -13,8 +13,6 @@ button { font: inherit; cursor: pointer; }
   --accent-strong: #1764b0;
   --accent-soft: #dcecff;
   --display-accent: var(--accent-strong);
-  --game-art: url('../stufenkachel-woerterzuordnen.webp');
-  --game-art-outline: none;
   gap: var(--space);
 }
 .matching .title { min-width: 0; overflow-wrap: anywhere; }
@@ -26,11 +24,10 @@ main.matching:has(> #setup) > header .game-slogan {
   line-height: 1.08;
 }
 main.matching:has(> #setup) > header .home {
-  --button-art-width: 42px;
   justify-self: end;
   min-height: 56px;
   max-width: 100%;
-  padding-inline-start: 14px;
+  padding-inline: 14px;
   font-size: calc(clamp(17px, 2.4vw, 23px) * var(--reading-scale, 1));
   text-decoration: none;
 }
@@ -49,7 +46,7 @@ main.matching:has(> #setup) > header .home {
   align-items: stretch;
   grid-auto-rows: minmax(min-content, 1fr);
 }
-.matching #setup .level { justify-content: center; }
+.matching #setup .level { border-color: #9dbdd4; }
 .matching #setup .level.selected {
   border-color: var(--accent-strong);
   box-shadow: none;
@@ -63,11 +60,10 @@ main.matching:has(> #setup) > header .home {
 }
 .matching .back,
 .matching .again {
-  --button-art-width: 38px;
   width: fit-content;
   min-height: 54px;
   max-width: 100%;
-  padding-inline-start: 12px;
+  padding-inline: 12px;
   font-size: calc(clamp(17px, 3vw, 22px) * var(--reading-scale, 1));
 }
 .matching .level small { margin: 0; }
@@ -151,11 +147,10 @@ main.matching:has(> #setup) > header .home {
 .feedback[data-state="correct"] { background: #e0f1d8; color: #245627; }
 .feedback[data-state="retry"] { background: #fff0dc; color: #773c1a; }
 .matching .task .back {
-  --button-art-width: 46px;
   justify-self: center;
   width: min(100%, 36rem);
   min-height: clamp(62px, 8dvh, 80px);
-  padding-inline: calc(var(--button-art-width) + 10px);
+  padding-inline: 12px;
   font-size: calc(clamp(19px, 4.5vw, 28px) * var(--reading-scale, 1));
   text-align: center;
   overflow-wrap: anywhere;
@@ -227,5 +222,4 @@ main.matching:has(> #setup) > header .home {
   .matching #setup .level {
     font-size: calc(clamp(19px, 2.8vw, 29px) * var(--reading-scale, 1));
   }
-  .matching #setup .level::before { width: min(100%, clamp(56px, 17dvh, 100px)); }
 }

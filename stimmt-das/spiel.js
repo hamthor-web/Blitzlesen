@@ -43,7 +43,7 @@
     }
   }
 
-  function button(label, action, className = 'nav mascot') {
+  function button(label, action, className = 'nav') {
     const control = document.createElement('button');
     control.type = 'button';
     control.className = className;
@@ -97,10 +97,6 @@
         level = id;
         chooseTime();
       }, 'tile');
-      const mascot = new Image();
-      mascot.src = 'kachel.webp';
-      mascot.alt = '';
-      control.prepend(mascot);
       return control;
     });
     show(heading('Wie schwierig?'), group('choices levels', ...tiles),
@@ -197,7 +193,7 @@
     const status = group('round-info', clock, round.score + ' richtig');
     if (round.disputed) {
       show(status, sentence(), group('actions',
-        button('Darüber reden', talk, 'nav mascot discuss-highlight'),
+        button('Darüber reden', talk, 'nav discuss-highlight'),
         button('Weiter', () => resolve(false))));
       return;
     }
