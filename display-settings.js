@@ -6,14 +6,14 @@
     {key:'field', label:'Spielfeldgröße', min:75, max:140},
   ];
 
-  window.initDisplaySettings = function (scope, target, game, { before, onToggle, readingBaseline = 1 } = {}) {
+  window.initDisplaySettings = function (scope, target, game, { before, onToggle, readingBaseline = 1, readingDefault = 100 } = {}) {
     const details = scope.querySelector('[data-display-settings]');
     if (!details) return;
 
     const storageKey = 'blitzlesen-darstellung-v1:' + game;
     let saved;
     try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
-    const values = {reading:100, field:100};
+    const values = {reading:readingDefault, field:100};
     if (readingBaseline !== 1) values.readingBaseline = readingBaseline;
     const trigger = details.querySelector('summary');
     const dialog = document.createElement('dialog');
@@ -65,7 +65,7 @@
         const previousBaseline = saved.readingBaseline === readingBaseline ? readingBaseline : 1;
         value = Math.round(value * previousBaseline / readingBaseline);
       }
-      update(Number.isInteger(value) ? Math.min(max, Math.max(min, value)) : 100);
+      update(Number.isInteger(value) ? Math.min(max, Math.max(min, value)) : values[key]);
       slider.addEventListener('input', () => {
         update(slider.valueAsNumber);
         try { localStorage.setItem(storageKey, JSON.stringify(values)); } catch {}
