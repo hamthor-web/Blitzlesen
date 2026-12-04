@@ -61,9 +61,10 @@ button { cursor: pointer; font-family: inherit; }
   content: '';
   position: absolute;
   right: 5px;
-  width: 36px;
+  width: 18px;
   height: 36px;
-  background: url('../bild-und-satz/assets/wuerstchen-krone.webp') center / contain no-repeat;
+  background: url('../bild-und-satz/assets/wuerstchen-krone.webp') left top / 300% 200% no-repeat;
+  pointer-events: none;
 }
 #screen { flex: 1; display: flex; flex-direction: column; }
 #status {
@@ -133,7 +134,7 @@ button { cursor: pointer; font-family: inherit; }
   justify-content: center;
   align-content: flex-end;
   align-items: flex-end;
-  width: 96%;
+  width: min(96%, 335px);
   min-height: calc(clamp(95px, 23dvh, 195px) * var(--field-scale));
   padding: 5px 8% calc(var(--pot-height) * .72);
 }
@@ -227,13 +228,22 @@ button { cursor: pointer; font-family: inherit; }
 #reviewDialog::backdrop { background: #0007; }
 #reviewFeedback { font-weight: 750; min-height: 1.5em; }
 @media (max-width: 520px) {
-  header .nav { padding-inline: 8px 30px; font-size: min(4vw, calc(16px * var(--reading-scale))); }
-  header .mascot::after { width: 23px; height: 23px; right: 3px; }
+  header { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  header > div:first-child { grid-column: 1; grid-row: 1; }
+  header .display-settings { grid-column: 2; grid-row: 1; justify-self: end; }
+  header .nav { grid-column: 1; grid-row: 2; justify-self: start; padding-inline: 9px 31px; font-size: 15px; }
+  #profileBadge { grid-column: 2; grid-row: 2; max-width: 32vw; }
+  h1 i { display: inline-block; }
   #reviewCards { grid-template-columns: 1fr; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
   #app { padding-block: 7px; }
+  .series { font-size: calc(15px * var(--reading-scale)); }
   h1 { font-size: calc(20px * var(--reading-scale)); }
+  h1 br { display: none; }
+  h1 i { margin-inline-start: .25em; }
+  header .nav { font-size: calc(16px * var(--reading-scale)); }
+  header .display-settings summary { min-width: 54px; min-height: 54px; }
   #profileBadge { grid-row: 2; margin-top: -7px; }
   #status { margin: 4px 0; }
   #game { gap: 8px; }

@@ -105,6 +105,7 @@
     round.selected = null;
     round.locked = false;
     byId('bin').src = stillBin;
+    document.querySelectorAll('.flying-card').forEach(card => card.remove());
     byId('feedback').textContent = '';
     for (const zone of zones) zone.querySelector('.feedback').textContent = '';
     const cards = byId('cards');
