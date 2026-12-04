@@ -8,33 +8,36 @@
   <link rel="manifest" href="../manifest.webmanifest?version=7">
   <link rel="icon" href="../icons/icon-192.png?v=6">
   <link rel="stylesheet" href="../display-settings.css?v=23">
-  <link rel="stylesheet" href="spiel.css">
+  <link rel="stylesheet" href="spiel.css?v=2">
   <link rel="preload" as="image" href="papierkorb.webp">
-  <script defer src="../display-settings.js?v=29"></script>
+  <script defer src="../display-settings.js?v=30"></script>
   <script defer src="../matching-results.js?v=2"></script>
   <script defer src="ergebnisse.js"></script>
   <script defer src="satzpaare.js"></script>
-  <script defer src="spiel.js"></script>
+  <script defer src="spiel.js?v=2"></script>
 </head>
 <body>
   <main id="app">
     <header>
-      <div>
+      <div class="heading">
         <div class="series">Blitzschnelle Spiele</div>
         <h1>Fehler finden<br><i>Blitzschnell!</i></h1>
       </div>
-      <a class="nav mascot" href="../">‹ Zur Spielauswahl</a>
+      <a class="nav" href="../">‹ Zur Spielauswahl</a>
       <details class="display-settings" data-display-settings hidden>
         <summary aria-label="Größe ändern">Aa</summary>
       </details>
       <div id="profileBadge"></div>
     </header>
     <div id="screen">
-      <div id="status"><span id="clock">60 s</span><span id="score">0 Blumen</span></div>
+      <div id="status" hidden><span id="clock">60 s</span><span id="score">0 Blumen</span></div>
       <section id="intro">
         <p>Welcher Satz ist richtig?</p>
         <p>Schiebe die Sätze an ihren Platz.</p>
-        <button id="start" type="button" class="nav mascot">Start</button>
+        <div class="ready-actions">
+          <div id="preview" class="sentence">So groß ist dein Lesefeld.</div>
+          <button id="start" type="button" class="nav primary">Start</button>
+        </div>
       </section>
       <section id="game" aria-label="Sätze zuordnen" hidden>
         <div id="cards"></div>
@@ -64,14 +67,14 @@
           <ul id="reviewList"></ul>
         </details>
         <p id="noMistakes">Keine falsch eingeordneten Sätze.</p>
-        <button id="again" type="button" class="nav mascot">Noch einmal</button>
+        <button id="again" type="button" class="nav primary">Noch einmal</button>
       </section>
     </div>
     <dialog id="reviewDialog" aria-labelledby="reviewTitle">
       <h2 id="reviewTitle">Welcher Satz ist richtig?</h2>
       <div id="reviewCards"></div>
       <p id="reviewFeedback" role="status"></p>
-      <form method="dialog"><button class="nav">Schließen</button></form>
+      <form method="dialog"><button class="nav review-close">Schließen</button></form>
     </dialog>
   </main>
 </body>

@@ -37,7 +37,7 @@
   function show(view) {
     shown = view;
     for (const id of screens) byId(id).hidden = id !== view;
-    byId('status').hidden = view === 'result';
+    byId('status').hidden = view !== 'game';
   }
 
   function flowers(count) {
@@ -333,9 +333,15 @@
     return false;
   }
 
-  const settings = window.initDisplaySettings(document, byId('app'), 'fehler-finden', {
+  const app = byId('app');
+  const phone = matchMedia('(max-width: 599px) and (orientation: portrait), (max-height: 599px) and (orientation: landscape)').matches;
+  app.toggleAttribute('data-phone', phone);
+  const settings = window.initDisplaySettings(document, app, 'fehler-finden', {
     before: byId('screen'),
+    readingBaseline: phone ? 1.625 : 1,
+    readingDefault: phone ? 80 : 100,
     onToggle(open) {
+      app.toggleAttribute('data-display-open', open);
       byId('screen').inert = open;
       if (!round) return;
       if (open) round.pausedAt = performance.now();
