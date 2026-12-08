@@ -5,6 +5,7 @@
   const app = document.querySelector('main');
   const { levels, limits, progress, validScore, label } = SatzErgebnisse;
   const screen = document.querySelector('#screen');
+  const fitSentence = initCardTextFit(screen, '.sentence');
   const profileBadge = document.querySelector('#profileBadge');
   let pool;
   let profile;
@@ -72,6 +73,7 @@
   function show(...children) {
     const moveFocus = screen.contains(document.activeElement);
     screen.replaceChildren(...children);
+    fitSentence();
     if (!moveFocus) return;
     const target = screen.querySelector('.sentence, h2, button');
     if (target) {

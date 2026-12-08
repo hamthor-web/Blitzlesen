@@ -50,6 +50,10 @@
     return flower;
   }
 
+  const fitSentences = initCardTextFit(byId('cards'), '.sentence');
+  const fitReviewSentences = initCardTextFit(byId('reviewCards'), '.sentence');
+  initCardTextFit(byId('preview'));
+
   function makeSentence(text) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -152,6 +156,7 @@
       });
       return button;
     }));
+    fitSentences();
     renderPlacement();
     if (moveFocus) cards.firstElementChild.focus({ preventScroll: true });
   }
@@ -310,6 +315,7 @@
       return button;
     }));
     byId('reviewDialog').showModal();
+    fitReviewSentences();
   }
 
   for (const target of zones) {

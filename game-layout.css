@@ -257,13 +257,9 @@ main:has(> #setup) > #playing {
   line-height: 1.07;
 }
 #wordText {
-  min-width: 0;
-  font-size: max(26px, min(
-    calc(clamp(36px, min(10vw, 18dvh), 106px) * var(--reading-scale, 1)),
-    calc(96cqi / var(--word-width, 3))
-  ));
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  width: 100%;
+  font-size: calc(clamp(36px, min(10vw, 18dvh), 106px) * var(--reading-scale, 1));
+  white-space: nowrap;
 }
 #playing .reading-actions {
   grid-area: actions;
