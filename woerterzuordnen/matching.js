@@ -138,6 +138,8 @@
   const time = get('#time');
   const feedback = get('.feedback');
   const cards = get('.cards');
+  const fitWords = initCardTextFit(cards, '.word', { singleLine: true });
+  const fitPrompt = initCardTextFit(dice, null, { singleLine: true });
   const tiles = new Map();
   const duration = 60000;
 
@@ -223,6 +225,8 @@
       card.textContent = word;
       return card;
     }));
+    fitWords();
+    fitPrompt();
     if (restoreKeyboardFocus) cards.firstElementChild.focus({preventScroll: true});
   }
 

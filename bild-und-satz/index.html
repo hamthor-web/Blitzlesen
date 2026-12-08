@@ -24,7 +24,7 @@ h1{font-size:clamp(24px,6vw,31px);line-height:1.15;margin:9px 0 9px}.intro{font-
 .hole.filled{border-style:solid;border-color:var(--accent);background:#dff1e3}.hole.target{background:#c9ecd7;border-color:#148257;transform:scale(1.03)}.hole.tapslot{cursor:pointer}
 .wordgroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-height:0;touch-action:none}.wordgroups.one{grid-template-columns:1fr}.wordgroup{min-width:0;padding:6px;background:#e9f1e9;border:1px solid #deeadc;border-radius:12px;display:grid;grid-template-columns:1fr;gap:6px}
 .wordgroups.one .wordgroup{grid-template-columns:repeat(3,minmax(0,1fr))}
-.word{min-height:48px;min-width:0;display:flex;align-items:center;justify-content:center;word-break:normal;overflow-wrap:anywhere;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#fff;border:2px solid #bfd2c0;border-radius:10px;padding:5px 2px;color:#244c38;font-weight:800;--reading-base:clamp(12px,3.4vw,18px);line-height:1.13;text-align:center;cursor:grab}
+.word{min-height:48px;min-width:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#fff;border:2px solid #bfd2c0;border-radius:10px;padding:5px 2px;color:#244c38;font-weight:800;--reading-base:clamp(12px,3.4vw,18px);line-height:1.13;text-align:center;cursor:grab}
 .word.used{visibility:hidden;pointer-events:none}.word.dragged{opacity:.3}.word.selected{border-color:var(--accent);background:#dcf3e4}
 .feedback{min-height:22px;max-height:32px;--reading-base:12px;line-height:1.25;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center}.feedback.ok{font-weight:750;color:#22815b}.feedback.bad{font-weight:750;color:#aa583e}
 .gamefooter{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:43px;flex-shrink:0}.gamefooter .btn{min-height:36px;padding:6px 11px}.gamefooter .right{display:flex;gap:7px}
@@ -111,7 +111,7 @@ h1{font-size:clamp(24px,6vw,31px);line-height:1.15;margin:9px 0 9px}.intro{font-
 @media (orientation:landscape) and (max-height:460px){
  #game .word{--reading-base:clamp(15px,2vw,19px)}
 }
-</style><link rel="stylesheet" href="beach.css?v=29"><link rel="stylesheet" href="../display-settings.css?v=23"><link rel="stylesheet" href="../game-layout.css?v=34"><script src="../display-settings.js?v=27"></script><script src="beach.js?v=28"></script></head><body><div id="app" class="is-start">
+</style><link rel="stylesheet" href="beach.css?v=29"><link rel="stylesheet" href="../display-settings.css?v=23"><link rel="stylesheet" href="../game-layout.css?v=35"><script src="../display-settings.js?v=27"></script><script src="../card-text-fit.js?v=1"></script><script src="beach.js?v=28"></script></head><body><div id="app" class="is-start">
 <header><div><div class="brand">Blitzschnelle Spiele</div><h1 class="game-heading">Lücken füllen</h1><p class="game-slogan">Blitzschnell!</p></div><nav class="appNav" aria-label="Navigation zur Spieleübersicht"><a id="backToGames" href="../" class="btn mainLink">‹ Zur Spielauswahl</a></nav><details class="display-settings" data-display-settings hidden><summary aria-label="Größe ändern" title="Größe ändern">Aa</summary></details></header><div class="profileBadge" id="hinfo"></div>
 
 <section id="menu">
@@ -180,6 +180,7 @@ function wordOrderForRound(question){return question.groups.map(group=>rand(grou
 function showHistory(attempts){BeachStats.renderRecent($('history'),attempts)}
 const strandJourney=new BeachJourney($('strandJourney'));
 window.initDisplaySettings?.($('app'), document.documentElement, 'bild-und-satz');
+const fitWords = initCardTextFit($('words'), '.word', { singleLine: true });
 function storageWarning(message){$('storageWarning').textContent=message}
 
 function prepareRound(m) {
@@ -196,7 +197,7 @@ function tick(){if(!inGame||practice)return;remaining=Math.max(0,MAX_SECONDS-Mat
 function showQuestion(){$('game').querySelector('.content').scrollTop=0;clearFlights();clearPending();cancelDrag();selected=null;const q=deck[index],state=states[index];$('count').textContent=(index+1)+' / '+deck.length;$('picture').src=q.image;$('picture').alt=q.description;$('next').textContent=index===deck.length-1?'Auswertung ›':'Weiter ›';$('prev').disabled=index===0;render();feedback(state.words.every(Boolean)?'Richtig gelöst!':'Tippe auf das passende Wort oder ziehe es in die Lücke.',state.words.every(Boolean)?'ok':'');preloadNext()}
 function preloadNext(){if(index+1<deck.length){const im=new Image();im.src=deck[index+1].image}}
 function render(){const q=deck[index],state=states[index],sent=$('sentence');sent.replaceChildren();q.sentence.split('___').forEach((part,i)=>{sent.append(document.createTextNode(part));if(i<q.answers.length){const h=document.createElement('span');h.className='hole tapslot'+(state.words[i]?' filled':'');h.dataset.slot=i;h.textContent=state.words[i]||'________';h.setAttribute('aria-label',state.words[i]?'Lücke '+(i+1)+': '+state.words[i]:'Lücke '+(i+1));h.addEventListener('click',()=>{if(selected)drop(selected,i)});sent.append(h)}});
-const container=$('words');container.className='wordgroups'+(q.groups.length===1?' one':'');container.replaceChildren();choicesByQuestion[index].forEach((choices,gi)=>{const g=document.createElement('div');g.className='wordgroup';for(const word of choices){const b=document.createElement('button');b.className='word'+(state.words.includes(word)?' used':'')+(selected?.word===word&&selected.group===gi?' selected':'');b.textContent=word;b.disabled=Boolean(state.words[gi]);b.setAttribute('aria-label','Wortkarte '+word);b.dataset.group=gi;b.addEventListener('pointerdown',e=>beginDrag(e,{word,group:gi},b));b.addEventListener('click',e=>{if(e.detail===0&&!drag)tapWord({word,group:gi},b)});g.append(b)}container.append(g)})}
+const container=$('words');container.className='wordgroups'+(q.groups.length===1?' one':'');container.replaceChildren();choicesByQuestion[index].forEach((choices,gi)=>{const g=document.createElement('div');g.className='wordgroup';for(const word of choices){const b=document.createElement('button');b.className='word'+(state.words.includes(word)?' used':'')+(selected?.word===word&&selected.group===gi?' selected':'');b.textContent=word;b.disabled=Boolean(state.words[gi]);b.setAttribute('aria-label','Wortkarte '+word);b.dataset.group=gi;b.addEventListener('pointerdown',e=>beginDrag(e,{word,group:gi},b));b.addEventListener('click',e=>{if(e.detail===0&&!drag)tapWord({word,group:gi},b)});g.append(b)}container.append(g)});fitWords()}
 function feedback(s,t=''){$('feedback').textContent=s;$('feedback').className='feedback'+(t?' '+t:'')}
 const flights=new Set();
 function clearFlights(){for(const item of flights){item.animation.cancel();item.ghost.remove();item.hole.classList.remove('filling')}flights.clear()}

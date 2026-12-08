@@ -99,7 +99,7 @@ main.matching:has(> #setup) > header .home {
   background: var(--dice-color, #fffdfa);
   color: var(--dice-ink, #18384e);
   box-shadow: 5px 6px #8096a7, inset 0 0 11px #ffffff80;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
   text-align: center;
   font-size: calc(clamp(20px, 4vw, 32px) * var(--reading-scale, 1));
   font-weight: 850;
@@ -125,8 +125,7 @@ main.matching:has(> #setup) > header .home {
   color: #18384e;
   font-size: calc(clamp(17px, 4.3vw, 32px) * var(--reading-scale, 1));
   font-weight: 800;
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  white-space: nowrap;
   touch-action: manipulation;
   appearance: none;
   -webkit-tap-highlight-color: transparent;
