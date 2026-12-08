@@ -70,9 +70,14 @@
     return group('sentence', round.current.text);
   }
 
+  function syncScreenInteractivity() {
+    screen.inert = app.hasAttribute('data-display-open') && screen.dataset.layout !== 'result';
+  }
+
   function show(...children) {
     const moveFocus = screen.contains(document.activeElement);
     screen.replaceChildren(...children);
+    syncScreenInteractivity();
     fitSentence();
     if (!moveFocus) return;
     const target = screen.querySelector('.sentence, h2, button');
@@ -342,7 +347,7 @@
       readingBaseline: 1.5,
       onToggle(open) {
         app.toggleAttribute('data-display-open', open);
-        screen.inert = open;
+        syncScreenInteractivity();
         if (open && round?.pausedAt === null) {
           pausedRound = round;
           pauseClock();
